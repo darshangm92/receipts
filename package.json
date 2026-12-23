@@ -22,7 +22,7 @@
     "build": "tsc -p tsconfig.build.json && tsc -p fixtures/mini-cpq/tsconfig.build.json",
     "verify": "npm run check:node && npm run format:check && npm run lint && npm run typecheck && npm test && npm run eval:labels",
     "test:cpq": "vitest run fixtures/mini-cpq/tests",
-    "test:scenarios": "vitest run tests/scenarios.test.ts",
+    "test:scenarios": "vitest run tests/scenarios.test.ts tests/scratch.test.ts",
     "eval:labels": "node scripts/check-labels.ts"
   },
   "devDependencies": {

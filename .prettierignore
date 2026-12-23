@@ -6,3 +6,6 @@ package-lock.json
 PLAN.md
 AGENTS.md
 eval/golden-prs/holdout/
+INDEPENDENT_REVIEW.md
+docs/**/CODEX_BUILDER_PROMPT.md
+docs/README.md

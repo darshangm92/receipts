@@ -1,23 +1,21 @@
 import { execFileSync } from 'node:child_process';
-import {
-  copyFileSync,
-  mkdirSync,
-  mkdtempSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { allocate } from './scratch.ts';
 
 export type Scenario = 'boundary' | 'already-green';
 export type Revision = 'base' | 'head';
 
 // Build only repository-owned fixtures. The index holds the common defective
 // snapshot so git diff in a corrected workspace shows the production fix.
-export function buildScenario(scenario: Scenario, revision: Revision): string {
+export function buildScenario(scenario: unknown, revision: unknown) {
+  if (scenario !== 'boundary' && scenario !== 'already-green')
+    throw new Error('UNKNOWN_SCENARIO');
+  if (revision !== 'base' && revision !== 'head')
+    throw new Error('UNKNOWN_REVISION');
   const fixture = resolve('fixtures/mini-cpq');
-  const scratch = resolve('.receipts/scenarios');
-  mkdirSync(scratch, { recursive: true });
-  const root = mkdtempSync(join(scratch, 'run-'));
+  const allocation = allocate('scenarios');
+  const { root } = allocation;
   try {
     // A parent Git command may export its index or worktree. Keep writes local.
     const env = Object.fromEntries(
@@ -63,9 +61,10 @@ export function buildScenario(scenario: Scenario, revision: Revision): string {
       join(fixture, 'scenarios', selected),
       join(root, 'scenarios/selected.test.ts'),
     );
-    return root;
+    allocation.verify();
+    return { ...allocation, git };
   } catch (error) {
-    rmSync(root, { recursive: true, force: true });
+    allocation.cleanup();
     throw error;
   }
 }

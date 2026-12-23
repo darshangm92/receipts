@@ -43,4 +43,4 @@ Run the P2 controls from the repository root:
 - `npm run test:scenarios` builds trusted disposable snapshots and executes the same selected assertion against base and head.
 - `npm run eval:labels` checks the frozen data digest and development mappings.
 
-See the [four business oracles](fixtures/mini-cpq/ORACLES.md), [benchmark protocol](eval/golden-prs/README.md) and [reference runs](evidence/phases/02-oracles.md). P2 awaits independent review and owner sign-off.
+Use a canonical Windows checkout for aggregate checks and retain the P2 Git objects locally. Standalone checks support directory aliases. See the [four business oracles](fixtures/mini-cpq/ORACLES.md), [benchmark protocol](eval/golden-prs/README.md), [reference runs](evidence/phases/02-oracles.md) and [review corrections](evidence/phases/02-corrections.md).

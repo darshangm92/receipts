@@ -1,5 +1,4 @@
-import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { isEntry } from './entry.ts';
 
 export function assertSupportedNode(version: string): void {
   if (!/^24\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(version)) {
@@ -7,8 +6,7 @@ export function assertSupportedNode(version: string): void {
   }
 }
 
-const entryPoint = process.argv[1];
-if (entryPoint && resolve(entryPoint) === fileURLToPath(import.meta.url)) {
+if (isEntry(import.meta)) {
   try {
     assertSupportedNode(process.versions.node);
     console.log(`Node.js ${process.versions.node} is supported.`);

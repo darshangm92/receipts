@@ -20,7 +20,7 @@
 
 ## Commands
 
-**P1 commands are implemented and verified.** Later commands are planned and become usable only when the named phase adds and verifies them. Run from the root. In each phase synchronize this table, PLAN.md and README.md with actual scripts. Do not mark missing commands as passing or add no-op scripts.
+**P1 and P2 commands are implemented and locally verified.** Later commands are planned and become usable only when the named phase adds and verifies them. Run from the root. In each phase synchronize this table, PLAN.md and README.md with actual scripts. Do not mark missing commands as passing or add no-op scripts.
 
 | From | Purpose | Commands |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Keep installation, live provider requests, remote writes and deployment out of r
 3. Tie each verdict to case IDs, direct observations, rule version and reasons. Test names and line hits alone do not prove relevance. Separate stable assertion failures from crashes, missing APIs, skips, configuration errors, timeouts and flaky results.
 4. Apply PLAN.md §13 by claim type. Missing evidence cannot contradict a claim. Preserve unavailable, inconclusive, not applicable and not run states. Never claim exhaustive proof. Keep reporting advisory unless separately authorized.
 5. Optional coverage must be source-mapped and attributable. Keep invalid, timed-out, excluded, uncovered, unevaluated and suspect-equivalent mutants out of credited kills. Publish denominators, exclusions and completion.
-6. Keep expectations independent. Freeze labels before predictions. Protect the reserved set until P7. Never fabricate results, report unexecuted tests as passing, weaken assertions to pass, disable failing tests without an approved reason, change expected labels to fit results, or present simulations as live evidence.
+6. Keep expectations independent. Freeze labels before predictions. After P2 freeze, keep eval/golden-prs/holdout out of development, prompt examples and tuning. Routine verification hashes its bytes only. Open it for evaluation only after the P7 rules freeze. Never fabricate results, report unexecuted tests as passing, weaken assertions to pass, disable failing tests without an approved reason, change expected labels to fit results, or present simulations as live evidence.
 
 ## Security requirements
 

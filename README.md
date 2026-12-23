@@ -8,7 +8,7 @@ target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
 
 ## Current development
 
-Phase 1 establishes the local engineering foundation. See [PLAN.md](PLAN.md)
+P1 and P2 are locally verified. P2 implements the quantity-tier fixture and freezes the independent benchmark before verdict development. See [PLAN.md](PLAN.md)
 for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and
 [PROGRESS.md](PROGRESS.md) for verified progress.
 
@@ -26,16 +26,21 @@ execution policy. Repository text checks out as LF, including on Windows with au
 are disabled by default. Review any future package-specific script requirement
 before enabling it.
 
-| Command                | Purpose                                  |
-| ---------------------- | ---------------------------------------- |
-| `npm run check:node`   | Validate the runtime                     |
-| `npm run format:check` | Check project formatting                 |
-| `npm run format`       | Apply project formatting                 |
-| `npm run lint`         | Check TypeScript and JavaScript          |
-| `npm run typecheck`    | Strict TypeScript validation             |
-| `npm test`             | Run Vitest                               |
-| `npm run build`        | Compile foundation scripts               |
-| `npm run verify`       | Run the entire foundation check sequence |
+| Command                | Purpose                                          |
+| ---------------------- | ------------------------------------------------ |
+| `npm run check:node`   | Validate the runtime                             |
+| `npm run format:check` | Check project formatting                         |
+| `npm run format`       | Apply project formatting                         |
+| `npm run lint`         | Check TypeScript and JavaScript                  |
+| `npm run typecheck`    | Strict TypeScript validation                     |
+| `npm test`             | Run Vitest                                       |
+| `npm run build`        | Compile scripts and fixture production           |
+| `npm run verify`       | Run all local checks, including the label freeze |
 
-The current tests exercise Node compatibility. Regression evaluation and the
-GitHub Action will be added in later phases.
+Run the P2 controls from the repository root:
+
+- `npm run test:cpq` checks integer pricing boundaries and invalid inputs.
+- `npm run test:scenarios` builds trusted disposable snapshots and executes the same selected assertion against base and head.
+- `npm run eval:labels` checks the frozen data digest and development mappings.
+
+See the [four business oracles](fixtures/mini-cpq/ORACLES.md), [benchmark protocol](eval/golden-prs/README.md) and [reference runs](evidence/phases/02-oracles.md). P2 awaits independent review and owner sign-off.

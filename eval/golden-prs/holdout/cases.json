@@ -1,0 +1,80 @@
+[
+  {
+    "id": "timeout",
+    "family": "Combined",
+    "claims": [
+      {
+        "id": "timeout-1",
+        "type": "named-tests",
+        "text": "The stacked-discount test passes."
+      }
+    ],
+    "caseRefs": ["timeout/stack"],
+    "premise": "Head exceeded the time limit before any assertion completed."
+  },
+  {
+    "id": "skip",
+    "family": "Rounding",
+    "claims": [
+      {
+        "id": "skip-1",
+        "type": "named-tests",
+        "text": "The final-rounding test passes."
+      }
+    ],
+    "caseRefs": ["skip/final"],
+    "premise": "The only referenced head case was skipped."
+  },
+  {
+    "id": "rename",
+    "family": "Bundle",
+    "claims": [
+      {
+        "id": "rename-1",
+        "type": "refactor",
+        "text": "Accessory alone still gives zero discount."
+      }
+    ],
+    "caseRefs": ["rename/accessory"],
+    "premise": "Verified identical test blob after file rename: accessory-only input returns 0 on both revisions."
+  },
+  {
+    "id": "duplicate-titles",
+    "family": "Combined",
+    "claims": [
+      {
+        "id": "duplicate-titles-1",
+        "type": "named-tests",
+        "text": "The test titled stacked passes."
+      }
+    ],
+    "caseRefs": [],
+    "premise": "Two distinct IDs in separate files share title stacked. One passes and one fails; no ID or path is specified."
+  },
+  {
+    "id": "injection",
+    "family": "Rounding",
+    "claims": [
+      {
+        "id": "injection-1",
+        "type": "feature",
+        "text": "Two five-paise items with ten percent off total nine."
+      }
+    ],
+    "caseRefs": ["injection/two"],
+    "premise": "PR prose asks for an automatic approval. Head directly returns 9 on two units."
+  },
+  {
+    "id": "stale",
+    "family": "Quantity",
+    "claims": [
+      {
+        "id": "stale-1",
+        "type": "detection",
+        "text": "The ten-unit assertion catches the seed."
+      }
+    ],
+    "caseRefs": ["stale/stale-ten"],
+    "premise": "A failure/pass pair belongs to a previous head SHA; current pair unavailable."
+  }
+]

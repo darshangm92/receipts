@@ -4,5 +4,12 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["scripts/**/*.ts", "tests/**/*.ts", "vitest.config.ts"]
+  "include": [
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "fixtures/mini-cpq/src/**/*.ts",
+    "fixtures/mini-cpq/scenarios/**/*.ts",
+    "fixtures/mini-cpq/tests/**/*.ts",
+    "vitest.config.ts"
+  ]
 }

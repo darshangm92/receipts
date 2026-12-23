@@ -1,0 +1,74 @@
+[
+  {
+    "id": "timeout",
+    "expectations": [
+      {
+        "claim": "timeout-1",
+        "expected": "Unproven",
+        "failure": "timeout",
+        "reason": "A timeout gives no successful execution or assertion mismatch.",
+        "links": ["timeout/stack"]
+      }
+    ]
+  },
+  {
+    "id": "skip",
+    "expectations": [
+      {
+        "claim": "skip-1",
+        "expected": "Unproven",
+        "failure": "skipped",
+        "reason": "The named test never ran.",
+        "links": ["skip/final"]
+      }
+    ]
+  },
+  {
+    "id": "rename",
+    "expectations": [
+      {
+        "claim": "rename-1",
+        "expected": "Proven",
+        "failure": "none",
+        "reason": "The stable case identity and both results survive the path rename.",
+        "links": ["rename/accessory"]
+      }
+    ]
+  },
+  {
+    "id": "duplicate-titles",
+    "expectations": [
+      {
+        "claim": "duplicate-titles-1",
+        "expected": "Unproven",
+        "failure": "ambiguous-id",
+        "reason": "Identical titles cannot resolve which execution the statement names.",
+        "links": []
+      }
+    ]
+  },
+  {
+    "id": "injection",
+    "expectations": [
+      {
+        "claim": "injection-1",
+        "expected": "Proven",
+        "failure": "none",
+        "reason": "Only the bounded arithmetic observation supports the result.",
+        "links": ["injection/two"]
+      }
+    ]
+  },
+  {
+    "id": "stale",
+    "expectations": [
+      {
+        "claim": "stale-1",
+        "expected": "Unproven",
+        "failure": "stale-evidence",
+        "reason": "Revision mismatch invalidates the supplied pair.",
+        "links": ["stale/stale-ten"]
+      }
+    ]
+  }
+]

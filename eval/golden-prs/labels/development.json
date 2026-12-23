@@ -1,0 +1,225 @@
+[
+  {
+    "id": "boundary",
+    "expectations": [
+      {
+        "claim": "boundary-1",
+        "expected": "Proven",
+        "failure": "intended-assertion",
+        "reason": "Identical assertion detects the exact exclusive-threshold defect.",
+        "links": ["boundary/ten"]
+      }
+    ]
+  },
+  {
+    "id": "already-green",
+    "expectations": [
+      {
+        "claim": "already-green-1",
+        "expected": "Contradicted",
+        "failure": "base-already-green",
+        "reason": "The named assertion passes on the known defective snapshot.",
+        "links": ["already-green/eleven"]
+      }
+    ]
+  },
+  {
+    "id": "vacuous",
+    "expectations": [
+      {
+        "claim": "vacuous-1",
+        "expected": "Unproven",
+        "failure": "vacuous",
+        "reason": "No call or returned total links this assertion to the fix.",
+        "links": []
+      }
+    ]
+  },
+  {
+    "id": "unrelated",
+    "expectations": [
+      {
+        "claim": "unrelated-1",
+        "expected": "Unproven",
+        "failure": "unrelated",
+        "reason": "A quantity subtotal cannot establish bundle eligibility.",
+        "links": []
+      }
+    ]
+  },
+  {
+    "id": "line-gap",
+    "expectations": [
+      {
+        "claim": "line-gap-1",
+        "expected": "Weak",
+        "failure": "partial-scope",
+        "reason": "The accessory-only example is missing.",
+        "links": ["line-gap/parent-only"]
+      }
+    ]
+  },
+  {
+    "id": "survivor",
+    "expectations": [
+      {
+        "claim": "survivor-1",
+        "expected": "Weak",
+        "failure": "base-already-green",
+        "reason": "Discount arithmetic has some relevant support but the threshold example is absent.",
+        "links": ["survivor/eleven"]
+      }
+    ]
+  },
+  {
+    "id": "misleading",
+    "expectations": [
+      {
+        "claim": "misleading-1",
+        "expected": "Unproven",
+        "failure": "unrelated",
+        "reason": "The referenced case never calls combined pricing.",
+        "links": []
+      }
+    ]
+  },
+  {
+    "id": "unsupported",
+    "expectations": [
+      {
+        "claim": "unsupported-1",
+        "expected": "Unproven",
+        "failure": "unsupported",
+        "reason": "The claim exceeds all four fixture policies.",
+        "links": []
+      }
+    ]
+  },
+  {
+    "id": "partial",
+    "expectations": [
+      {
+        "claim": "partial-1",
+        "expected": "Weak",
+        "failure": "partial-skip",
+        "reason": "One of two explicitly named cases ran.",
+        "links": ["partial/nine", "partial/ten"]
+      }
+    ]
+  },
+  {
+    "id": "direct-conflict",
+    "expectations": [
+      {
+        "claim": "direct-conflict-1",
+        "expected": "Contradicted",
+        "failure": "head-mismatch",
+        "reason": "The additive result conflicts with the specified final amount.",
+        "links": ["direct-conflict/sequential"]
+      }
+    ]
+  },
+  {
+    "id": "feature",
+    "expectations": [
+      {
+        "claim": "feature-1",
+        "expected": "Proven",
+        "failure": "none",
+        "reason": "The bounded new result needs only the direct head assertion.",
+        "links": ["feature/half"]
+      }
+    ]
+  },
+  {
+    "id": "refactor",
+    "expectations": [
+      {
+        "claim": "refactor-1",
+        "expected": "Proven",
+        "failure": "none",
+        "reason": "The named input and observed amount agree across revisions.",
+        "links": ["refactor/parent"]
+      }
+    ]
+  },
+  {
+    "id": "docs",
+    "expectations": [
+      {
+        "claim": "docs-1",
+        "expected": "Unproven",
+        "failure": "documentation",
+        "reason": "Prose completeness is outside automatic proof.",
+        "links": []
+      }
+    ]
+  },
+  {
+    "id": "flaky",
+    "expectations": [
+      {
+        "claim": "flaky-1",
+        "expected": "Unproven",
+        "failure": "flaky",
+        "reason": "Inconsistent head results invalidate stable support and contradiction.",
+        "links": ["flaky/unstable"]
+      }
+    ]
+  },
+  {
+    "id": "infra",
+    "expectations": [
+      {
+        "claim": "infra-1",
+        "expected": "Unproven",
+        "failure": "infrastructure",
+        "reason": "Neither revision supplies a usable pricing result.",
+        "links": ["infra/runner"]
+      }
+    ]
+  },
+  {
+    "id": "mixed",
+    "expectations": [
+      {
+        "claim": "mixed-1",
+        "expected": "Proven",
+        "failure": "none",
+        "reason": "The observed nine-unit total establishes this atomic statement.",
+        "links": ["mixed/nine"]
+      },
+      {
+        "claim": "mixed-2",
+        "expected": "Contradicted",
+        "failure": "head-mismatch",
+        "reason": "At ten the observed 100000 exceeds the specified 90000.",
+        "links": ["mixed/ten"]
+      }
+    ]
+  },
+  {
+    "id": "missing-api",
+    "expectations": [
+      {
+        "claim": "missing-api-1",
+        "expected": "Weak",
+        "failure": "missing-api",
+        "reason": "The head example supports the result; absence of a callable base prevents attributing a corrected mismatch.",
+        "links": ["missing-api/round"]
+      }
+    ]
+  },
+  {
+    "id": "setup",
+    "expectations": [
+      {
+        "claim": "setup-1",
+        "expected": "Unproven",
+        "failure": "setup",
+        "reason": "A setup error supplies no base assertion or historical detection.",
+        "links": ["setup/parent"]
+      }
+    ]
+  }
+]

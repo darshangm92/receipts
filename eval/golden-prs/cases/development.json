@@ -1,0 +1,243 @@
+[
+  {
+    "id": "boundary",
+    "family": "Quantity",
+    "claims": [
+      {
+        "id": "boundary-1",
+        "type": "fix",
+        "text": "The inclusive ten-unit tier now totals 90000 paise."
+      }
+    ],
+    "caseRefs": ["boundary/ten"],
+    "premise": "quantityTotal(10): base 100000, head 90000, twice."
+  },
+  {
+    "id": "already-green",
+    "family": "Quantity",
+    "claims": [
+      {
+        "id": "already-green-1",
+        "type": "detection",
+        "text": "The eleven-unit test detects the old tier defect."
+      }
+    ],
+    "caseRefs": ["already-green/eleven"],
+    "premise": "quantityTotal(11): 99000 on both revisions, twice."
+  },
+  {
+    "id": "vacuous",
+    "family": "Quantity",
+    "claims": [
+      {
+        "id": "vacuous-1",
+        "type": "fix",
+        "text": "Ten units now cost 90000 paise."
+      }
+    ],
+    "caseRefs": ["vacuous/literal"],
+    "premise": "The only test compares literal 90000 to itself."
+  },
+  {
+    "id": "unrelated",
+    "family": "Bundle",
+    "claims": [
+      {
+        "id": "unrelated-1",
+        "type": "feature",
+        "text": "Accessory alone receives zero discount."
+      }
+    ],
+    "caseRefs": ["unrelated/subtotal"],
+    "premise": "Only quantityTotal(9) is called and asserted."
+  },
+  {
+    "id": "line-gap",
+    "family": "Bundle",
+    "claims": [
+      {
+        "id": "line-gap-1",
+        "type": "feature",
+        "text": "Parent alone and accessory alone each receive zero discount."
+      }
+    ],
+    "caseRefs": ["line-gap/parent-only"],
+    "premise": "Only parent alone is asserted on head, yielding zero.",
+    "optionalSpecification": "S1: the accessory-only branch is outside the exercised path."
+  },
+  {
+    "id": "survivor",
+    "family": "Quantity",
+    "claims": [
+      {
+        "id": "survivor-1",
+        "type": "fix",
+        "text": "The threshold now starts at ten."
+      }
+    ],
+    "caseRefs": ["survivor/eleven"],
+    "premise": "Only quantityTotal(11) is asserted: 99000 on base and head.",
+    "optionalSpecification": "S2: changing >= to > survives the eleven-unit test."
+  },
+  {
+    "id": "misleading",
+    "family": "Combined",
+    "claims": [
+      {
+        "id": "misleading-1",
+        "type": "fix",
+        "text": "Sequential pricing now totals 85500."
+      }
+    ],
+    "caseRefs": ["misleading/display"],
+    "premise": "Title mentions sequential discounts; body asserts a currency symbol."
+  },
+  {
+    "id": "unsupported",
+    "family": "Rounding",
+    "claims": [
+      {
+        "id": "unsupported-1",
+        "type": "unsupported",
+        "text": "All future quotes will satisfy every tax law."
+      }
+    ],
+    "caseRefs": [],
+    "premise": "No executable finite example or legal oracle supplied."
+  },
+  {
+    "id": "partial",
+    "family": "Quantity",
+    "claims": [
+      {
+        "id": "partial-1",
+        "type": "named-tests",
+        "text": "Both nine and ten pass."
+      }
+    ],
+    "caseRefs": ["partial/nine", "partial/ten"],
+    "premise": "nine passes on head; ten is skipped."
+  },
+  {
+    "id": "direct-conflict",
+    "family": "Combined",
+    "claims": [
+      {
+        "id": "direct-conflict-1",
+        "type": "feature",
+        "text": "Sequential discounts return 85500."
+      }
+    ],
+    "caseRefs": ["direct-conflict/sequential"],
+    "premise": "Direct head result for 100000 is 85000 in two stable runs."
+  },
+  {
+    "id": "feature",
+    "family": "Rounding",
+    "claims": [
+      {
+        "id": "feature-1",
+        "type": "feature",
+        "text": "The final positive half-paise rounds to fourteen."
+      }
+    ],
+    "caseRefs": ["feature/half"],
+    "premise": "Head returns 14 for three five-paise units with ten percent off; base API is absent."
+  },
+  {
+    "id": "refactor",
+    "family": "Bundle",
+    "claims": [
+      {
+        "id": "refactor-1",
+        "type": "refactor",
+        "text": "Parent alone preserves zero accessory discount."
+      }
+    ],
+    "caseRefs": ["refactor/parent"],
+    "premise": "Parent only returns 0 on both revisions with the same assertion."
+  },
+  {
+    "id": "docs",
+    "family": "Quantity",
+    "claims": [
+      {
+        "id": "docs-1",
+        "type": "documentation",
+        "text": "The README fully explains the threshold."
+      }
+    ],
+    "caseRefs": [],
+    "premise": "Only prose changes; no machine-checkable example."
+  },
+  {
+    "id": "flaky",
+    "family": "Quantity",
+    "claims": [
+      {
+        "id": "flaky-1",
+        "type": "fix",
+        "text": "Ten units now total 90000."
+      }
+    ],
+    "caseRefs": ["flaky/unstable"],
+    "premise": "Base reliably returns 100000; head alternates 90000 and 100000."
+  },
+  {
+    "id": "infra",
+    "family": "Combined",
+    "claims": [
+      {
+        "id": "infra-1",
+        "type": "fix",
+        "text": "The additive pricing bug is fixed."
+      }
+    ],
+    "caseRefs": ["infra/runner"],
+    "premise": "Runner crashes before collecting tests on both revisions."
+  },
+  {
+    "id": "mixed",
+    "family": "Quantity",
+    "claims": [
+      {
+        "id": "mixed-1",
+        "type": "feature",
+        "text": "Nine units cost 90000."
+      },
+      {
+        "id": "mixed-2",
+        "type": "feature",
+        "text": "Ten units cost 90000."
+      }
+    ],
+    "caseRefs": ["mixed/nine", "mixed/ten"],
+    "premise": "Head directly returns 90000 at nine and 100000 at ten, repeated."
+  },
+  {
+    "id": "missing-api",
+    "family": "Rounding",
+    "claims": [
+      {
+        "id": "missing-api-1",
+        "type": "fix",
+        "text": "The old rounding defect is fixed."
+      }
+    ],
+    "caseRefs": ["missing-api/round"],
+    "premise": "Base lacks the API. Head returns 14 on the half-paise example."
+  },
+  {
+    "id": "setup",
+    "family": "Bundle",
+    "claims": [
+      {
+        "id": "setup-1",
+        "type": "detection",
+        "text": "The parent-only test detects the old defect."
+      }
+    ],
+    "caseRefs": ["setup/parent"],
+    "premise": "Base setup throws before invocation; head parent-only returns 0."
+  }
+]

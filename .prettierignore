@@ -5,3 +5,4 @@ coverage/
 package-lock.json
 PLAN.md
 AGENTS.md
+eval/golden-prs/holdout/

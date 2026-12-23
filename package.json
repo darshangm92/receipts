@@ -19,8 +19,11 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && vitest run",
-    "build": "tsc -p tsconfig.build.json",
-    "verify": "npm run check:node && npm run format:check && npm run lint && npm run typecheck && npm test"
+    "build": "tsc -p tsconfig.build.json && tsc -p fixtures/mini-cpq/tsconfig.build.json",
+    "verify": "npm run check:node && npm run format:check && npm run lint && npm run typecheck && npm test && npm run eval:labels",
+    "test:cpq": "vitest run fixtures/mini-cpq/tests",
+    "test:scenarios": "vitest run tests/scenarios.test.ts",
+    "eval:labels": "node scripts/check-labels.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

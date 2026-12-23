@@ -22,7 +22,7 @@ npm run verify
 ```
 
 PowerShell users can substitute `npm.cmd` for `npm` if required by their
-execution policy. The lockfile pins dependencies. Install lifecycle scripts
+execution policy. Repository text checks out as LF, including on Windows with autocrlf enabled. The runtime check accepts canonical Node 24 release triples without leading zeroes. Use `npm ci` to recover a stale installed tree. The lockfile pins dependencies. Install lifecycle scripts
 are disabled by default. Review any future package-specific script requirement
 before enabling it.
 

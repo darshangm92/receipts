@@ -1,17 +1,3 @@
 # Progress
 
-- Current phase: P1 — foundation checkpoint.
-- Completed phases: Stage 0A, Stage 0B and P1 local verification.
-- Latest verified commit: the foundation commit containing this checkpoint,
-  once created. Resolve its SHA with `git log -1 -- PROGRESS.md`.
-- Approved scope: regression-first release, advisory verdicts, optional coverage
-  and mutations.
-- Verification: clean lockfile installation, runtime check, formatter, lint,
-  strict type checking, 9/9 tests and build passed.
-- Known limitations: application features and hosted verification are planned.
-- Pending approvals: external publication, live paid extraction and final
-  submission. Official submission details remain to be confirmed.
-- Next action: P2 business oracle and benchmark freeze, after recording the
-  initial commit.
-
-See [the evidence index](evidence/README.md) for the phase record.
+Reviewed foundation d95a9a712354e7314e58045b2479f9e3ea9ec7df received an independent CONDITIONAL PASS for P1 only. See the [foundation record](evidence/phases/01-foundations.md) for the initial dependency failure and recovery. This corrective checkpoint covers LF checkout, canonical version grammar and source/compiled process checks. Next phase is P2. Registry-backed advisory coverage, publisher identity, hosted verification and organizer confirmation remain pending. External publication, spending and submission require owner approval.

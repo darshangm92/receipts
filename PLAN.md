@@ -4,7 +4,7 @@
 
 **Stage 0B · 23 December 2026 · Owner approved**
 
-Decision record for a regression-first release. No implementation, verification runs, deployments or spending have taken place. Dates are targets in IST unless specified. Every project command and path below is planned, apart from this document and AGENTS.md. The owner starts implementation with **APPROVE PLAN — START PHASE 1**.
+The owner approved local implementation. See §21 and PROGRESS.md for implemented commands and verified checkpoints. Dates are targets in IST.
 
 ## 1. Executive summary
 
@@ -256,7 +256,7 @@ Use an interim evidence index for discovery, architecture, building, testing, de
 
 ## 19. Dependencies and cost considerations
 
-Use npm workspaces and a committed lockfile. Verify current package compatibility and publisher identity when implementing. Minimize runtime dependencies. Use Node built-ins for Git/process boundaries, Zod for data, Vitest and Playwright for testing, React/Vite for UI, official GitHub toolkit APIs for Action plumbing and an optional OpenAI SDK adapter. Lock trusted builds, review lifecycle scripts and pin workflow dependencies. No services or installations are needed for planning.
+Use npm workspaces and a committed lockfile. Offline audit advisory coverage is unknown. A dated registry-backed check and publisher review await authorized connectivity. Minimize runtime dependencies. Use Node built-ins for Git/process boundaries, Zod for data, Vitest and Playwright for testing, React/Vite for UI, official GitHub toolkit APIs for Action plumbing and an optional OpenAI SDK adapter. Lock trusted builds, review lifecycle scripts and pin workflow dependencies. No services or installations are needed for planning.
 
 | Extraction option | Reliability, security and operations |
 | --- | --- |
@@ -449,4 +449,4 @@ Use lower effort for routine edits and reserve high effort for ambiguous logic, 
 | Submission-ready | Earlier states, or an explicitly owner-approved fallback, plus verified rules, complete evidence pack, public runnable result and owner sign-off. |
 | Submitted | Owner-authorized completion has an authentic confirmation. |
 
-Current state is **planning only**. Approval authorizes Phase 1 and the subsequent local workflow within agreed scope. Spending, sign-in, remote changes, deployment, irreversible operations and submission retain their separate approval boundaries.
+Current local status is recorded in PROGRESS.md. Approval authorizes Phase 1 and the subsequent local workflow within agreed scope. Spending, sign-in, remote changes, deployment, irreversible operations and submission retain their separate approval boundaries.

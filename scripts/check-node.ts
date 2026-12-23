@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export function assertSupportedNode(version: string): void {
-  if (!/^24\.\d+\.\d+$/.test(version)) {
+  if (!/^24\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(version)) {
     throw new Error(`Receipts requires Node.js 24.x (received ${version}).`);
   }
 }

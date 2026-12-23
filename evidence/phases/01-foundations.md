@@ -12,7 +12,7 @@ Status: local verification passed.
   metadata confirmed updated TypeScript ESLint accepts ESLint 10. Updated to
   ESLint 10.17.0 and @eslint/js 10.0.1, then repeated checks.
 - `npm ci --offline` installed 140 packages from the lockfile and cache.
-  npm reported zero known vulnerabilities in its audit output.
+  Offline npm output reported zero findings. Advisory coverage and freshness were unknown.
 - `npm run verify` passed all six checks: runtime, formatting, lint, strict
   types, Vitest (one file, nine tests), and compilation.
 - Runtime tests rejected six unsupported or malformed version inputs and
@@ -32,4 +32,10 @@ are disabled. The lockfile is authoritative for reproducible setup.
 No blocking findings remain from the completed local checks. Hosted Linux
 execution and application behavior remain future verification tasks.
 
-Resolve the baseline commit with `git log -1 -- evidence/phases/01-foundations.md`.
+Reviewed baseline: d95a9a712354e7314e58045b2479f9e3ea9ec7df. The subsequent independent review in local docs/INDEPENDENT_REVIEW.md gave CONDITIONAL PASS for P1 only. Its initial installed tree failed at Vitest startup resolving rolldown/parseAst. No tests ran in that attempt. Clean reinstall restored 9/9 on the LF checkout. The CRLF trial failed formatting.
+
+## Corrective checkpoint
+
+M-01: a new local Windows clone with no working tree, core.autocrlf=true and a checkout of the staged tree (git read-tree --reset -u) reported i/lf and w/lf for all 20 tracked paths. Offline clean installation added 140 packages. Aggregate verification passed formatting, lint, strict types, build, runtime and 18/18 tests in two files. M-02: no live audit was performed. A dated advisory and publisher check remains pending authorization.
+
+L-01 and L-02: 14 predicate inputs and four child process cases cover both entry points, success output and simulated wrong-major diagnostics/exit 1. The build runs explicitly before tests because install scripts are disabled. L-03: the actual review SHA and status are now recorded. Self-review by Codex (GPT-6, effort unavailable). I-01 follows in P2. The initial restricted corrective install failed reading the cache (EPERM). Authorized offline clean reinstall succeeded.

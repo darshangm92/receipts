@@ -1,0 +1,60 @@
+import { createHash } from 'node:crypto';
+import { lstatSync, readFileSync, realpathSync } from 'node:fs';
+import { join } from 'node:path';
+import { selected, type Scenario } from '../contracts/records.ts';
+import { pins } from '../evidence/profile.ts';
+
+export const digest = (data: Buffer) =>
+  createHash('sha256').update(data).digest('hex');
+export function regular(root: string, path: string) {
+  if (
+    !/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*$/.test(
+      path,
+    )
+  )
+    throw new Error('UNSAFE_PATH');
+  let file = root;
+  for (const part of path.split('/')) {
+    file = join(file, part);
+    if (lstatSync(file).isSymbolicLink() || realpathSync.native(file) !== file)
+      throw new Error('UNSAFE_LINK');
+  }
+  const stat = lstatSync(file);
+  if (!stat.isFile() || stat.nlink !== 1 || stat.size > 1024 * 1024)
+    throw new Error('INVALID_FILE');
+  return readFileSync(file);
+}
+
+export function inputs(title: Scenario) {
+  const root = realpathSync.native('.');
+  const read = (path: string, pin: string) => {
+    const data = regular(root, path);
+    if (digest(data) !== pin) throw new Error('UNTRUSTED_BYTES');
+    return data;
+  };
+  const cpq = 'fixtures/mini-cpq/';
+  const shared = {
+    'package.json': read(cpq + 'package.json', pins.manifest),
+    'package-lock.json': read('package-lock.json', pins.lockfile),
+    'vitest.config.mjs': read(cpq + 'scenarios/harness.mjs', pins.config),
+  };
+  const base = read(cpq + 'scenarios/base/pricing.ts', pins.base);
+  const head = read(cpq + 'src/pricing.ts', pins.head);
+  const test = read(cpq + 'scenarios/' + title + '.ts', pins[title]);
+  read(
+    'node_modules/vitest/package.json',
+    'e5a6d55e103f04929442595df0f641f128b02fd706ff01474c094863b44511d0',
+  );
+  read(
+    'node_modules/vitest/vitest.mjs',
+    '39db22f579acf5639bbb17a261408debbde03f4692c0c439e77e7f13aeba74d6',
+  );
+  return {
+    base: { ...shared, 'src/pricing.ts': base },
+    head: { ...shared, 'src/pricing.ts': head, [selected]: test },
+  };
+}
+export function verifyFiles(root: string, files: Record<string, Buffer>) {
+  for (const [path, bytes] of Object.entries(files))
+    if (!regular(root, path).equals(bytes)) throw new Error('WORKTREE_DRIFT');
+}

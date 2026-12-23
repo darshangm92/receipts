@@ -6,6 +6,7 @@
   },
   "include": [
     "scripts/**/*.ts",
+    "packages/**/*.ts",
     "tests/**/*.ts",
     "fixtures/mini-cpq/src/**/*.ts",
     "fixtures/mini-cpq/scenarios/**/*.ts",

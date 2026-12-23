@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "evaluator": "0.1.0",
+  "source": "local-trusted-fixture",
+  "repository": "mini-cpq",
+  "pr": null,
+  "run": "86376dc7-956e-4821-bf0b-333a42722ef1",
+  "attempt": 1,
+  "revisions": {
+    "baseTip": "12f3f1f2d5e15f1fc4b9661072e54bf616cd5b5b",
+    "head": "780bddba14ca316d084446936059659b1521e076",
+    "mergeBase": "12f3f1f2d5e15f1fc4b9661072e54bf616cd5b5b"
+  },
+  "configDigest": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8",
+  "tools": {
+    "node": "24.15.0",
+    "vitest": "4.1.12"
+  },
+  "selection": {
+    "version": 1,
+    "path": "scenarios/selected.test.ts",
+    "blob": "e9fd4679b414a3bc2398b5238b81985f92c59f0c",
+    "testSha256": "63603d61efd73b7eed750aa67c528a3ae1d36113c8a46577d5548ea012af39ce",
+    "production": {
+      "base": "94de3493a3e99058d8ecccc38fa12dfb7e317839541d266701cd7c0fe02638ae",
+      "head": "ac4f1f5559e7f55580ac258aa8398644011386f9a7456b6a7c009269edd2a163"
+    },
+    "config": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8",
+    "manifest": "5482f8e0191f1055d93d0053dd307ffe4027b45cb902fef6537d0232b175289b",
+    "lockfile": "54576dcb2496211e1e1581c856a26ea6ed2b9bc427875e40de83d26d249bcabe",
+    "verifiedRuns": 4,
+    "overlay": ["scenarios/selected.test.ts"]
+  },
+  "extraction": {
+    "mode": "explicit",
+    "status": "completed",
+    "version": 1,
+    "errors": [],
+    "redactions": 0
+  },
+  "claims": [
+    {
+      "version": 1,
+      "id": "already-green-1",
+      "source": "title",
+      "excerpt": "The eleven-unit test detects the old tier defect.",
+      "start": 0,
+      "end": 49,
+      "type": "detection",
+      "testable": true,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 11,
+      "expected": 99000,
+      "caseId": "already-green/eleven",
+      "title": "already-green",
+      "path": "scenarios/selected.test.ts",
+      "requires": ["regression"],
+      "extraction": "explicit"
+    }
+  ],
+  "observations": [
+    {
+      "version": 1,
+      "id": "base-1",
+      "kind": "direct-assertion",
+      "revision": "base",
+      "commit": "12f3f1f2d5e15f1fc4b9661072e54bf616cd5b5b",
+      "caseId": "already-green/eleven",
+      "attempt": 1,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 11,
+      "expected": 99000,
+      "actual": 99000,
+      "outcome": "pass",
+      "failure": "none",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 5.437200000000075,
+      "artifact": "receipt.json"
+    },
+    {
+      "version": 1,
+      "id": "base-2",
+      "kind": "direct-assertion",
+      "revision": "base",
+      "commit": "12f3f1f2d5e15f1fc4b9661072e54bf616cd5b5b",
+      "caseId": "already-green/eleven",
+      "attempt": 2,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 11,
+      "expected": 99000,
+      "actual": 99000,
+      "outcome": "pass",
+      "failure": "none",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 4.078100000000063,
+      "artifact": "receipt.json"
+    },
+    {
+      "version": 1,
+      "id": "head-1",
+      "kind": "direct-assertion",
+      "revision": "head",
+      "commit": "780bddba14ca316d084446936059659b1521e076",
+      "caseId": "already-green/eleven",
+      "attempt": 1,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 11,
+      "expected": 99000,
+      "actual": 99000,
+      "outcome": "pass",
+      "failure": "none",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 3.835199999999986,
+      "artifact": "receipt.json"
+    },
+    {
+      "version": 1,
+      "id": "head-2",
+      "kind": "direct-assertion",
+      "revision": "head",
+      "commit": "780bddba14ca316d084446936059659b1521e076",
+      "caseId": "already-green/eleven",
+      "attempt": 2,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 11,
+      "expected": 99000,
+      "actual": 99000,
+      "outcome": "pass",
+      "failure": "none",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 4.801099999999906,
+      "artifact": "receipt.json"
+    }
+  ],
+  "checks": [
+    {
+      "version": 1,
+      "id": "regression",
+      "claimIds": ["already-green-1"],
+      "collector": "vitest-direct-v1",
+      "status": "completed",
+      "evidenceIds": ["base-1", "base-2", "head-1", "head-2"],
+      "exclusions": [],
+      "reason": "base-already-green"
+    }
+  ],
+  "decisions": [
+    {
+      "version": 1,
+      "claimId": "already-green-1",
+      "rule": "direct-regression",
+      "ruleVersion": "1.0.0",
+      "verdict": "Contradicted",
+      "evidenceIds": ["base-1", "base-2", "head-1", "head-2"],
+      "limitations": "Two attempts per side cannot exclude all flakes.",
+      "rationale": "base-already-green",
+      "nextAction": "Test the defective input."
+    }
+  ],
+  "overall": {
+    "total": 1,
+    "priority": "Contradicted"
+  },
+  "optional": {
+    "coverage": "not run",
+    "mutation": "not run"
+  },
+  "reproduce": {
+    "scenario": "already-green",
+    "attemptsPerSide": 2
+  }
+}

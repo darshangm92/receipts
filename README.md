@@ -1,0 +1,41 @@
+# Receipts
+
+AI agents say the tests pass. Receipts makes them show it.
+
+Receipts is a regression-first GitHub Action project that will evaluate whether
+pull request claims are supported by reproducible test evidence. The initial
+target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
+
+## Current development
+
+Phase 1 establishes the local engineering foundation. See [PLAN.md](PLAN.md)
+for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and
+[PROGRESS.md](PROGRESS.md) for verified progress.
+
+## Local setup
+
+Use Node.js 24 and npm 11. Run from the repository root:
+
+```sh
+npm ci
+npm run verify
+```
+
+PowerShell users can substitute `npm.cmd` for `npm` if required by their
+execution policy. The lockfile pins dependencies. Install lifecycle scripts
+are disabled by default. Review any future package-specific script requirement
+before enabling it.
+
+| Command                | Purpose                                  |
+| ---------------------- | ---------------------------------------- |
+| `npm run check:node`   | Validate the runtime                     |
+| `npm run format:check` | Check project formatting                 |
+| `npm run format`       | Apply project formatting                 |
+| `npm run lint`         | Check TypeScript and JavaScript          |
+| `npm run typecheck`    | Strict TypeScript validation             |
+| `npm test`             | Run Vitest                               |
+| `npm run build`        | Compile foundation scripts               |
+| `npm run verify`       | Run the entire foundation check sequence |
+
+The current tests exercise Node compatibility. Regression evaluation and the
+GitHub Action will be added in later phases.

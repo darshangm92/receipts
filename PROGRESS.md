@@ -1,6 +1,6 @@
 # Progress
 
-P5 passed local verification and awaits independent review. The owner authorized P5 with “Start Building Phase 5” while the P4 review was pending. The [P4 evidence](evidence/phases/04-attribution.md) records the distinction between two real comparisons and 16 stipulated scenarios. P3 produced two [local receipts](evidence/phases/03-local-receipt.md). The [P2 corrections](evidence/phases/02-corrections.md) passed independent implementation review and fresh Windows verification (48/48), satisfying the owner's conditional P3 authorization.
+The owner reported independent FAIL verdicts for P4 and P5 and authorized focused local corrections. See the corrective checkpoints below. The owner authorized P5 with “Start Building Phase 5” while the P4 review was pending. The [P4 evidence](evidence/phases/04-attribution.md) records the distinction between two real comparisons and 16 stipulated scenarios. P3 produced two [local receipts](evidence/phases/03-local-receipt.md). The [P2 corrections](evidence/phases/02-corrections.md) passed independent implementation review and fresh Windows verification (48/48), satisfying the owner's conditional P3 authorization.
 
 | Checkpoint                                              | Verified result                                                                                                                                        |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -31,3 +31,7 @@ Codex (GPT-6 family, exact variant and effort unavailable) implemented explicit 
 - The two claims share the same archived test. Only complete, independently matched sentences enter the rules. Live provider quality and costs remain unmeasured. Independent P4 and P5 review and owner decision precede P6.
 
 A registry-backed advisory check and publisher review await separate authorization. Hosted Linux execution, organizer confirmation, external publication, paid extraction and submission remain outstanding.
+
+## P4 corrective implementation
+
+Starting checkpoint `612e16d9416a107c77fc9f9eec5ebf9edac0f0c9`. The [P4 corrective self-review](evidence/phases/04-corrections.md) records the reproduced false proof, direct counterexample, fixes and remaining measurement limits. Local verification passed 204/204, with all frozen development metrics preserved. The owner authorized P5 corrections. Independent corrective re-review and the P6 decision remain pending.

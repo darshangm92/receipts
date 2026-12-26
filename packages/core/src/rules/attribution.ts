@@ -1,4 +1,4 @@
-import type { Atomic, Example } from '../claims/explicit.ts';
+import { operation, type Atomic, type Example } from '../claims/explicit.ts';
 import type { Observation, Outcome } from '../runners/attempts.ts';
 
 export const priorities = [
@@ -17,8 +17,6 @@ const next = {
   Contradicted: 'Investigate the counterexample.',
 };
 const usable = (value: Outcome) => value === 'pass' || value === 'mismatch';
-const equal = (a: Example | undefined, b: Example) =>
-  JSON.stringify(a) === JSON.stringify(b);
 
 function inconsistent(rows: Observation[], side: 'base' | 'head') {
   return (
@@ -35,13 +33,48 @@ export function decide(c: Atomic, observations: Observation[]) {
   const candidates = observations.filter((o) => c.refs.includes(o.id));
   const named = c.type === 'named-tests';
   const needsBase = !named && c.type !== 'feature';
-  const required = c.examples.map((e) =>
-    candidates.filter((o) => equal(o.site.example, e)),
-  );
-  const controls = candidates.filter((o) =>
-    c.controls.some((e) => equal(o.site.example, e)),
-  );
-  const rows = named ? candidates : [...required.flat(), ...controls];
+  function group(example: Example) {
+    const key = operation(example);
+    const peers = observations.filter(
+      (o) => o.site.example && operation(o.site.example) === key,
+    );
+    const oracle = (o: Observation) =>
+      o.site.example?.expected === example.expected;
+    const referenced = peers.filter(
+      (o) =>
+        c.refs.includes(o.id) &&
+        (oracle(o) || usable(o.head) || usable(o.base)),
+    );
+    const headConflict = inconsistent(peers, 'head');
+    const baseConflict = needsBase && inconsistent(peers, 'base');
+    const conflicts = referenced.length
+      ? peers.filter(
+          (o) =>
+            (headConflict && (usable(o.head) || o.head === 'flaky')) ||
+            (baseConflict && (usable(o.base) || o.base === 'flaky')),
+        )
+      : [];
+    return {
+      example,
+      referenced,
+      exact: referenced.filter(oracle),
+      headConflict,
+      baseConflict,
+      conflicts,
+    };
+  }
+  const required = c.examples.map(group);
+  const controls = c.controls.map(group);
+  const rows = named
+    ? candidates
+    : [
+        ...new Set(
+          [...required, ...controls].flatMap((g) => [
+            ...g.referenced,
+            ...g.conflicts,
+          ]),
+        ),
+      ];
   const links = rows.map((o) => o.id);
   function result(
     verdict: Verdict,
@@ -85,22 +118,27 @@ export function decide(c: Atomic, observations: Observation[]) {
     );
   }
 
-  // Invalidate conflicting evidence per example, retaining independent examples.
-  const stable = required.filter(
-    (group) =>
-      !inconsistent(group, 'head') &&
-      (!needsBase || !inconsistent(group, 'base')),
-  );
-  const direct = stable.flat();
+  // A head counterexample needs only a reliable head. Historical proof compares both revisions.
   if (
     (c.type === 'fix' || c.type === 'feature') &&
-    direct.some((o) => o.head === 'mismatch')
+    required.some(
+      (g) =>
+        !g.headConflict &&
+        g.referenced.some(
+          (o) => usable(o.head) && o.headValue !== g.example.expected,
+        ),
+    )
   )
     return result('Contradicted', 'head-mismatch');
+
+  const stable = required.filter((g) => !g.headConflict && !g.baseConflict);
+  const direct = stable.flatMap((g) => g.exact);
   if (
     c.type === 'refactor' &&
-    direct.some(
-      (o) => usable(o.head) && usable(o.base) && o.baseValue !== o.headValue,
+    stable.some((g) =>
+      g.referenced.some(
+        (o) => usable(o.head) && usable(o.base) && o.baseValue !== o.headValue,
+      ),
     )
   )
     return result('Contradicted', 'changed-result');
@@ -123,39 +161,51 @@ export function decide(c: Atomic, observations: Observation[]) {
         return o.base === 'mismatch';
     }
   };
-  const supported = stable.filter((group) => group.some(supports)).length;
+  const supported = stable.filter((group) => group.exact.some(supports)).length;
   const allReferences =
     c.type !== 'detection' ||
     (direct.length === c.refs.length && direct.every(supports));
+  const controlConflict = controls.some((g) => g.conflicts.length > 0);
   if (supported && supported === required.length && allReferences)
     return result(
       'Proven',
-      needsBase && c.type !== 'refactor' ? 'intended-assertion' : 'none',
+      controlConflict
+        ? 'conflicting-control'
+        : needsBase && c.type !== 'refactor'
+          ? 'intended-assertion'
+          : 'none',
+      controlConflict ? 'inconclusive' : 'completed',
     );
 
-  const partialControl = c.controls.some((e) => {
-    const related = controls.filter((o) => equal(o.site.example, e));
-    return (
-      !inconsistent(related, 'head') &&
-      !inconsistent(related, 'base') &&
-      related.some((o) => o.head === 'pass')
-    );
-  });
+  const partialControl = controls.some(
+    (g) =>
+      !g.headConflict &&
+      !g.baseConflict &&
+      g.exact.some((o) => o.head === 'pass'),
+  );
   const partial =
     supported > 0 ||
     partialControl ||
     (c.type !== 'detection' && direct.some((o) => o.head === 'pass'));
   const verdict = partial ? 'Weak' : 'Unproven';
-  if (stable.length !== required.length)
-    return result(verdict, 'flaky', 'inconclusive');
-  for (const o of direct) {
+  if ([...required, ...controls].some((g) => g.conflicts.length))
+    return result(
+      verdict,
+      [...required, ...controls].some((g) => g.conflicts.length > 1)
+        ? 'conflicting-results'
+        : 'flaky',
+      'inconclusive',
+    );
+  for (const o of stable.flatMap((g) => g.referenced)) {
     if (!usable(o.head)) return result(verdict, o.head, 'inconclusive');
     if (needsBase && !usable(o.base))
       return result(verdict, o.base, 'unavailable');
   }
   if (
     c.type === 'fix' &&
-    rows.some((o) => o.base === 'pass' && o.head === 'pass')
+    [...direct, ...controls.flatMap((g) => g.exact)].some(
+      (o) => o.base === 'pass' && o.head === 'pass',
+    )
   )
     return result(
       verdict,

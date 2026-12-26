@@ -1,3 +1,7 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+import { allocate } from '../../scripts/scratch.ts';
+import { replay, stipulated } from '../../packages/core/src/evidence/replay.ts';
 import { spawnSync } from 'node:child_process';
 import { it, expect } from 'vitest';
 
@@ -40,4 +44,36 @@ it('rejects replay traversal without logging the path', () => {
   expect(result.status).toBe(1);
   expect(result.stderr).not.toContain('private');
   expect(result.stdout).toBe('');
+});
+it('reassesses the archived counterexample and replays a stipulated copy with its own origin', () => {
+  const dir = allocate('reports');
+  try {
+    const receipt = 'evidence/p3/boundary/receipt.json';
+    const input = replay(readFileSync(receipt, 'utf8')).input;
+    const claim = input.declarations.claims[0];
+    if (!claim?.examples[0]) throw new Error('MISSING_FIXTURE');
+    claim.excerpt = input.declarations.title = 'Ten units cost 80000 paise.';
+    claim.end = claim.excerpt.length;
+    claim.examples[0].expected = 80000;
+    const folder = relative('.', dir.root).split(sep).join('/');
+    writeFileSync(
+      join(dir.root, 'claims.json'),
+      JSON.stringify(input.declarations),
+    );
+    writeFileSync(
+      join(dir.root, 'receipt.json'),
+      JSON.stringify(stipulated(input)),
+    );
+    const measured = run('--claims', receipt, folder + '/claims.json');
+    const synthetic = run(folder + '/receipt.json');
+    for (const r of [measured, synthetic]) {
+      expect(r.status).toBe(0);
+      expect(r.stdout).toContain('priority Contradicted');
+      expect(r.stdout).toContain('head-mismatch');
+    }
+    expect(measured.stdout).toContain('replay of local-trusted-fixture');
+    expect(synthetic.stdout).toContain('replay of stipulated');
+  } finally {
+    dir.cleanup();
+  }
 });

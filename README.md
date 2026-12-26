@@ -80,6 +80,8 @@ Use `replay` to validate and recompute an advisory without executing the submitt
 
 The [explicit schema](packages/core/src/claims/explicit.ts) binds each atomic declaration to exact title or body offsets (zero-based UTF-16, end exclusive). Provide candidate case IDs and bounded examples with the exported target, arguments and expected return. Separate optional controls can contribute partial support for a fix. Split independent statements. Mark incomplete extraction with `complete: false`. Authors supply these annotations. The parser cannot verify their meaning against free-form prose.
 
+Integrity checks compare eligible calls to the same target with identical typed arguments across the assessment, including cases omitted from a declaration. A repeatable direct head result can contradict a fix or feature even when the assertion expects another value. Positive regression proof still requires the referenced assertion and matching oracle.
+
 Discovery accepts one static Vitest case per file in the fixture syntax, with a direct named import, literal arguments and a single `toBe`. Dynamic cases, shared setup, mocks, wrappers and ambiguous changes cannot establish a result. The native runner remains restricted to the two pinned tests. Stipulated examples exercise rules offline. A well-formed receipt alone cannot authenticate its source. See the [P4 evidence](evidence/phases/04-attribution.md) for the decision traces, score and limits.
 
 ## Extract and replay claims offline

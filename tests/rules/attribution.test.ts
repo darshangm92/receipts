@@ -376,3 +376,183 @@ it('an unrelated pass cannot complete a partially supported claim', () => {
     excluded: ['already-green/eleven'],
   });
 });
+function secondTen(
+  test: ReturnType<typeof fixture>['test'],
+  expected: number,
+  base: number,
+  head: number,
+) {
+  const pair = (actual: number): Event[] =>
+    Array.from({ length: 2 }, () => ({
+      kind: 'assertion',
+      call: { target: 'src/pricing.ts#quantityTotal', args: [10], expected },
+      expected,
+      actual,
+      outcome: actual === expected ? 'pass' : 'mismatch',
+    }));
+  return {
+    ...test,
+    id: 'conflict/ten',
+    path: 'scenarios/conflict.test.ts',
+    after: test.after.replace('90000', String(expected)),
+    base: pair(base),
+    head: pair(head),
+  };
+}
+it.each([
+  [100000, 100000, 100000, true],
+  [100000, 100000, 100000, false],
+  [90000, 100000, 100000, false],
+  [100000, 90000, 90000, false],
+] as const)(
+  'checks the entire operation before attribution (oracle %i, base %i, head %i, referenced %s)',
+  (expected, base, head, referenced) => {
+    const { input, test, claim } = fixture();
+    input.tests.push(secondTen(test, expected, base, head));
+    if (referenced) claim.refs.push('conflict/ten');
+    const report = stipulated(input);
+    expect(report.assessment.decisions[0]).toMatchObject({
+      verdict: 'Unproven',
+      status: 'inconclusive',
+      links: ['boundary/ten', 'conflict/ten'],
+      evidenceIds: report.assessment.evidence.map((e) => e.id),
+    });
+    expect(report.assessment.overall.status).toBe('partial');
+    expect(replay(JSON.stringify(report))).toEqual(report);
+  },
+);
+it.each(['fix', 'feature'] as const)(
+  'uses the archived ten-unit result against a different %s prediction',
+  (type) => {
+    const { claim, input, decision } = fixture();
+    claim.type = type;
+    claim.examples = [
+      { target: 'src/pricing.ts#quantityTotal', args: [10], expected: 80000 },
+    ];
+    claim.excerpt = input.declarations.title = 'Ten units cost 80000 paise.';
+    claim.end = claim.excerpt.length;
+    expect(decision()).toMatchObject({
+      verdict: 'Contradicted',
+      reason: 'head-mismatch',
+      links: ['boundary/ten'],
+    });
+  },
+);
+it('accepts agreement across different assertions and isolates excluded or unrelated peers', () => {
+  const { test, input, decision } = fixture();
+  const peer = secondTen(test, 100000, 100000, 90000);
+  input.tests.push(peer);
+  expect(decision()?.verdict).toBe('Proven');
+  const conflicting = secondTen(test, 100000, 100000, 100000);
+  for (const extra of [
+    { ...conflicting, head: [] },
+    { ...conflicting, head: failed('skip') },
+    { ...conflicting, head: test.head },
+    { ...conflicting, after: 'unsupported' },
+  ]) {
+    input.tests[1] = extra;
+    expect(decision()?.verdict).toBe('Proven');
+  }
+});
+it('evaluates an independent example when another operation conflicts', () => {
+  const { input, claim, test, decision } = fixture();
+  const eleven = fromReceipt(
+    JSON.parse(readFileSync('evidence/p3/already-green/receipt.json', 'utf8')),
+  ).tests[0];
+  if (!eleven) throw new Error('MISSING_FIXTURE');
+  claim.type = 'feature';
+  claim.examples.push({
+    target: 'src/pricing.ts#quantityTotal',
+    args: [11],
+    expected: 99000,
+  });
+  claim.refs.push(eleven.id);
+  input.tests.push(secondTen(test, 100000, 100000, 100000), {
+    ...eleven,
+    path: 'scenarios/eleven.test.ts',
+  });
+  expect(decision()).toMatchObject({ verdict: 'Weak', status: 'inconclusive' });
+  claim.examples.shift();
+  expect(decision()).toMatchObject({ verdict: 'Proven', links: [eleven.id] });
+});
+it('separates a failing oracle from the result the author predicted', () => {
+  const { input, claim, test, decision } = fixture();
+  input.tests = [{ ...secondTen(test, 100000, 100000, 90000), id: test.id }];
+  for (const type of ['feature', 'fix', 'detection'] as const) {
+    claim.type = type;
+    expect(decision()?.verdict).toBe('Unproven');
+  }
+  claim.type = 'refactor';
+  expect(decision()?.verdict).toBe('Contradicted');
+  claim.type = 'named-tests';
+  claim.examples = [];
+  expect(decision()?.verdict).toBe('Contradicted');
+  claim.type = 'unsupported';
+  expect(decision()?.status).toBe('not applicable');
+});
+it('separates different targets with the same numeric argument and return', () => {
+  const { input, test, decision } = fixture();
+  const peer = secondTen(test, 100000, 100000, 100000);
+  peer.after = peer.after
+    .replaceAll('quantityTotal', 'combinedTotal')
+    .replace('pricing.ts', 'policies.ts');
+  for (const e of [...peer.base, ...peer.head]) {
+    if (e.kind === 'assertion')
+      e.call = {
+        target: 'src/policies.ts#combinedTotal',
+        args: [10],
+        expected: 100000,
+      };
+  }
+  input.tests.push(peer);
+  const report = assessClaims(input);
+  expect(report.checks[1]?.head).toBe('pass');
+  expect(decision()).toMatchObject({
+    verdict: 'Proven',
+    links: ['boundary/ten'],
+  });
+});
+it('retains a stable head-only decision when the conflict is confined to base', () => {
+  const { input, test, claim, decision } = fixture();
+  input.tests.push(secondTen(test, 100000, 90000, 90000));
+  claim.type = 'feature';
+  expect(decision()?.verdict).toBe('Proven');
+  claim.type = 'fix';
+  if (!claim.examples[0]) throw new Error('MISSING_EXAMPLE');
+  claim.examples[0].expected = 80000;
+  expect(decision()?.verdict).toBe('Contradicted');
+});
+it('keeps an independently proven example partial when its optional control conflicts', () => {
+  const { input, test, claim, decision } = fixture();
+  claim.controls.push({
+    target: 'src/pricing.ts#quantityTotal',
+    args: [11],
+    expected: 99000,
+  });
+  const control = fromReceipt(
+    JSON.parse(readFileSync('evidence/p3/already-green/receipt.json', 'utf8')),
+  ).tests[0];
+  if (!control) throw new Error('MISSING_CONTROL');
+  const other = {
+    ...control,
+    id: 'other/eleven',
+    path: 'scenarios/other.test.ts',
+    head: control.head.map((e) =>
+      e.kind === 'assertion'
+        ? { ...e, actual: 1, outcome: 'mismatch' as const }
+        : e,
+    ),
+  };
+  input.tests = [
+    test,
+    { ...control, path: 'scenarios/control.test.ts' },
+    other,
+  ];
+  claim.refs.push(control.id);
+  expect(decision()).toMatchObject({
+    verdict: 'Proven',
+    status: 'inconclusive',
+    reason: 'conflicting-control',
+  });
+  expect(assessClaims(input).overall.status).toBe('partial');
+});

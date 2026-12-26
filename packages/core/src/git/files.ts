@@ -8,7 +8,7 @@ export const digest = (data: Buffer) =>
   createHash('sha256').update(data).digest('hex');
 export function regular(root: string, path: string) {
   if (
-    !/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*$/.test(
+    !/^(?:\.receipts\/reports\/)?[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*$/.test(
       path,
     )
   )

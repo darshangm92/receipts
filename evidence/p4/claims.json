@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "title": "Ten units cost 90000 paise.",
+  "body": "The eleven-unit test detects the old defect.",
+  "complete": true,
+  "claims": [
+    {
+      "id": "ten",
+      "type": "fix",
+      "source": "title",
+      "start": 0,
+      "end": 27,
+      "excerpt": "Ten units cost 90000 paise.",
+      "refs": ["boundary/ten"],
+      "examples": [
+        {
+          "target": "src/pricing.ts#quantityTotal",
+          "args": [10],
+          "expected": 90000
+        }
+      ],
+      "controls": []
+    },
+    {
+      "id": "eleven",
+      "type": "detection",
+      "source": "body",
+      "start": 0,
+      "end": 44,
+      "excerpt": "The eleven-unit test detects the old defect.",
+      "refs": ["already-green/eleven"],
+      "examples": [
+        {
+          "target": "src/pricing.ts#quantityTotal",
+          "args": [11],
+          "expected": 99000
+        }
+      ],
+      "controls": []
+    }
+  ]
+}

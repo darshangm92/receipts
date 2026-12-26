@@ -20,7 +20,7 @@
 
 ## Commands
 
-**P1 through P3 commands are implemented and locally verified.** Later commands are planned and become usable only when the named phase adds and verifies them. Run from the root. In each phase synchronize this table, PLAN.md and README.md with actual scripts. Do not mark missing commands as passing or add no-op scripts.
+**P1 through P4 commands are implemented and locally verified.** Later commands are planned and become usable only when the named phase adds and verifies them. Run from the root. In each phase synchronize this table, PLAN.md and README.md with actual scripts. Do not mark missing commands as passing or add no-op scripts.
 
 | From | Purpose | Commands |
 | --- | --- | --- |
@@ -29,7 +29,7 @@
 | P1 | Unit tests, build and aggregate checks | `npm test`, `npm run build`, `npm run verify` |
 | P2 | CPQ tests, scenario controls and frozen labels | `npm run test:cpq`, `npm run test:scenarios`, `npm run eval:labels` |
 | P3 | Contracts, integration and demos | `npm run test:contracts`, `npm run test:integration`, `npm run demo -- boundary`, `npm run demo -- already-green` |
-| P4 | Rules and development evaluation | `npm run test:rules`, `npm run eval:dev` |
+| P4 | Rules and development evaluation | `npm run test:rules`, `npm run eval:dev`, `npm run replay -- evidence/p4/mixed/receipt.json`, `npm run assess -- evidence/p3/boundary/receipt.json evidence/p4/claims.json` |
 | P5 | Offline extraction only | `npm run test:extraction`, `npm run eval:extraction:mock` |
 | P6 | Action packaging, mocks, security and drift | `npm run build:action`, `npm run test:action`, `npm run test:security`, `npm run check:bundle` |
 | P7 | Frozen suite after rules freeze | `npm run eval:golden`, `npm run eval:repeat -- --runs 3` |

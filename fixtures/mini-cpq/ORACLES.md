@@ -10,3 +10,5 @@ All amounts are integer paise. These fixture policies specify bounded examples.
 | Rounding | Keep exact intermediate fractions, then round positive half-paise up once on the final line. Three units at 5 paise with 10% off yield 13.5 paise, rounded to 14. Truncating gives 13 and rounding each unit gives 15.                                                              |
 
 Only quantity pricing executes in P2. Other examples are written specifications.
+
+P4 implements bundle, combined and rounding in [policies.ts](src/policies.ts). The original quantity module remains pinned. The combined calculation carries both discounts through to a single final half-up rounding step.

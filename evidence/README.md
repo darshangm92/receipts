@@ -18,3 +18,5 @@ screenshot supplied during planning showed GPT-6.3 Astra High. Actual Phase 1
 implementation uses GPT-6.2 Sol, with reasoning effort unconfirmed. Store
 sanitized prompt summaries and reviewed results here. Official intermediate
 lifecycle stage names remain to be confirmed.
+
+The [P4 attribution report](phases/04-attribution.md) separates live local comparisons from stipulated development examples.

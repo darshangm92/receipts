@@ -1,6 +1,6 @@
 # Progress
 
-P3 has produced two [local receipts](evidence/phases/03-local-receipt.md). The [P2 corrections](evidence/phases/02-corrections.md) passed independent implementation review and fresh Windows verification (48/48), satisfying the owner's conditional P3 authorization.
+P4 is locally verified and awaits independent review. The [P4 evidence](evidence/phases/04-attribution.md) records the distinction between two real comparisons and 16 stipulated scenarios. P3 produced two [local receipts](evidence/phases/03-local-receipt.md). The [P2 corrections](evidence/phases/02-corrections.md) passed independent implementation review and fresh Windows verification (48/48), satisfying the owner's conditional P3 authorization.
 
 | Checkpoint                                              | Verified result                                                                                                                                        |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -12,6 +12,14 @@ P3 has produced two [local receipts](evidence/phases/03-local-receipt.md). The [
 
 See the [foundation evidence](evidence/phases/01-foundations.md) and [P2 evidence](evidence/phases/02-oracles.md) for commands, digest, limits and review. Actual corrective/P2 model was Codex, GPT-6 family. Exact variant and effort unavailable.
 
-Independent P3 review on 26 December 2026 verified `76a6d040aa13d71333fa5bb0a60d5d2195047d1a`. The fresh Windows clone passed 71/71 tests and both demos reproduced the archived verdicts. The local review in `docs/P3/INDEPENDENT_REVIEW.md` records two Low findings covering archived artifact references and the CLI's Zod dependency declaration. The owner accepted that review and authorized local closeout and P4. Both Low findings are resolved in the [closeout](evidence/phases/03-local-receipt.md#owner-approved-closeout). Contracts passed 8/8 with eight resolved references, integration 13/13 and verify 71/71. Source and clean-install compiled demos reproduced both verdicts with no remaining comparisons. Next is P4 attribution followed by independent review.
+Independent P3 review on 26 December 2026 verified `76a6d040aa13d71333fa5bb0a60d5d2195047d1a`. The fresh Windows clone passed 71/71 tests and both demos reproduced the archived verdicts. The local review in `docs/P3/INDEPENDENT_REVIEW.md` records two Low findings covering archived artifact references and the CLI's Zod dependency declaration. The owner accepted that review and authorized local closeout and P4. Both Low findings are resolved in the [closeout](evidence/phases/03-local-receipt.md#owner-approved-closeout). Contracts passed 8/8 with eight resolved references, integration 13/13 and verify 71/71. Source and clean-install compiled demos reproduced both verdicts with no remaining comparisons. The verified closeout is `a272fd0b4503e23bc2aeec4d7be2fff74dbd2203`.
+
+## P4 local implementation
+
+Codex (GPT-6 family, effort unavailable) implemented the §13 rules, explicit source spans, restricted case discovery, attempt classification, mixed summaries, replay, and bundle, combined and rounding pricing. Self-review corrected a currency-symbol transcription and incomplete multi-test detection support. No known blocking local findings remain.
+
+- `npm run test:rules` passed 40/40, `npm run test:cpq` 34/34 and `npm run test:integration` 18/18. `npm run verify` passed 137/137 across 14 files including those tests, plus format, lint, types, build and freeze verification.
+- `npm run eval:dev` matched 18/18 scenarios, 19/19 verdicts and conditions, and 15/15 links. Five claims were correctly unmapped. See the [matrix](evidence/p4/metrics.json) and [mixed receipt](evidence/p4/mixed/receipt.json). `npm run replay -- evidence/p4/mixed/receipt.json` and `npm run assess -- evidence/p3/boundary/receipt.json evidence/p4/claims.json` reproduced the mixed and missing-test controls.
+- Reserved data stayed hash-only. The narrow local profile and prior disclosure limits remain. Resolve the P4 commit with `git log -1 --format=%H --diff-filter=A -- evidence/phases/04-attribution.md`. Next is independent P4 review and owner decision before P5. No external actions authorized.
 
 A registry-backed advisory check and publisher review await separate authorization. Hosted Linux execution, organizer confirmation, external publication, paid extraction and submission remain outstanding.

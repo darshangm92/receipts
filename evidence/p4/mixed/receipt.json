@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "source": "stipulated",
+  "input": {
+    "version": 1,
+    "declarations": {
+      "version": 1,
+      "title": "",
+      "body": "Nine units cost 90000.\nTen units cost 90000.\n",
+      "complete": true,
+      "claims": [
+        {
+          "id": "mixed-1",
+          "type": "feature",
+          "source": "body",
+          "start": 0,
+          "end": 22,
+          "excerpt": "Nine units cost 90000.",
+          "refs": ["mixed/nine", "mixed/ten"],
+          "examples": [
+            {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [9],
+              "expected": 90000
+            }
+          ],
+          "controls": []
+        },
+        {
+          "id": "mixed-2",
+          "type": "feature",
+          "source": "body",
+          "start": 23,
+          "end": 44,
+          "excerpt": "Ten units cost 90000.",
+          "refs": ["mixed/nine", "mixed/ten"],
+          "examples": [
+            {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [10],
+              "expected": 90000
+            }
+          ],
+          "controls": []
+        }
+      ]
+    },
+    "tests": [
+      {
+        "id": "mixed/nine",
+        "path": "scenarios/nine.test.ts",
+        "title": "nine",
+        "before": null,
+        "after": "import { expect, it } from 'vitest';\nimport { quantityTotal } from '../src/pricing.ts';\n\nit('nine', () => {\n  expect(quantityTotal(9)).toBe(90000);\n});\n",
+        "base": [],
+        "head": [
+          {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [9],
+              "expected": 90000
+            },
+            "actual": 90000,
+            "expected": 90000,
+            "outcome": "pass"
+          },
+          {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [9],
+              "expected": 90000
+            },
+            "actual": 90000,
+            "expected": 90000,
+            "outcome": "pass"
+          }
+        ],
+        "defectiveBase": false
+      },
+      {
+        "id": "mixed/ten",
+        "path": "scenarios/ten.test.ts",
+        "title": "ten",
+        "before": null,
+        "after": "import { expect, it } from 'vitest';\nimport { quantityTotal } from '../src/pricing.ts';\n\nit('ten', () => {\n  expect(quantityTotal(10)).toBe(90000);\n});\n",
+        "base": [],
+        "head": [
+          {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [10],
+              "expected": 90000
+            },
+            "actual": 100000,
+            "expected": 90000,
+            "outcome": "mismatch"
+          },
+          {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [10],
+              "expected": 90000
+            },
+            "actual": 100000,
+            "expected": 90000,
+            "outcome": "mismatch"
+          }
+        ],
+        "defectiveBase": false
+      }
+    ]
+  },
+  "assessment": {
+    "version": 1,
+    "extraction": {
+      "mode": "explicit",
+      "complete": true
+    },
+    "evidence": [
+      {
+        "id": "mixed/nine/head-1",
+        "caseId": "mixed/nine",
+        "side": "head",
+        "attempt": 1,
+        "event": {
+          "kind": "assertion",
+          "call": {
+            "target": "src/pricing.ts#quantityTotal",
+            "args": [9],
+            "expected": 90000
+          },
+          "actual": 90000,
+          "expected": 90000,
+          "outcome": "pass"
+        }
+      },
+      {
+        "id": "mixed/nine/head-2",
+        "caseId": "mixed/nine",
+        "side": "head",
+        "attempt": 2,
+        "event": {
+          "kind": "assertion",
+          "call": {
+            "target": "src/pricing.ts#quantityTotal",
+            "args": [9],
+            "expected": 90000
+          },
+          "actual": 90000,
+          "expected": 90000,
+          "outcome": "pass"
+        }
+      },
+      {
+        "id": "mixed/ten/head-1",
+        "caseId": "mixed/ten",
+        "side": "head",
+        "attempt": 1,
+        "event": {
+          "kind": "assertion",
+          "call": {
+            "target": "src/pricing.ts#quantityTotal",
+            "args": [10],
+            "expected": 90000
+          },
+          "actual": 100000,
+          "expected": 90000,
+          "outcome": "mismatch"
+        }
+      },
+      {
+        "id": "mixed/ten/head-2",
+        "caseId": "mixed/ten",
+        "side": "head",
+        "attempt": 2,
+        "event": {
+          "kind": "assertion",
+          "call": {
+            "target": "src/pricing.ts#quantityTotal",
+            "args": [10],
+            "expected": 90000
+          },
+          "actual": 100000,
+          "expected": 90000,
+          "outcome": "mismatch"
+        }
+      }
+    ],
+    "checks": [
+      {
+        "id": "mixed/nine",
+        "path": "scenarios/nine.test.ts",
+        "site": {
+          "title": "nine",
+          "example": {
+            "target": "src/pricing.ts#quantityTotal",
+            "args": [9],
+            "expected": 90000
+          },
+          "line": 5
+        },
+        "base": "missing",
+        "head": "pass",
+        "evidenceIds": ["mixed/nine/head-1", "mixed/nine/head-2"]
+      },
+      {
+        "id": "mixed/ten",
+        "path": "scenarios/ten.test.ts",
+        "site": {
+          "title": "ten",
+          "example": {
+            "target": "src/pricing.ts#quantityTotal",
+            "args": [10],
+            "expected": 90000
+          },
+          "line": 5
+        },
+        "base": "missing",
+        "head": "mismatch",
+        "evidenceIds": ["mixed/ten/head-1", "mixed/ten/head-2"]
+      }
+    ],
+    "excluded": [],
+    "decisions": [
+      {
+        "claimId": "mixed-1",
+        "rule": "feature",
+        "ruleVersion": "1.0.0",
+        "verdict": "Proven",
+        "reason": "none",
+        "status": "completed",
+        "links": ["mixed/nine"],
+        "evidenceIds": ["mixed/nine/head-1", "mixed/nine/head-2"],
+        "excluded": ["mixed/ten"],
+        "nextAction": "Keep the bounded example."
+      },
+      {
+        "claimId": "mixed-2",
+        "rule": "feature",
+        "ruleVersion": "1.0.0",
+        "verdict": "Contradicted",
+        "reason": "head-mismatch",
+        "status": "completed",
+        "links": ["mixed/ten"],
+        "evidenceIds": ["mixed/ten/head-1", "mixed/ten/head-2"],
+        "excluded": ["mixed/nine"],
+        "nextAction": "Investigate the counterexample."
+      }
+    ],
+    "overall": {
+      "total": 2,
+      "counts": {
+        "Contradicted": 1,
+        "Unproven": 0,
+        "Weak": 0,
+        "Proven": 1
+      },
+      "priority": "Contradicted",
+      "status": "completed"
+    },
+    "optional": {
+      "coverage": "not run",
+      "mutation": "not run"
+    }
+  }
+}

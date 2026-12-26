@@ -37,3 +37,5 @@ The owner accepted the [independent review](../../docs/P3/INDEPENDENT_REVIEW.md)
 - L-02 (Low) in `packages/cli/src/main.ts` depended on hoisted Zod. The CLI checks arity and delegates scenario validation to core's strict request schema. No dependency, lockfile or evaluator pin changed.
 - `npm run test:contracts` passed 8/8 and `npm run test:integration` passed 13/13. Both demo commands reproduced the table above. After a cache permission retry, `npm.cmd ci --offline --no-audit --no-fund` installed 144 packages in an isolated source copy. Run `npm run build` then `node dist/packages/cli/src/main.js boundary` and repeat with `already-green`. Both compiled demos also returned the same observations and verdicts.
 - `npm run verify` passed formatting, lint, strict types, build, 71/71 tests in 11 files and the frozen digest check. Only the main checkout was registered. Both comparison directories were empty. No open P3 findings remain within the trusted local scope.
+
+Verified closeout commit `a272fd0b4503e23bc2aeec4d7be2fff74dbd2203` on main.

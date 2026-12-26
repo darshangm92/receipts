@@ -1,0 +1,41 @@
+import type { Assessment } from '../contracts/assessment.ts';
+import { priorities } from '../rules/attribution.ts';
+
+const provenance = [
+  'local-trusted-fixture',
+  'stipulated',
+  'replay of local-trusted-fixture',
+  'replay of stipulated',
+];
+export function advisory(report: Assessment, source: string) {
+  const { overall, decisions, checks } = report;
+  return [
+    '# Advisory assessment · ' +
+      (provenance.includes(source) ? source : 'unavailable'),
+    overall.status + ' · priority ' + (overall.priority ?? 'none'),
+    priorities.map((v) => v + ' ' + String(overall.counts[v])).join(' · '),
+    '',
+    '| Claim | Verdict | Rule | Check | Reason | Cases (base / head) | Next step |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
+    ...decisions.map((d) => {
+      const cases = checks
+        .filter((o) => d.links.includes(o.id))
+        .map((o) => o.id + ' (' + o.base + ' / ' + o.head + ')');
+      return (
+        '| ' +
+        [
+          d.claimId,
+          d.verdict,
+          d.rule + '@' + d.ruleVersion,
+          d.status,
+          d.reason,
+          cases.join(', ') || 'none',
+          d.nextAction,
+        ].join(' | ') +
+        ' |'
+      );
+    }),
+    '',
+    'Limited to declared examples. Two attempts cannot exclude all flakes. Coverage and mutation not run.',
+  ].join('\n');
+}

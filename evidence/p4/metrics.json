@@ -1,0 +1,66 @@
+{
+  "scenarios": 18,
+  "claims": 19,
+  "correct": 19,
+  "conditions": 19,
+  "links": {
+    "correct": 15,
+    "predicted": 15,
+    "expected": 15,
+    "unmapped": [
+      "vacuous-1",
+      "unrelated-1",
+      "misleading-1",
+      "unsupported-1",
+      "docs-1"
+    ]
+  },
+  "confusion": [
+    {
+      "expected": "Contradicted",
+      "Contradicted": 3,
+      "Unproven": 0,
+      "Weak": 0,
+      "Proven": 0,
+      "missing": 0,
+      "falsePositive": [0, 16],
+      "falseNegative": [0, 3],
+      "incorrectPredictions": [0, 3]
+    },
+    {
+      "expected": "Unproven",
+      "Contradicted": 0,
+      "Unproven": 8,
+      "Weak": 0,
+      "Proven": 0,
+      "missing": 0,
+      "falsePositive": [0, 11],
+      "falseNegative": [0, 8],
+      "incorrectPredictions": [0, 8]
+    },
+    {
+      "expected": "Weak",
+      "Contradicted": 0,
+      "Unproven": 0,
+      "Weak": 4,
+      "Proven": 0,
+      "missing": 0,
+      "falsePositive": [0, 15],
+      "falseNegative": [0, 4],
+      "incorrectPredictions": [0, 4]
+    },
+    {
+      "expected": "Proven",
+      "Contradicted": 0,
+      "Unproven": 0,
+      "Weak": 0,
+      "Proven": 4,
+      "missing": 0,
+      "falsePositive": [0, 15],
+      "falseNegative": [0, 4],
+      "incorrectPredictions": [0, 4]
+    }
+  ],
+  "mismatches": [],
+  "unexpected": []
+}

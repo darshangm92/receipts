@@ -8,7 +8,7 @@ target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
 
 ## Current development
 
-P3 adds two trusted local comparisons. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
+P4 evaluates explicit claims against measured or stipulated observations. The two trusted local comparisons exercise the regression path. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
 for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and
 [PROGRESS.md](PROGRESS.md) for verified progress.
 
@@ -61,3 +61,23 @@ Each demo accepts exactly one fixture name. It prints Markdown and saves `receip
 The evaluator creates a private local fixture repository per invocation. It checks the selected test blob and protected files around each of four detached worktree runs. Each attempt has a fresh Vitest process and a 30-second limit. Commit IDs and timings vary between runs. The test and production hashes are stable. The archived JSON includes the overlay manifest and evidence IDs. Use `parseReceipt` in `packages/core/src/contracts/receipt.ts` for cross-record checks and verdict recomputation.
 
 Keep native runs limited to the two reviewed fixtures. The evaluator trusts the host and installed tools. Worktrees and Node permissions do not isolate untrusted code. No GitHub execution, public reporting or model calls are part of P3.
+
+## Assess claims locally
+
+```sh
+npm run test:rules
+npm run test:cpq
+npm run test:integration
+npm run eval:dev
+npm run replay -- evidence/p4/mixed/receipt.json
+npm run assess -- evidence/p3/boundary/receipt.json evidence/p4/claims.json
+npm run verify
+```
+
+The development command verifies the P2 freeze, runs the two pinned comparisons again and evaluates 16 stipulated scenarios. Each run saves a development report and one receipt per scenario under a fresh `.receipts/reports/run-*` directory. The score includes verdicts, failure classes and case links. A mismatch exits nonzero. Routine verification runs the tests and checks the freeze. Run the development evaluation separately.
+
+Use `replay` to validate and recompute an advisory without executing the submitted text. Use `assess` to apply new [explicit declarations](evidence/p4/claims.json) to a validated receipt. The example establishes the ten-unit fix and leaves detection by the absent eleven-unit test Unproven. Both commands accept repository-relative paths under `evidence/` or `.receipts/reports/` with forward slashes and filenames `receipt.json` and `claims.json`. Keep private inputs in ignored scratch space. Output retains the provenance of the observations.
+
+The [explicit schema](packages/core/src/claims/explicit.ts) binds each atomic declaration to exact title or body offsets (zero-based UTF-16, end exclusive). Provide candidate case IDs and bounded examples with the exported target, arguments and expected return. Separate optional controls can contribute partial support for a fix. Split independent statements. Mark incomplete extraction with `complete: false`. Authors supply these annotations. The parser cannot verify their meaning against free-form prose.
+
+Discovery accepts one static Vitest case per file in the fixture syntax, with a direct named import, literal arguments and a single `toBe`. Dynamic cases, shared setup, mocks, wrappers and ambiguous changes cannot establish a result. The native runner remains restricted to the two pinned tests. Stipulated examples exercise rules offline. A well-formed receipt alone cannot authenticate its source. See the [P4 evidence](evidence/phases/04-attribution.md) for the decision traces, score and limits.

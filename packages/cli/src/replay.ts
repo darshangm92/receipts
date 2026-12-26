@@ -1,0 +1,41 @@
+import { realpathSync } from 'node:fs';
+import { isEntry } from '../../../scripts/entry.ts';
+import { assessClaims } from '../../core/src/contracts/assessment.ts';
+import { replay } from '../../core/src/evidence/replay.ts';
+import { regular } from '../../core/src/git/files.ts';
+import { advisory } from '../../core/src/render/advisory.ts';
+
+if (isEntry(import.meta)) {
+  try {
+    const args = process.argv.slice(2);
+    const custom = args[0] === '--claims';
+    const file = custom ? args[1] : args[0];
+    if (
+      !file ||
+      args.length !== (custom ? 3 : 1) ||
+      !file.endsWith('/receipt.json')
+    )
+      throw new Error('INVALID_ARGUMENT');
+    function read(path: string) {
+      if (
+        !path.startsWith('.receipts/reports/') &&
+        !path.startsWith('evidence/')
+      )
+        throw new Error('INVALID_PATH');
+      return regular(realpathSync.native('.'), path).toString('utf8');
+    }
+    const result = replay(read(file));
+    let report = result.assessment;
+    if (custom) {
+      const claims = args[2];
+      if (!claims?.endsWith('/claims.json'))
+        throw new Error('INVALID_ARGUMENT');
+      const declarations: unknown = JSON.parse(read(claims));
+      report = assessClaims({ ...result.input, declarations });
+    }
+    console.log(advisory(report, 'replay of ' + result.source));
+  } catch {
+    console.error('Replay unavailable (INVALID_RECEIPT).');
+    process.exitCode = 1;
+  }
+}

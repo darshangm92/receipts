@@ -14,6 +14,8 @@ for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and
 
 ## Local setup
 
+The [Action consumer example](examples/action/README.md) describes the Node 24 evaluator, separate default-branch reporter, supported paths and required repository variables. Build with `npm run build:action`. Run `npm run test:action`, `npm run test:security` and `npm run check:bundle` for the local integration, adversarial controls and reproducibility check. The [P6 record](evidence/phases/06-action.md) identifies simulated, measured and outstanding hosted checks.
+
 Use Node.js 24 and npm 11. Run from the repository root:
 
 ```sh

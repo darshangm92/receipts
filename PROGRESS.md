@@ -1,6 +1,6 @@
 # Progress
 
-**Current checkpoint.** The owner accepted P4 and P5 after independent re-review. P5-M03 remains open with accepted risk for offline work. Resolve and retest it before enabling paid live extraction. See [P4 and P5 acceptance](#p4-and-p5-acceptance).
+**Earlier acceptance checkpoint.** The owner accepted P4 and P5 after independent re-review. P5-M03 remains open with accepted risk for offline work. Resolve and retest it before enabling paid live extraction. See [P4 and P5 acceptance](#p4-and-p5-acceptance).
 
 ## Earlier checkpoints
 
@@ -59,3 +59,7 @@ The simulated adapter accepted nonempty claim text with 100 input tokens, 20 cac
 Before enabling paid live extraction, validate usage against returned content in [the adapter](packages/cli/src/openai.ts) and [the shared extraction boundary](packages/core/src/claims/extraction.ts). Reject inconsistent usage and withhold its estimate. Keep valid zero-output accounting for empty incomplete responses. Retest both cases, the token limits, extraction suite, guarded offline driver and aggregate verification. This deferral permits local P6 and P7 work. Live requests and spending still require separate authorization.
 
 The owner chose to keep `main` local for now. Next is P6 local Action integration, followed by P7 evaluation after the local P6 checks and rules freeze. Hosted verification, deployment and submission remain outstanding.
+
+## P6 local Action integration
+
+The owner authorized P6 and P7 from `c41ad057694573d8f6999a42abc2280fe608bc80`. The [P6 self-review](evidence/phases/06-action.md) records the packaged evaluator, permission matrix, tested reporter and bounded isolation profile. Tested on Windows with injected GitHub and two native harness controls. Linux container execution and hosted publication remain unverified. P5-M03 stays open with owner-accepted offline risk. Next is a durable rules freeze and first reserved evaluation, subject to the P6 commit and verified digest.

@@ -1,0 +1,51 @@
+name: Receipts evaluation
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+permissions: {}
+env:
+  RECEIPTS_BASE: main
+  RECEIPTS_EVALUATOR: ${{ vars.RECEIPTS_EVALUATOR }}
+  RECEIPTS_IMAGE: ${{ vars.RECEIPTS_IMAGE }}
+jobs:
+  skipped:
+    if: github.event.pull_request.head.repo.id != github.repository_id || !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo 'Skipped. This PR is outside the same-repository author policy.' >> "$GITHUB_STEP_SUMMARY"
+  evaluate:
+    if: github.event.pull_request.head.repo.id == github.repository_id && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    steps:
+      - name: Require configured immutable pins
+        shell: bash
+        run: |
+          [[ "$RECEIPTS_EVALUATOR" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$RECEIPTS_IMAGE" =~ ^[0-9a-f]{64}$ ]]
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ vars.RECEIPTS_EVALUATOR }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.15.0
+      - name: Prepare the pinned harness outside test containers
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          docker pull "node@sha256:$RECEIPTS_IMAGE"
+      - uses: ./packages/action
+        with:
+          mode: evaluate
+          token: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: receipts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt.json
+          if-no-files-found: error
+          retention-days: 7

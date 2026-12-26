@@ -14,6 +14,10 @@
   ],
   "scripts": {
     "check:node": "node scripts/check-node.ts",
+    "build:action": "node scripts/action-bundle.mjs",
+    "check:bundle": "node scripts/action-bundle.mjs --check",
+    "test:action": "vitest run tests/action",
+    "test:security": "vitest run tests/security",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "lint": "eslint . --max-warnings 0",
@@ -29,7 +33,7 @@
     "test:contracts": "vitest run tests/contracts",
     "test:integration": "vitest run tests/integration",
     "demo": "node packages/cli/src/main.ts",
-    "verify": "npm run check:node && npm run format:check && npm run lint && npm run typecheck && npm test && npm run eval:labels",
+    "verify": "npm run check:node && npm run format:check && npm run lint && npm run typecheck && npm test && npm run eval:labels && npm run check:bundle",
     "test:cpq": "vitest run fixtures/mini-cpq/tests",
     "test:scenarios": "vitest run tests/scenarios.test.ts tests/scratch.test.ts",
     "eval:labels": "node scripts/check-labels.ts"

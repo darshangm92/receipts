@@ -1,0 +1,12 @@
+name: Receipts
+description: Evaluate supported same-repository claims or validate an advisory against GitHub provenance.
+inputs:
+  mode:
+    description: evaluate, validate or publish
+    required: true
+  token:
+    description: Ephemeral job token for the declared mode
+    required: true
+runs:
+  using: node24
+  main: dist/action.mjs

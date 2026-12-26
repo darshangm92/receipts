@@ -11,12 +11,15 @@ import { assess } from '../../packages/core/src/rules/regression.ts';
 import { classify } from '../../packages/core/src/runners/vitest.ts';
 
 const read = (path: string) => readFileSync('evidence/p3/' + path, 'utf8');
-const source = parseReceipt(read('boundary.json'));
+const source = parseReceipt(read('boundary/receipt.json'));
 
 it.each(['boundary', 'already-green'])(
   'round trips %s with exact evidence and strict links',
   (name) => {
-    const r = parseReceipt(read(name + '.json'));
+    const archived = read(name + '/receipt.json');
+    const r = parseReceipt(archived);
+    for (const observation of r.observations)
+      expect(read(name + '/' + observation.artifact)).toBe(archived);
     expect(parseReceipt(JSON.stringify(r))).toEqual(r);
     expect(r.decisions[0].evidenceIds).toEqual(r.observations.map((o) => o.id));
     expect(markdown(r)).toContain(r.claims[0].caseId);

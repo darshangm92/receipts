@@ -56,7 +56,7 @@ npm run demo -- boundary
 npm run demo -- already-green
 ```
 
-Each demo accepts exactly one fixture name. It prints Markdown and saves `receipt.json` and `receipt.md` under a new `.receipts/reports/run-*` directory. A completed contradiction is advisory and exits 0. Invalid input, missing evidence, a timeout or failed cleanup exits 1. See the [boundary receipt](evidence/p3/boundary.md), [already-green receipt](evidence/p3/already-green.md), [structural schema](evidence/p3/receipt.schema.json) and [phase record](evidence/phases/03-local-receipt.md).
+Each demo accepts exactly one fixture name. It prints Markdown and saves `receipt.json` and `receipt.md` under a new `.receipts/reports/run-*` directory. A completed contradiction is advisory and exits 0. Invalid input, missing evidence, a timeout or failed cleanup exits 1. See the [boundary receipt](evidence/p3/boundary/receipt.md), [already-green receipt](evidence/p3/already-green/receipt.md), [structural schema](evidence/p3/receipt.schema.json) and [phase record](evidence/phases/03-local-receipt.md).
 
 The evaluator creates a private local fixture repository per invocation. It checks the selected test blob and protected files around each of four detached worktree runs. Each attempt has a fresh Vitest process and a 30-second limit. Commit IDs and timings vary between runs. The test and production hashes are stable. The archived JSON includes the overlay manifest and evidence IDs. Use `parseReceipt` in `packages/core/src/contracts/receipt.ts` for cross-record checks and verdict recomputation.
 

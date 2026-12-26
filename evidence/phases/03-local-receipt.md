@@ -4,12 +4,12 @@ The owner requested two reproducible local receipts and a stop before P4. The P2
 
 ## Measured evidence
 
-The [boundary JSON](../p3/boundary.json) and [already-green JSON](../p3/already-green.json) include selection manifests, tool versions and four linked observations each. The [JSON Schema](../p3/receipt.schema.json) covers structure. The strict Zod reader also checks references, pinned files, exact claims and recomputed decisions. Receipt consistency alone cannot authenticate an external run.
+The [boundary JSON](../p3/boundary/receipt.json) and [already-green JSON](../p3/already-green/receipt.json) include selection manifests, tool versions and four linked observations each. The [JSON Schema](../p3/receipt.schema.json) covers structure. The strict Zod reader also checks references, pinned files, exact claims and recomputed decisions. Receipt consistency alone cannot authenticate an external run.
 
-| Claim and case                                                   | Base tip and merge base                    | Head                                       | Observations in paise and decision                                                              |
-| ---------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| [boundary-1 · boundary/ten](../p3/boundary.md)                   | `1d4ff192c5d53356ac8a8aaa8e32370eb8b87148` | `6422318369a6533ac661fa42846e4ffdead2a6e5` | Base returned 100000 twice against 90000. Head returned 90000 twice. Proven for the stated fix. |
-| [already-green-1 · already-green/eleven](../p3/already-green.md) | `12f3f1f2d5e15f1fc4b9661072e54bf616cd5b5b` | `780bddba14ca316d084446936059659b1521e076` | Both sides returned 99000 twice. Contradicted for detection of the old defect.                  |
+| Claim and case                                                           | Base tip and merge base                    | Head                                       | Observations in paise and decision                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| [boundary-1 · boundary/ten](../p3/boundary/receipt.md)                   | `1d4ff192c5d53356ac8a8aaa8e32370eb8b87148` | `6422318369a6533ac661fa42846e4ffdead2a6e5` | Base returned 100000 twice against 90000. Head returned 90000 twice. Proven for the stated fix. |
+| [already-green-1 · already-green/eleven](../p3/already-green/receipt.md) | `12f3f1f2d5e15f1fc4b9661072e54bf616cd5b5b` | `780bddba14ca316d084446936059659b1521e076` | Both sides returned 99000 twice. Contradicted for detection of the old defect.                  |
 
 Each decision uses `direct-regression@1.0.0` over base-1, base-2, head-1 and head-2. The pinned one-assertion source at line 5 and the Vite transform connect the actual quantityTotal argument and return value to the matcher. The reporter checks exactly one case, no module or runner errors, and structured assertion details on failure. The evaluator never reads the answer key. These two observations of fixture behavior do not score the stipulated benchmark.
 
@@ -28,3 +28,12 @@ The staged implementation tree was `aacee15930129e96152ce9ef36c487dad802507a` be
 - Builder testing in `runners/process.ts` found that Windows denied taskkill. The fixed harness uses one process with worker threads and no Node child-process permission. Restricted file writes initially blocked Vite's temporary config. Each worktree now has its own temporary dependency directory. The active timeout and abort tests each waited for close and verified cleanup. Native addons, filesystem reads and host dependencies remain trusted. This is unsuitable for arbitrary code or hostile concurrent path changes.
 
 The local profile supports only the two exact added tests, declared claims, production pair and harness. Operational failures stop without a verdict. Two attempts cannot exclude all flakiness. No hosted isolation, release, deployment, model use, external reporting, coverage or mutation measurement is claimed. Locate the implementation commit with `git log -1 --format=%H --diff-filter=A -- evidence/phases/03-local-receipt.md`.
+
+## Owner-approved closeout
+
+The owner accepted the [independent review](../../docs/P3/INDEPENDENT_REVIEW.md) of `76a6d040aa13d71333fa5bb0a60d5d2195047d1a` and authorized both corrections and local P4. That review remains unchanged. Codex (GPT-6 family, effort unavailable) self-reviewed the corrections on Windows.
+
+- L-01 (Low) affected both archives under `evidence/p3`. Moving each pair into its own directory preserved all four Git blobs. The contract tests now read all eight artifact references relative to their archive and compare the bytes.
+- L-02 (Low) in `packages/cli/src/main.ts` depended on hoisted Zod. The CLI checks arity and delegates scenario validation to core's strict request schema. No dependency, lockfile or evaluator pin changed.
+- `npm run test:contracts` passed 8/8 and `npm run test:integration` passed 13/13. Both demo commands reproduced the table above. After a cache permission retry, `npm.cmd ci --offline --no-audit --no-fund` installed 144 packages in an isolated source copy. Run `npm run build` then `node dist/packages/cli/src/main.js boundary` and repeat with `already-green`. Both compiled demos also returned the same observations and verdicts.
+- `npm run verify` passed formatting, lint, strict types, build, 71/71 tests in 11 files and the frozen digest check. Only the main checkout was registered. Both comparison directories were empty. No open P3 findings remain within the trusted local scope.

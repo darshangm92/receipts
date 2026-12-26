@@ -1,9 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { z } from 'zod';
 import { allocate } from '../../../scripts/scratch.ts';
 import { isEntry } from '../../../scripts/entry.ts';
-import { Scenario } from '../../core/src/contracts/records.ts';
 import { parseReceipt } from '../../core/src/contracts/receipt.ts';
 import { evaluate } from '../../core/src/evaluate.ts';
 import { markdown } from '../../core/src/render/markdown.ts';
@@ -14,7 +12,8 @@ if (isEntry(import.meta)) {
   process.once('SIGINT', cancel);
   process.once('SIGTERM', cancel);
   try {
-    const [scenario] = z.tuple([Scenario]).parse(process.argv.slice(2));
+    if (process.argv.length !== 3) throw new Error('Invalid arguments');
+    const scenario = process.argv[2];
     const receipt = await evaluate(
       { version: 1, scenario },
       { signal: abort.signal },

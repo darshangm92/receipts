@@ -24,7 +24,7 @@ Codex (GPT-6 family, effort unavailable) implemented the §13 rules, explicit so
 
 ## P5 extraction boundary
 
-Codex (GPT-6 family, exact variant and effort unavailable) implemented explicit offline validation, source-bound mock and replay, and an optional OpenAI adapter with injected transport. The [phase record](evidence/phases/05-extraction.md) documents the supported sentence forms, diagnostic codes, self-review fixes and limitations. The latest verified parent is `8b5394fbf5bf9f6df9126c55ad72265b382c37ca`. Resolve the P5 implementation with `git log -1 --format=%H --diff-filter=A -- evidence/phases/05-extraction.md`.
+Codex (GPT-6 family, exact variant and effort unavailable) implemented explicit offline validation, source-bound mock and replay, and an optional OpenAI adapter with injected transport. The [phase record](evidence/phases/05-extraction.md) documents the supported sentence forms, diagnostic codes, self-review fixes and limitations. The verified P5 implementation is `ed3ee7a053d639988fd4b540a1308893729675f1`, based on P4 `8b5394fbf5bf9f6df9126c55ad72265b382c37ca`.
 
 - Windows passed 54/54 extraction tests and 191/191 aggregate tests across 16 files. The compiled mock and replay matched the [saved report](evidence/p5/report.json) and decisions with zero fetch or socket connection attempts.
 - The development evaluation matched 19/19 verdicts, 19/19 conditions and 15/15 links. Reserved bytes stayed hash-only. No known blocking local findings remain.

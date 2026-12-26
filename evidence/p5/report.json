@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "provenance": "replay of local-trusted-fixture",
+  "extraction": {
+    "version": 1,
+    "promptVersion": 1,
+    "mode": "mock",
+    "model": null,
+    "sourceDigest": "04c21c39af3712b1d542b173cf5ba6e0426e0397ad32eb02c9f599370939d2fc",
+    "usage": null,
+    "estimatedCost": null,
+    "redactions": 0,
+    "complete": true,
+    "status": "completed",
+    "errors": []
+  },
+  "claims": [
+    {
+      "id": "claim-1",
+      "type": "fix",
+      "source": "title",
+      "start": 0,
+      "end": 63,
+      "excerpt": "Fix the price for 10 units to 90000 paise in test boundary/ten.",
+      "refs": ["boundary/ten"],
+      "examples": [
+        {
+          "target": "src/pricing.ts#quantityTotal",
+          "args": [10],
+          "expected": 90000
+        }
+      ],
+      "controls": []
+    },
+    {
+      "id": "claim-2",
+      "type": "detection",
+      "source": "body",
+      "start": 0,
+      "end": 83,
+      "excerpt": "Test boundary/ten detects the old defect for quantityTotal(10) with expected 90000.",
+      "refs": ["boundary/ten"],
+      "examples": [
+        {
+          "target": "src/pricing.ts#quantityTotal",
+          "args": [10],
+          "expected": 90000
+        }
+      ],
+      "controls": []
+    }
+  ],
+  "assessment": {
+    "version": 1,
+    "extraction": {
+      "mode": "mock",
+      "complete": true
+    },
+    "evidence": [
+      {
+        "id": "boundary/ten/base-1",
+        "caseId": "boundary/ten",
+        "side": "base",
+        "attempt": 1,
+        "event": {
+          "kind": "assertion",
+          "call": {
+            "target": "src/pricing.ts#quantityTotal",
+            "args": [10],
+            "expected": 90000
+          },
+          "actual": 100000,
+          "expected": 90000,
+          "outcome": "mismatch"
+        }
+      },
+      {
+        "id": "boundary/ten/base-2",
+        "caseId": "boundary/ten",
+        "side": "base",
+        "attempt": 2,
+        "event": {
+          "kind": "assertion",
+          "call": {
+            "target": "src/pricing.ts#quantityTotal",
+            "args": [10],
+            "expected": 90000
+          },
+          "actual": 100000,
+          "expected": 90000,
+          "outcome": "mismatch"
+        }
+      },
+      {
+        "id": "boundary/ten/head-1",
+        "caseId": "boundary/ten",
+        "side": "head",
+        "attempt": 1,
+        "event": {
+          "kind": "assertion",
+          "call": {
+            "target": "src/pricing.ts#quantityTotal",
+            "args": [10],
+            "expected": 90000
+          },
+          "actual": 90000,
+          "expected": 90000,
+          "outcome": "pass"
+        }
+      },
+      {
+        "id": "boundary/ten/head-2",
+        "caseId": "boundary/ten",
+        "side": "head",
+        "attempt": 2,
+        "event": {
+          "kind": "assertion",
+          "call": {
+            "target": "src/pricing.ts#quantityTotal",
+            "args": [10],
+            "expected": 90000
+          },
+          "actual": 90000,
+          "expected": 90000,
+          "outcome": "pass"
+        }
+      }
+    ],
+    "checks": [
+      {
+        "id": "boundary/ten",
+        "path": "scenarios/selected.test.ts",
+        "site": {
+          "title": "boundary",
+          "example": {
+            "target": "src/pricing.ts#quantityTotal",
+            "args": [10],
+            "expected": 90000
+          },
+          "line": 5
+        },
+        "base": "mismatch",
+        "head": "pass",
+        "evidenceIds": [
+          "boundary/ten/base-1",
+          "boundary/ten/base-2",
+          "boundary/ten/head-1",
+          "boundary/ten/head-2"
+        ]
+      }
+    ],
+    "excluded": [],
+    "decisions": [
+      {
+        "claimId": "claim-1",
+        "rule": "fix",
+        "ruleVersion": "1.0.0",
+        "verdict": "Proven",
+        "reason": "intended-assertion",
+        "status": "completed",
+        "links": ["boundary/ten"],
+        "evidenceIds": [
+          "boundary/ten/base-1",
+          "boundary/ten/base-2",
+          "boundary/ten/head-1",
+          "boundary/ten/head-2"
+        ],
+        "excluded": [],
+        "nextAction": "Keep the bounded example."
+      },
+      {
+        "claimId": "claim-2",
+        "rule": "detection",
+        "ruleVersion": "1.0.0",
+        "verdict": "Proven",
+        "reason": "intended-assertion",
+        "status": "completed",
+        "links": ["boundary/ten"],
+        "evidenceIds": [
+          "boundary/ten/base-1",
+          "boundary/ten/base-2",
+          "boundary/ten/head-1",
+          "boundary/ten/head-2"
+        ],
+        "excluded": [],
+        "nextAction": "Keep the bounded example."
+      }
+    ],
+    "overall": {
+      "total": 2,
+      "counts": {
+        "Contradicted": 0,
+        "Unproven": 0,
+        "Weak": 0,
+        "Proven": 2
+      },
+      "priority": "Proven",
+      "status": "all evaluated claims supported"
+    },
+    "optional": {
+      "coverage": "not run",
+      "mutation": "not run"
+    }
+  },
+  "markdown": "# Extraction · mock · completed\n# Advisory assessment · replay of local-trusted-fixture\nall evaluated claims supported · priority Proven\nContradicted 0 · Unproven 0 · Weak 0 · Proven 2\n\n| Claim | Verdict | Rule | Check | Reason | Cases (base / head) | Next step |\n| --- | --- | --- | --- | --- | --- | --- |\n| claim-1 | Proven | fix@1.0.0 | completed | intended-assertion | boundary/ten (mismatch / pass) | Keep the bounded example. |\n| claim-2 | Proven | detection@1.0.0 | completed | intended-assertion | boundary/ten (mismatch / pass) | Keep the bounded example. |\n\nLimited to declared examples. Two attempts cannot exclude all flakes. Coverage and mutation not run."
+}

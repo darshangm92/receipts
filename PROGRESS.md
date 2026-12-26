@@ -1,6 +1,6 @@
 # Progress
 
-P4 is locally verified and awaits independent review. The [P4 evidence](evidence/phases/04-attribution.md) records the distinction between two real comparisons and 16 stipulated scenarios. P3 produced two [local receipts](evidence/phases/03-local-receipt.md). The [P2 corrections](evidence/phases/02-corrections.md) passed independent implementation review and fresh Windows verification (48/48), satisfying the owner's conditional P3 authorization.
+P5 passed local verification and awaits independent review. The owner authorized P5 with “Start Building Phase 5” while the P4 review was pending. The [P4 evidence](evidence/phases/04-attribution.md) records the distinction between two real comparisons and 16 stipulated scenarios. P3 produced two [local receipts](evidence/phases/03-local-receipt.md). The [P2 corrections](evidence/phases/02-corrections.md) passed independent implementation review and fresh Windows verification (48/48), satisfying the owner's conditional P3 authorization.
 
 | Checkpoint                                              | Verified result                                                                                                                                        |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -20,6 +20,14 @@ Codex (GPT-6 family, effort unavailable) implemented the §13 rules, explicit so
 
 - `npm run test:rules` passed 40/40, `npm run test:cpq` 34/34 and `npm run test:integration` 18/18. `npm run verify` passed 137/137 across 14 files including those tests, plus format, lint, types, build and freeze verification.
 - `npm run eval:dev` matched 18/18 scenarios, 19/19 verdicts and conditions, and 15/15 links. Five claims were correctly unmapped. See the [matrix](evidence/p4/metrics.json) and [mixed receipt](evidence/p4/mixed/receipt.json). `npm run replay -- evidence/p4/mixed/receipt.json` and `npm run assess -- evidence/p3/boundary/receipt.json evidence/p4/claims.json` reproduced the mixed and missing-test controls.
-- Reserved data stayed hash-only. The narrow local profile and prior disclosure limits remain. Resolve the P4 commit with `git log -1 --format=%H --diff-filter=A -- evidence/phases/04-attribution.md`. Next is independent P4 review and owner decision before P5. No external actions authorized.
+- Reserved data stayed hash-only. The narrow local profile and prior disclosure limits remain. Resolve the P4 commit with `git log -1 --format=%H --diff-filter=A -- evidence/phases/04-attribution.md`. The P4 review remains pending. No external actions authorized.
+
+## P5 extraction boundary
+
+Codex (GPT-6 family, exact variant and effort unavailable) implemented explicit offline validation, source-bound mock and replay, and an optional OpenAI adapter with injected transport. The [phase record](evidence/phases/05-extraction.md) documents the supported sentence forms, diagnostic codes, self-review fixes and limitations. The latest verified parent is `8b5394fbf5bf9f6df9126c55ad72265b382c37ca`. Resolve the P5 implementation with `git log -1 --format=%H --diff-filter=A -- evidence/phases/05-extraction.md`.
+
+- Windows passed 54/54 extraction tests and 191/191 aggregate tests across 16 files. The compiled mock and replay matched the [saved report](evidence/p5/report.json) and decisions with zero fetch or socket connection attempts.
+- The development evaluation matched 19/19 verdicts, 19/19 conditions and 15/15 links. Reserved bytes stayed hash-only. No known blocking local findings remain.
+- The two claims share the same archived test. Only complete, independently matched sentences enter the rules. Live provider quality and costs remain unmeasured. Independent P4 and P5 review and owner decision precede P6.
 
 A registry-backed advisory check and publisher review await separate authorization. Hosted Linux execution, organizer confirmation, external publication, paid extraction and submission remain outstanding.

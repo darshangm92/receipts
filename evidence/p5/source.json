@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "title": "Fix the price for 10 units to 90000 paise in test boundary/ten.",
+  "body": "Test boundary/ten detects the old defect for quantityTotal(10) with expected 90000."
+}

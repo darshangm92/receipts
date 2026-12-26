@@ -53,7 +53,7 @@ const Atomic = z
       .min(1)
       .max(240)
       .regex(/[a-zA-Z0-9]/)
-      .regex(/^[a-zA-Z0-9 .,'()-]+$/),
+      .regex(/^[a-zA-Z0-9 .,'()/-]+$/),
     refs: z.array(caseId).max(16).refine(unique),
     examples: z.array(Example).max(12),
     // Explicitly related controls can establish partial support only.

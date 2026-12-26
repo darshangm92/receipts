@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "enum": [1]
+    },
+    "claims": {
+      "maxItems": 16,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": ["title", "body"]
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "type": {
+            "type": "string",
+            "enum": ["fix", "feature", "refactor", "detection", "named-tests"]
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,39}\\/[a-z][a-z0-9-]{0,39}$"
+          },
+          "example": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string",
+                    "enum": [
+                      "src/pricing.ts#quantityTotal",
+                      "src/policies.ts#bundleDiscount",
+                      "src/policies.ts#combinedTotal",
+                      "src/policies.ts#roundedTotal"
+                    ]
+                  },
+                  "args": {
+                    "minItems": 1,
+                    "maxItems": 2,
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "boolean"
+                        }
+                      ]
+                    }
+                  },
+                  "expected": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": ["target", "args", "expected"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "source",
+          "start",
+          "end",
+          "excerpt",
+          "type",
+          "ref",
+          "example"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["version", "claims"],
+  "additionalProperties": false
+}

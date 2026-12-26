@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "promptVersion": 1,
+  "sourceDigest": "04c21c39af3712b1d542b173cf5ba6e0426e0397ad32eb02c9f599370939d2fc",
+  "text": "{\"version\":1,\"claims\":[{\"source\":\"title\",\"start\":0,\"end\":63,\"excerpt\":\"Fix the price for 10 units to 90000 paise in test boundary/ten.\",\"type\":\"fix\",\"ref\":\"boundary/ten\",\"example\":{\"target\":\"src/pricing.ts#quantityTotal\",\"args\":[10],\"expected\":90000}},{\"source\":\"body\",\"start\":0,\"end\":83,\"excerpt\":\"Test boundary/ten detects the old defect for quantityTotal(10) with expected 90000.\",\"type\":\"detection\",\"ref\":\"boundary/ten\",\"example\":{\"target\":\"src/pricing.ts#quantityTotal\",\"args\":[10],\"expected\":90000}}]}"
+}

@@ -1,5 +1,6 @@
 import { realpathSync } from 'node:fs';
 import { isEntry } from '../../../scripts/entry.ts';
+import { offline } from '../../core/src/claims/extraction.ts';
 import { assessClaims } from '../../core/src/contracts/assessment.ts';
 import { replay } from '../../core/src/evidence/replay.ts';
 import { regular } from '../../core/src/git/files.ts';
@@ -30,7 +31,7 @@ if (isEntry(import.meta)) {
       const claims = args[2];
       if (!claims?.endsWith('/claims.json'))
         throw new Error('INVALID_ARGUMENT');
-      const declarations: unknown = JSON.parse(read(claims));
+      const { declarations } = offline(JSON.parse(read(claims)));
       report = assessClaims({ ...result.input, declarations });
     }
     console.log(advisory(report, 'replay of ' + result.source));

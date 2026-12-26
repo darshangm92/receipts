@@ -8,7 +8,7 @@ target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
 
 ## Current development
 
-P4 evaluates explicit claims against measured or stipulated observations. The two trusted local comparisons exercise the regression path. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
+P5 validates source-linked claims offline and applies the P4 rules to measured or stipulated observations. The two trusted local comparisons exercise the regression path. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
 for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and
 [PROGRESS.md](PROGRESS.md) for verified progress.
 
@@ -81,3 +81,17 @@ Use `replay` to validate and recompute an advisory without executing the submitt
 The [explicit schema](packages/core/src/claims/explicit.ts) binds each atomic declaration to exact title or body offsets (zero-based UTF-16, end exclusive). Provide candidate case IDs and bounded examples with the exported target, arguments and expected return. Separate optional controls can contribute partial support for a fix. Split independent statements. Mark incomplete extraction with `complete: false`. Authors supply these annotations. The parser cannot verify their meaning against free-form prose.
 
 Discovery accepts one static Vitest case per file in the fixture syntax, with a direct named import, literal arguments and a single `toBe`. Dynamic cases, shared setup, mocks, wrappers and ambiguous changes cannot establish a result. The native runner remains restricted to the two pinned tests. Stipulated examples exercise rules offline. A well-formed receipt alone cannot authenticate its source. See the [P4 evidence](evidence/phases/04-attribution.md) for the decision traces, score and limits.
+
+## Extract and replay claims offline
+
+```sh
+npm run test:extraction
+npm run eval:extraction:mock
+npm run eval:extraction:mock -- --replay evidence/p5/source.json evidence/p5/recording.json evidence/p3/boundary/receipt.json
+```
+
+The mock command prints a JSON report with the extraction mode, validated claims, assessment and Markdown. It uses a fixed [source](evidence/p5/source.json), [recording](evidence/p5/recording.json) and the archived ten-unit observations. Replay checks the SHA-256 digest of the exact title and body, validates the recorded proposals again and recomputes decisions from the supplied receipt. Use the same path rules as `assess` with filenames `source.json`, `recording.json` and `receipt.json`. Keep private files under ignored scratch space. A digest detects changed text but cannot authenticate its author.
+
+Each proposal must match a whole line and a case ID in the selected receipt. The supported forms include “Fix the price for 10 units to 90000 paise in test boundary/ten.” and “Test boundary/ten passes.” See the [proposal schema](evidence/p5/proposals.schema.json) and [phase evidence](evidence/phases/05-extraction.md) for the supported grammar. Missing lines produce a partial assessment. An invalid proposal rejects the batch, and an unavailable assessment exits 1. Use `npm run assess` for explicit declarations outside these forms.
+
+The optional OpenAI adapter requires a caller-supplied transport, pinned model and key. It sends one bounded text request. A dated rate table enables estimated USD cost when token usage is present. The CLI and verification scripts use offline inputs only. Live testing requires separate approval of the provider, data, secure credentials and spending cap.

@@ -2,6 +2,8 @@
 
 Reviewed P5 implementation `ed3ee7a053d639988fd4b540a1308893729675f1`. Verified P4 corrective parent `d6bf94dd7a3a7e14fa6929fbf18e9942dab78c4f`. The owner supplied the independent findings in the corrective request. The local P4 and P5 review templates and original evidence were preserved. Codex (GPT-6 family, exact variant and effort unavailable) performed the implementation and self-review in this session. Fresh independent re-review is pending.
 
+Verified corrective commit `f2f6fc1d504de5405ba2e165cbfa3c4998270451`.
+
 ## Findings
 
 | Finding                    | Reproduction before correction                                                                                                                                                                                    | Correction and retest                                                                                                                                                                                                                                                                                                                   |

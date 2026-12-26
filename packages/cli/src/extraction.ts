@@ -49,6 +49,11 @@ export async function evaluateExtraction(
   const markdown = [
     '# Extraction · ' + extraction.mode + ' · ' + extraction.status,
     ...extraction.errors,
+    ...(extraction.status === 'partial'
+      ? [
+          'Review the original context before attributing these literal examples to the author. Unmapped text may quote or negate them.',
+        ]
+      : []),
     assessment ? advisory(assessment, provenance) : 'Assessment unavailable.',
   ].join('\n');
   return {

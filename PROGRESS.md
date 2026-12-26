@@ -35,3 +35,9 @@ A registry-backed advisory check and publisher review await separate authorizati
 ## P4 corrective implementation
 
 Starting checkpoint `612e16d9416a107c77fc9f9eec5ebf9edac0f0c9`. The [P4 corrective self-review](evidence/phases/04-corrections.md) records the reproduced false proof, direct counterexample, fixes and remaining measurement limits. Local verification passed 204/204, with all frozen development metrics preserved. The owner authorized P5 corrections. Independent corrective re-review and the P6 decision remain pending.
+
+## P5 corrective implementation
+
+Verified P4 corrective commit `d6bf94dd7a3a7e14fa6929fbf18e9942dab78c4f`. The [P5 corrective self-review](evidence/phases/05-corrections.md) records the source-mutation, npm TLS, token-budget and quoted-context reproductions, plus a cross-phase control for inconsistent setup and skip outcomes. Windows passed 94/94 extraction tests, 52/52 rules and 244/244 aggregate tests across 16 files. All development metrics matched the original P4 archive. The guarded fresh-cache tests, mock and replay and direct compiled checks recorded zero outbound attempts.
+
+Both corrective increments are ready for independent re-review. The owner retains the P6 decision. Live provider compatibility and actual billing, hosted verification, deployment and submission readiness remain unverified.

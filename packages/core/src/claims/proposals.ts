@@ -100,15 +100,33 @@ function sentence({ type, ref, example }: Proposal) {
 
 function lines(source: Source) {
   const spans = new Set<string>();
+  const quoted = new Set<string>();
   for (const field of ['title', 'body'] as const) {
-    for (const match of source[field].matchAll(/[^\r\n]+/g)) {
-      if (match[0].trim())
-        spans.add(
-          field + ':' + match.index + ':' + (match.index + match[0].length),
-        );
+    let fence = '';
+    let quote = false;
+    for (const match of source[field].matchAll(/([^\r\n]*)(?:\r\n|\r|\n|$)/g)) {
+      const line = match[1] ?? '';
+      if (!line.trim()) {
+        quote = false;
+        continue;
+      }
+      const key = field + ':' + match.index + ':' + (match.index + line.length);
+      spans.add(key);
+      const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+      if (fence) {
+        quoted.add(key);
+        if (marker?.[1]?.startsWith(fence) && !marker[2]?.trim()) fence = '';
+      } else if (marker?.[1]) {
+        fence = marker[1];
+        quoted.add(key);
+      } else if (quote || /^ {0,3}>/.test(line)) {
+        // An unprefixed line can continue a block quotation until a blank line.
+        quote = true;
+        quoted.add(key);
+      }
     }
   }
-  return spans;
+  return { pending: spans, quoted };
 }
 
 export function reconcile(
@@ -118,12 +136,14 @@ export function reconcile(
 ) {
   const parsed = Proposals.safeParse(input);
   if (!parsed.success) return 'INVALID_SCHEMA' as const;
-  const pending = lines(source);
+  const { pending, quoted } = lines(source);
   const claims: Atomic[] = [];
   for (const { ref, example, ...span } of parsed.data.claims) {
     const { start, end, excerpt } = span;
+    const key = span.source + ':' + start + ':' + end;
+    if (quoted.has(key)) return 'QUOTED_CONTEXT' as const;
     if (
-      !pending.delete(span.source + ':' + start + ':' + end) ||
+      !pending.delete(key) ||
       source[span.source].slice(start, end) !== excerpt
     )
       return 'INVALID_SPAN' as const;

@@ -4,11 +4,12 @@ import { Source, sourceDigest, reconcile } from './proposals.ts';
 
 export const promptVersion = 1;
 export const maxBytes = 32768;
+export const maxOutputTokens = 2048;
 export const Usage = z
   .strictObject({
     input: z.int().min(0).max(1000000),
     cached: z.int().min(0).max(1000000),
-    output: z.int().min(0).max(1000000),
+    output: z.int().min(0).max(maxOutputTokens),
   })
   .refine((u) => u.cached <= u.input);
 type Usage = z.infer<typeof Usage>;
@@ -37,8 +38,13 @@ const Result = z
     text: z.string().max(maxBytes).nullable(),
     error: failure.nullable(),
     usage: Usage.nullable(),
+    invalidUsage: z.literal(true).optional(),
   })
-  .refine((r) => (r.text === null) !== (r.error === null));
+  .refine(
+    (r) =>
+      (r.text === null) !== (r.error === null) &&
+      (!r.invalidUsage || (r.error === 'INVALID_RESPONSE' && r.usage === null)),
+  );
 export type ProviderResult = z.infer<typeof Result>;
 export type Provider = {
   mode: 'mock' | 'replay' | 'openai';
@@ -83,7 +89,11 @@ function estimate(usage: Usage, rates: Rates) {
   return { usd, pricingDate: rates.date };
 }
 
-async function request(provider: Provider, source: Source, timeoutMs: number) {
+async function request(
+  provider: Provider,
+  source: Source,
+  timeoutMs: number,
+): Promise<ProviderResult> {
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
@@ -97,11 +107,21 @@ async function request(provider: Provider, source: Source, timeoutMs: number) {
       provider.request(source, controller.signal),
       timeout,
     ]);
+    if (result.usage !== null && !Usage.safeParse(result.usage).success)
+      return {
+        text: null,
+        error: 'INVALID_RESPONSE',
+        invalidUsage: true,
+        usage: null,
+      };
     if (
       typeof result.text === 'string' &&
-      Buffer.byteLength(result.text) > maxBytes
-    )
-      return { text: null, error: 'TOO_LARGE' as const, usage: null };
+      (result.text.length > maxBytes ||
+        Buffer.byteLength(result.text) > maxBytes)
+    ) {
+      const valid = Result.parse({ ...result, text: '' });
+      return { text: null, error: 'TOO_LARGE', usage: valid.usage };
+    }
     return Result.parse(result);
   } catch {
     return { text: null, error: 'PROVIDER_ERROR' as const, usage: null };
@@ -118,6 +138,7 @@ export async function extract(
   options: ExtractionOptions = {},
 ) {
   const source = Source.parse(input);
+  const digest = sourceDigest(source);
   const refs = Cases.parse(cases);
   const timeoutMs = z
     .int()
@@ -132,13 +153,27 @@ export async function extract(
   const rates = options.rates && Rates.parse(options.rates);
   if (rates && (mode !== 'openai' || model !== rates.model))
     throw new Error('INVALID_RATES');
-  const { text, error, usage } = await request(provider, source, timeoutMs);
+  // The validated source contains primitives only. Keep the authoritative object private.
+  const result = await request(provider, { ...source }, timeoutMs);
+  const { text, error } = result;
+  const usage =
+    mode === 'openai' && error !== 'MODEL_MISMATCH' && !result.invalidUsage
+      ? result.usage
+      : null;
+  const usageStatus = result.invalidUsage
+    ? 'invalid'
+    : error === 'MODEL_MISMATCH'
+      ? 'unverified'
+      : usage
+        ? 'reported'
+        : 'unavailable';
   const metadata = {
     version: 1,
     promptVersion,
     mode,
     model,
-    sourceDigest: sourceDigest(source),
+    sourceDigest: digest,
+    ...(mode === 'openai' ? { usageStatus } : {}),
     usage,
     estimatedCost: rates && usage ? estimate(usage, rates) : null,
     redactions: 0,

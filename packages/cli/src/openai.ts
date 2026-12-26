@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   maxBytes,
+  maxOutputTokens,
   Usage,
   type Provider,
   type ProviderResult,
@@ -16,7 +17,7 @@ const instructions = [
   'For Test ID passes., use named-tests and null example. Omit unsupported lines. Never invent examples or references.',
 ].join(' ');
 
-const Envelope = z.object({
+const Metadata = z.object({
   object: z.literal('response'),
   model: z.string().max(80),
   status: z.enum([
@@ -28,13 +29,8 @@ const Envelope = z.object({
     'in_progress',
   ]),
   error: z.unknown().optional(),
-  usage: z
-    .object({
-      input_tokens: z.int(),
-      input_tokens_details: z.object({ cached_tokens: z.int() }),
-      output_tokens: z.int(),
-    })
-    .nullish(),
+});
+const Envelope = Metadata.extend({
   output: z
     .array(
       z.object({
@@ -54,25 +50,49 @@ const Envelope = z.object({
     .max(1),
 });
 
+// Only assign usage after identifying the response and requested model.
+const Accounting = z.object({
+  usage: z
+    .object({
+      input_tokens: z.int(),
+      input_tokens_details: z.object({ cached_tokens: z.int() }),
+      output_tokens: z.int(),
+      output_tokens_details: z
+        .object({ reasoning_tokens: z.int().nonnegative().optional() })
+        .optional(),
+      total_tokens: z.int().optional(),
+    })
+    .refine(
+      (u) =>
+        (u.total_tokens === undefined ||
+          u.total_tokens === u.input_tokens + u.output_tokens) &&
+        (u.output_tokens_details?.reasoning_tokens ?? 0) <= u.output_tokens,
+    )
+    .transform((u) => ({
+      input: u.input_tokens,
+      cached: u.input_tokens_details.cached_tokens,
+      output: u.output_tokens,
+    }))
+    .pipe(Usage)
+    .nullish(),
+});
+
 function decode(raw: unknown, model: string): ProviderResult {
   const invalid = {
     text: null,
     error: 'INVALID_RESPONSE',
     usage: null,
   } as const;
+  const metadata = Metadata.safeParse(raw);
+  if (!metadata.success) return invalid;
+  if (metadata.data.model !== model)
+    return { ...invalid, error: 'MODEL_MISMATCH' };
+  const account = Accounting.safeParse(raw);
+  if (!account.success) return { ...invalid, invalidUsage: true };
+  const tokens = account.data.usage ?? null;
   const parsed = Envelope.safeParse(raw);
-  if (!parsed.success) return invalid;
+  if (!parsed.success) return { ...invalid, usage: tokens };
   const data = parsed.data;
-  if (data.model !== model) return { ...invalid, error: 'MODEL_MISMATCH' };
-  const usage =
-    data.usage &&
-    Usage.safeParse({
-      input: data.usage.input_tokens,
-      cached: data.usage.input_tokens_details.cached_tokens,
-      output: data.usage.output_tokens,
-    });
-  if (usage && !usage.success) return invalid;
-  const tokens = usage?.data ?? null;
   if (data.status === 'incomplete')
     return { text: null, error: 'INCOMPLETE', usage: tokens };
   if (data.status !== 'completed' || data.error)
@@ -146,7 +166,7 @@ export function openai(
         body: JSON.stringify({
           model,
           store: false,
-          max_output_tokens: 2048,
+          max_output_tokens: maxOutputTokens,
           instructions,
           input: JSON.stringify(source),
           text: {

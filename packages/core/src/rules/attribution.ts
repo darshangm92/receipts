@@ -18,9 +18,13 @@ const next = {
 };
 const usable = (value: Outcome) => value === 'pass' || value === 'mismatch';
 
+// Different error outcomes can be flaky without observing any conflicting return.
+const variableReturn = (o: Observation, side: 'base' | 'head') =>
+  o[side] === 'flaky' && o.variedReturns[side];
+
 function inconsistent(rows: Observation[], side: 'base' | 'head') {
   return (
-    rows.some((o) => o[side] === 'flaky') ||
+    rows.some((o) => variableReturn(o, side)) ||
     new Set(
       rows
         .filter((o) => usable(o[side]))
@@ -50,8 +54,8 @@ export function decide(c: Atomic, observations: Observation[]) {
     const conflicts = referenced.length
       ? peers.filter(
           (o) =>
-            (headConflict && (usable(o.head) || o.head === 'flaky')) ||
-            (baseConflict && (usable(o.base) || o.base === 'flaky')),
+            (headConflict && (usable(o.head) || variableReturn(o, 'head'))) ||
+            (baseConflict && (usable(o.base) || variableReturn(o, 'base'))),
         )
       : [];
     return {

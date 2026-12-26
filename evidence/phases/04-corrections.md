@@ -2,6 +2,8 @@
 
 Original reviewed implementation `8b5394fbf5bf9f6df9126c55ad72265b382c37ca`. Work began at P5 checkpoint `612e16d9416a107c77fc9f9eec5ebf9edac0f0c9` on main. The local review files were pending templates. The owner's reproduced findings supplied the specification. Codex (GPT-6 family, effort unavailable) performed this self-review. Independent corrective re-review is pending.
 
+Verified corrective commit `d6bf94dd7a3a7e14fa6929fbf18e9942dab78c4f`.
+
 ## Reproductions and fixes
 
 - **P4-H01 · High.** Two tests returning respectively 90000 and 100000 twice on head for `quantityTotal(10)` each passed their own assertion. The original rule filtered by expected value and explicit references before checking consistency. It returned Proven. The rule now groups the full eligible suite by production target and typed arguments, checks revision-specific results, and requires an explicit reference and matching assertion oracle for positive support. The conflicting example is Unproven and inconclusive, with both case links and eight resolvable attempt IDs. Independent examples and reliable head-only evidence remain usable.

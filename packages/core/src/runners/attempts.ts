@@ -97,7 +97,12 @@ export function observe(test: Test) {
   if (!site) return;
   const actual = (rows: Event[]) =>
     rows[0]?.kind === 'assertion' ? rows[0].actual : null;
+  const varied = ([first, second]: Event[]) =>
+    first?.kind === 'assertion' &&
+    second?.kind === 'assertion' &&
+    first.actual !== second.actual;
   return {
+    variedReturns: { base: varied(test.base), head: varied(test.head) },
     baseValue: actual(test.base),
     headValue: actual(test.head),
     id: test.id,

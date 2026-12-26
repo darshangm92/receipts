@@ -179,3 +179,140 @@ it('sanitizes rejected transport errors', async () => {
   expect(r.extraction.errors).toEqual(['PROVIDER_ERROR']);
   expect(JSON.stringify(r)).not.toContain(key);
 });
+it.each([2047, 2048, 2049, -1, 1.5])(
+  'compares reported output %i to the transmitted budget',
+  async (output) => {
+    const { provider, transport } = simulate({
+      ...response,
+      usage: { ...response.usage, output_tokens: output },
+    });
+    const r = await extract(source, refs, provider, { rates });
+    expect(transport).toHaveBeenCalledTimes(1);
+    expect(
+      JSON.parse(String(transport.mock.calls[0]?.[1]?.body)).max_output_tokens,
+    ).toBe(2048);
+    if (output === 2047 || output === 2048) {
+      expect(r.extraction.status).toBe('completed');
+      expect(r.extraction.estimatedCost?.usd).toBe((90 + 2 * output) / 1000000);
+    } else {
+      expect(r.extraction).toMatchObject({
+        status: 'unavailable',
+        usageStatus: 'invalid',
+        usage: null,
+        estimatedCost: null,
+      });
+    }
+  },
+);
+it.each([
+  { input_tokens: -1 },
+  { input_tokens: 1000001 },
+  { input_tokens_details: { cached_tokens: 101 } },
+  { input_tokens_details: { cached_tokens: 0.5 } },
+  { output_tokens_details: { reasoning_tokens: 51 } },
+  { total_tokens: 151 },
+  { input_tokens_details: null },
+])('rejects inconsistent transport usage %j', async (patch) => {
+  const { provider } = simulate({
+    ...response,
+    usage: { ...response.usage, ...patch },
+  });
+  const r = await extract(source, refs, provider, { rates });
+  expect(r.extraction).toMatchObject({
+    status: 'unavailable',
+    usageStatus: 'invalid',
+    usage: null,
+    estimatedCost: null,
+  });
+});
+it.each([
+  ['tool', { output: [{ type: 'function_call' }] }, 'reported', 0.00019],
+  ['model', { model: 'other' }, 'unverified', null],
+  ['missing', { usage: null }, 'unavailable', null],
+  ['malformed', { object: 'other' }, 'unavailable', null],
+] as const)(
+  'reports attributable usage independently for %s',
+  async (_, patch, status, usd) => {
+    const { provider, transport } = simulate({ ...response, ...patch });
+    const r = await extract(source, refs, provider, { rates });
+    expect(r.extraction).toMatchObject({
+      usageStatus: status,
+      estimatedCost: usd === null ? null : { usd, pricingDate: rates.date },
+    });
+    expect(transport).toHaveBeenCalledTimes(1);
+  },
+);
+it('rejects an impossible pricing date before transport', async () => {
+  const { provider, transport } = simulate(response);
+  await expect(
+    extract(source, refs, provider, {
+      rates: { ...rates, date: '2026-02-30' },
+    }),
+  ).rejects.toThrow();
+  expect(transport).not.toHaveBeenCalled();
+});
+it('validates custom provider accounting at the shared extraction boundary', async () => {
+  const usage = { input: 100, cached: 20, output: 2049 };
+  const r = await extract(
+    source,
+    refs,
+    {
+      mode: 'openai',
+      model,
+      async request() {
+        return { usage, text: read('recording').text, error: null };
+      },
+    },
+    { rates },
+  );
+  expect(r.extraction).toMatchObject({
+    usageStatus: 'invalid',
+    usage: null,
+    estimatedCost: null,
+    errors: ['INVALID_RESPONSE'],
+  });
+});
+it('preserves safely attributable usage when a custom provider exceeds the text budget', async () => {
+  const usage = { input: 100, cached: 20, output: 50 };
+  const r = await extract(
+    source,
+    refs,
+    {
+      mode: 'openai',
+      model,
+      async request() {
+        return { usage, text: 'x'.repeat(32769), error: null };
+      },
+    },
+    { rates },
+  );
+  expect(r.extraction).toMatchObject({
+    usageStatus: 'reported',
+    usage,
+    estimatedCost: { usd: 0.00019 },
+    errors: ['TOO_LARGE'],
+  });
+});
+it('withholds usage for an oversized and internally inconsistent provider envelope', async () => {
+  const r = await extract(
+    source,
+    refs,
+    {
+      mode: 'openai',
+      model,
+      async request() {
+        return {
+          usage: { input: 1, cached: 0, output: 1 },
+          text: 'x'.repeat(32769),
+          error: 'MODEL_MISMATCH',
+        };
+      },
+    },
+    { rates },
+  );
+  expect(r.extraction).toMatchObject({
+    status: 'unavailable',
+    usage: null,
+    estimatedCost: null,
+  });
+});

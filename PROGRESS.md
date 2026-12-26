@@ -1,5 +1,9 @@
 # Progress
 
+**Current checkpoint.** The owner accepted P4 and P5 after independent re-review. P5-M03 remains open with accepted risk for offline work. Resolve and retest it before enabling paid live extraction. See [P4 and P5 acceptance](#p4-and-p5-acceptance).
+
+## Earlier checkpoints
+
 The owner reported independent FAIL verdicts for P4 and P5 and authorized focused local corrections. See the corrective checkpoints below. The owner authorized P5 with “Start Building Phase 5” while the P4 review was pending. The [P4 evidence](evidence/phases/04-attribution.md) records the distinction between two real comparisons and 16 stipulated scenarios. P3 produced two [local receipts](evidence/phases/03-local-receipt.md). The [P2 corrections](evidence/phases/02-corrections.md) passed independent implementation review and fresh Windows verification (48/48), satisfying the owner's conditional P3 authorization.
 
 | Checkpoint                                              | Verified result                                                                                                                                        |
@@ -41,3 +45,17 @@ Starting checkpoint `612e16d9416a107c77fc9f9eec5ebf9edac0f0c9`. The [P4 correcti
 Verified P4 corrective commit `d6bf94dd7a3a7e14fa6929fbf18e9942dab78c4f`. The [P5 corrective self-review](evidence/phases/05-corrections.md) records the source-mutation, npm TLS, token-budget and quoted-context reproductions, plus a cross-phase control for inconsistent setup and skip outcomes. Windows passed 94/94 extraction tests, 52/52 rules and 244/244 aggregate tests across 16 files. All development metrics matched the original P4 archive. The guarded fresh-cache tests, mock and replay and direct compiled checks recorded zero outbound attempts.
 
 Verified P5 corrective commit `f2f6fc1d504de5405ba2e165cbfa3c4998270451`. Both corrective increments are ready for independent re-review. The owner retains the P6 decision. Live provider compatibility and actual billing, hosted verification, deployment and submission readiness remain unverified.
+
+## P4 and P5 acceptance
+
+The owner accepted both phases at documentation checkpoint `bf3cbe654e54a543cd3cbbba59ffb18b2fd5c446`. Independent local re-review returned P4 PASS and P5 CONDITIONAL PASS. P5 was accepted with the open risk below. The P4 decision includes the P5 adjustment that keeps a setup-then-skip peer diagnostic without suppressing independently supported claims.
+
+Fresh Windows checkouts passed 204/204 tests at the [P4 correction](evidence/phases/04-corrections.md) and 244/244 at the [P5 correction](evidence/phases/05-corrections.md). Both matched the [development matrix](evidence/p4/metrics.json) with 19/19 verdicts and conditions and 15/15 links. Each run measured two Git comparisons and eight Vitest attempts. The other 16 scenarios used stipulated premises. All six network controls were blocked and the five measured extraction commands recorded zero wrapper or project attempts. The reserved set stayed sealed.
+
+### P5-M03 — Medium · Open · Owner accepted risk
+
+The simulated adapter accepted nonempty claim text with 100 input tokens, 20 cached tokens, zero output tokens and 100 total tokens. It marked usage as reported and estimated USD 0.00009 using fictional rates. This can understate estimated cost. The deterministic evidence verdict is unaffected.
+
+Before enabling paid live extraction, validate usage against returned content in [the adapter](packages/cli/src/openai.ts) and [the shared extraction boundary](packages/core/src/claims/extraction.ts). Reject inconsistent usage and withhold its estimate. Keep valid zero-output accounting for empty incomplete responses. Retest both cases, the token limits, extraction suite, guarded offline driver and aggregate verification. This deferral permits local P6 and P7 work. Live requests and spending still require separate authorization.
+
+The owner chose to keep `main` local for now. Next is P6 local Action integration, followed by P7 evaluation after the local P6 checks and rules freeze. Hosted verification, deployment and submission remain outstanding.

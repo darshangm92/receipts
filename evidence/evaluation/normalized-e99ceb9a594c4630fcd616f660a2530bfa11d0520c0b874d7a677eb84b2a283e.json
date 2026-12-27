@@ -1,0 +1,7028 @@
+[
+  {
+    "partition": "development",
+    "id": "boundary",
+    "receipt": {
+      "version": 1,
+      "evaluator": "0.1.0",
+      "source": "local-trusted-fixture",
+      "repository": "mini-cpq",
+      "pr": null,
+      "run": "fixture-run",
+      "attempt": 1,
+      "revisions": {
+        "baseTip": "merge-base",
+        "head": "head",
+        "mergeBase": "merge-base"
+      },
+      "configDigest": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8",
+      "tools": {
+        "node": "24.15.0",
+        "vitest": "4.1.12"
+      },
+      "selection": {
+        "version": 1,
+        "path": "scenarios/selected.test.ts",
+        "blob": "1ff13d972b3c617e3da79ae7caea3e0ac38e5660",
+        "testSha256": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+        "production": {
+          "base": "94de3493a3e99058d8ecccc38fa12dfb7e317839541d266701cd7c0fe02638ae",
+          "head": "ac4f1f5559e7f55580ac258aa8398644011386f9a7456b6a7c009269edd2a163"
+        },
+        "config": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8",
+        "manifest": "5482f8e0191f1055d93d0053dd307ffe4027b45cb902fef6537d0232b175289b",
+        "lockfile": "54576dcb2496211e1e1581c856a26ea6ed2b9bc427875e40de83d26d249bcabe",
+        "verifiedRuns": 4,
+        "overlay": [
+          "scenarios/selected.test.ts"
+        ]
+      },
+      "extraction": {
+        "mode": "explicit",
+        "status": "completed",
+        "version": 1,
+        "errors": [],
+        "redactions": 0
+      },
+      "claims": [
+        {
+          "version": 1,
+          "id": "boundary-1",
+          "source": "title",
+          "excerpt": "The inclusive ten-unit tier now totals 90000 paise.",
+          "start": 0,
+          "end": 51,
+          "type": "fix",
+          "testable": true,
+          "target": "src/pricing.ts#quantityTotal",
+          "input": 10,
+          "expected": 90000,
+          "caseId": "boundary/ten",
+          "title": "boundary",
+          "path": "scenarios/selected.test.ts",
+          "requires": [
+            "regression"
+          ],
+          "extraction": "explicit"
+        }
+      ],
+      "observations": [
+        {
+          "version": 1,
+          "id": "base-1",
+          "kind": "direct-assertion",
+          "revision": "base",
+          "commit": "merge-base",
+          "caseId": "boundary/ten",
+          "attempt": 1,
+          "target": "src/pricing.ts#quantityTotal",
+          "input": 10,
+          "expected": 90000,
+          "actual": 100000,
+          "outcome": "mismatch",
+          "failure": "assertion",
+          "location": "scenarios/selected.test.ts:5",
+          "durationMs": null,
+          "artifact": "receipt.json"
+        },
+        {
+          "version": 1,
+          "id": "base-2",
+          "kind": "direct-assertion",
+          "revision": "base",
+          "commit": "merge-base",
+          "caseId": "boundary/ten",
+          "attempt": 2,
+          "target": "src/pricing.ts#quantityTotal",
+          "input": 10,
+          "expected": 90000,
+          "actual": 100000,
+          "outcome": "mismatch",
+          "failure": "assertion",
+          "location": "scenarios/selected.test.ts:5",
+          "durationMs": null,
+          "artifact": "receipt.json"
+        },
+        {
+          "version": 1,
+          "id": "head-1",
+          "kind": "direct-assertion",
+          "revision": "head",
+          "commit": "head",
+          "caseId": "boundary/ten",
+          "attempt": 1,
+          "target": "src/pricing.ts#quantityTotal",
+          "input": 10,
+          "expected": 90000,
+          "actual": 90000,
+          "outcome": "pass",
+          "failure": "none",
+          "location": "scenarios/selected.test.ts:5",
+          "durationMs": null,
+          "artifact": "receipt.json"
+        },
+        {
+          "version": 1,
+          "id": "head-2",
+          "kind": "direct-assertion",
+          "revision": "head",
+          "commit": "head",
+          "caseId": "boundary/ten",
+          "attempt": 2,
+          "target": "src/pricing.ts#quantityTotal",
+          "input": 10,
+          "expected": 90000,
+          "actual": 90000,
+          "outcome": "pass",
+          "failure": "none",
+          "location": "scenarios/selected.test.ts:5",
+          "durationMs": null,
+          "artifact": "receipt.json"
+        }
+      ],
+      "checks": [
+        {
+          "version": 1,
+          "id": "regression",
+          "claimIds": [
+            "boundary-1"
+          ],
+          "collector": "vitest-direct-v1",
+          "status": "completed",
+          "evidenceIds": [
+            "base-1",
+            "base-2",
+            "head-1",
+            "head-2"
+          ],
+          "exclusions": [],
+          "reason": "base-mismatch-head-pass"
+        }
+      ],
+      "decisions": [
+        {
+          "version": 1,
+          "claimId": "boundary-1",
+          "rule": "direct-regression",
+          "ruleVersion": "1.0.0",
+          "verdict": "Proven",
+          "evidenceIds": [
+            "base-1",
+            "base-2",
+            "head-1",
+            "head-2"
+          ],
+          "limitations": "Two attempts per side cannot exclude all flakes.",
+          "rationale": "base-mismatch-head-pass",
+          "nextAction": "Keep the boundary test."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "priority": "Proven"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      },
+      "reproduce": {
+        "scenario": "boundary",
+        "attemptsPerSide": 2
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "boundary/ten/base-1",
+          "caseId": "boundary/ten",
+          "side": "base",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "actual": 100000,
+            "expected": 90000,
+            "outcome": "mismatch"
+          }
+        },
+        {
+          "id": "boundary/ten/base-2",
+          "caseId": "boundary/ten",
+          "side": "base",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "actual": 100000,
+            "expected": 90000,
+            "outcome": "mismatch"
+          }
+        },
+        {
+          "id": "boundary/ten/head-1",
+          "caseId": "boundary/ten",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "actual": 90000,
+            "expected": 90000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "boundary/ten/head-2",
+          "caseId": "boundary/ten",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "actual": 90000,
+            "expected": 90000,
+            "outcome": "pass"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "boundary/ten",
+          "path": "scenarios/selected.test.ts",
+          "site": {
+            "title": "boundary",
+            "example": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "line": 5
+          },
+          "base": "mismatch",
+          "head": "pass",
+          "evidenceIds": [
+            "boundary/ten/base-1",
+            "boundary/ten/base-2",
+            "boundary/ten/head-1",
+            "boundary/ten/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "boundary-1",
+          "rule": "fix",
+          "ruleVersion": "1.0.0",
+          "verdict": "Proven",
+          "reason": "intended-assertion",
+          "status": "completed",
+          "links": [
+            "boundary/ten"
+          ],
+          "evidenceIds": [
+            "boundary/ten/base-1",
+            "boundary/ten/base-2",
+            "boundary/ten/head-1",
+            "boundary/ten/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Keep the bounded example."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 0,
+          "Weak": 0,
+          "Proven": 1
+        },
+        "priority": "Proven",
+        "status": "all evaluated claims supported"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "already-green",
+    "receipt": {
+      "version": 1,
+      "evaluator": "0.1.0",
+      "source": "local-trusted-fixture",
+      "repository": "mini-cpq",
+      "pr": null,
+      "run": "fixture-run",
+      "attempt": 1,
+      "revisions": {
+        "baseTip": "merge-base",
+        "head": "head",
+        "mergeBase": "merge-base"
+      },
+      "configDigest": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8",
+      "tools": {
+        "node": "24.15.0",
+        "vitest": "4.1.12"
+      },
+      "selection": {
+        "version": 1,
+        "path": "scenarios/selected.test.ts",
+        "blob": "e9fd4679b414a3bc2398b5238b81985f92c59f0c",
+        "testSha256": "63603d61efd73b7eed750aa67c528a3ae1d36113c8a46577d5548ea012af39ce",
+        "production": {
+          "base": "94de3493a3e99058d8ecccc38fa12dfb7e317839541d266701cd7c0fe02638ae",
+          "head": "ac4f1f5559e7f55580ac258aa8398644011386f9a7456b6a7c009269edd2a163"
+        },
+        "config": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8",
+        "manifest": "5482f8e0191f1055d93d0053dd307ffe4027b45cb902fef6537d0232b175289b",
+        "lockfile": "54576dcb2496211e1e1581c856a26ea6ed2b9bc427875e40de83d26d249bcabe",
+        "verifiedRuns": 4,
+        "overlay": [
+          "scenarios/selected.test.ts"
+        ]
+      },
+      "extraction": {
+        "mode": "explicit",
+        "status": "completed",
+        "version": 1,
+        "errors": [],
+        "redactions": 0
+      },
+      "claims": [
+        {
+          "version": 1,
+          "id": "already-green-1",
+          "source": "title",
+          "excerpt": "The eleven-unit test detects the old tier defect.",
+          "start": 0,
+          "end": 49,
+          "type": "detection",
+          "testable": true,
+          "target": "src/pricing.ts#quantityTotal",
+          "input": 11,
+          "expected": 99000,
+          "caseId": "already-green/eleven",
+          "title": "already-green",
+          "path": "scenarios/selected.test.ts",
+          "requires": [
+            "regression"
+          ],
+          "extraction": "explicit"
+        }
+      ],
+      "observations": [
+        {
+          "version": 1,
+          "id": "base-1",
+          "kind": "direct-assertion",
+          "revision": "base",
+          "commit": "merge-base",
+          "caseId": "already-green/eleven",
+          "attempt": 1,
+          "target": "src/pricing.ts#quantityTotal",
+          "input": 11,
+          "expected": 99000,
+          "actual": 99000,
+          "outcome": "pass",
+          "failure": "none",
+          "location": "scenarios/selected.test.ts:5",
+          "durationMs": null,
+          "artifact": "receipt.json"
+        },
+        {
+          "version": 1,
+          "id": "base-2",
+          "kind": "direct-assertion",
+          "revision": "base",
+          "commit": "merge-base",
+          "caseId": "already-green/eleven",
+          "attempt": 2,
+          "target": "src/pricing.ts#quantityTotal",
+          "input": 11,
+          "expected": 99000,
+          "actual": 99000,
+          "outcome": "pass",
+          "failure": "none",
+          "location": "scenarios/selected.test.ts:5",
+          "durationMs": null,
+          "artifact": "receipt.json"
+        },
+        {
+          "version": 1,
+          "id": "head-1",
+          "kind": "direct-assertion",
+          "revision": "head",
+          "commit": "head",
+          "caseId": "already-green/eleven",
+          "attempt": 1,
+          "target": "src/pricing.ts#quantityTotal",
+          "input": 11,
+          "expected": 99000,
+          "actual": 99000,
+          "outcome": "pass",
+          "failure": "none",
+          "location": "scenarios/selected.test.ts:5",
+          "durationMs": null,
+          "artifact": "receipt.json"
+        },
+        {
+          "version": 1,
+          "id": "head-2",
+          "kind": "direct-assertion",
+          "revision": "head",
+          "commit": "head",
+          "caseId": "already-green/eleven",
+          "attempt": 2,
+          "target": "src/pricing.ts#quantityTotal",
+          "input": 11,
+          "expected": 99000,
+          "actual": 99000,
+          "outcome": "pass",
+          "failure": "none",
+          "location": "scenarios/selected.test.ts:5",
+          "durationMs": null,
+          "artifact": "receipt.json"
+        }
+      ],
+      "checks": [
+        {
+          "version": 1,
+          "id": "regression",
+          "claimIds": [
+            "already-green-1"
+          ],
+          "collector": "vitest-direct-v1",
+          "status": "completed",
+          "evidenceIds": [
+            "base-1",
+            "base-2",
+            "head-1",
+            "head-2"
+          ],
+          "exclusions": [],
+          "reason": "base-already-green"
+        }
+      ],
+      "decisions": [
+        {
+          "version": 1,
+          "claimId": "already-green-1",
+          "rule": "direct-regression",
+          "ruleVersion": "1.0.0",
+          "verdict": "Contradicted",
+          "evidenceIds": [
+            "base-1",
+            "base-2",
+            "head-1",
+            "head-2"
+          ],
+          "limitations": "Two attempts per side cannot exclude all flakes.",
+          "rationale": "base-already-green",
+          "nextAction": "Test the defective input."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "priority": "Contradicted"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      },
+      "reproduce": {
+        "scenario": "already-green",
+        "attemptsPerSide": 2
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "already-green/eleven/base-1",
+          "caseId": "already-green/eleven",
+          "side": "base",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                11
+              ],
+              "expected": 99000
+            },
+            "actual": 99000,
+            "expected": 99000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "already-green/eleven/base-2",
+          "caseId": "already-green/eleven",
+          "side": "base",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                11
+              ],
+              "expected": 99000
+            },
+            "actual": 99000,
+            "expected": 99000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "already-green/eleven/head-1",
+          "caseId": "already-green/eleven",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                11
+              ],
+              "expected": 99000
+            },
+            "actual": 99000,
+            "expected": 99000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "already-green/eleven/head-2",
+          "caseId": "already-green/eleven",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                11
+              ],
+              "expected": 99000
+            },
+            "actual": 99000,
+            "expected": 99000,
+            "outcome": "pass"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "already-green/eleven",
+          "path": "scenarios/selected.test.ts",
+          "site": {
+            "title": "already-green",
+            "example": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                11
+              ],
+              "expected": 99000
+            },
+            "line": 5
+          },
+          "base": "pass",
+          "head": "pass",
+          "evidenceIds": [
+            "already-green/eleven/base-1",
+            "already-green/eleven/base-2",
+            "already-green/eleven/head-1",
+            "already-green/eleven/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "already-green-1",
+          "rule": "detection",
+          "ruleVersion": "1.0.0",
+          "verdict": "Contradicted",
+          "reason": "base-already-green",
+          "status": "completed",
+          "links": [
+            "already-green/eleven"
+          ],
+          "evidenceIds": [
+            "already-green/eleven/base-1",
+            "already-green/eleven/base-2",
+            "already-green/eleven/head-1",
+            "already-green/eleven/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Investigate the counterexample."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 1,
+          "Unproven": 0,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Contradicted",
+        "status": "completed"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "vacuous",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "Ten units now cost 90000 paise.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "vacuous-1",
+              "type": "fix",
+              "source": "body",
+              "start": 0,
+              "end": 31,
+              "excerpt": "Ten units now cost 90000 paise.",
+              "refs": [
+                "vacuous/literal"
+              ],
+              "examples": [
+                {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    10
+                  ],
+                  "expected": 90000
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "vacuous/literal",
+            "path": "scenarios/literal.test.ts",
+            "title": "literal",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\n\nit('literal', () => {\n  expect(90000).toBe(90000);\n});\n",
+            "base": [],
+            "head": [],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [],
+        "checks": [
+          {
+            "id": "vacuous/literal",
+            "path": "scenarios/literal.test.ts",
+            "site": {
+              "title": "literal",
+              "literal": 90000,
+              "expected": 90000,
+              "line": 4
+            },
+            "base": "missing",
+            "head": "missing",
+            "evidenceIds": []
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "vacuous-1",
+            "rule": "fix",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "vacuous",
+            "status": "not run",
+            "links": [],
+            "evidenceIds": [],
+            "excluded": [
+              "vacuous/literal"
+            ],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [],
+      "checks": [
+        {
+          "id": "vacuous/literal",
+          "path": "scenarios/literal.test.ts",
+          "site": {
+            "title": "literal",
+            "literal": 90000,
+            "expected": 90000,
+            "line": 4
+          },
+          "base": "missing",
+          "head": "missing",
+          "evidenceIds": []
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "vacuous-1",
+          "rule": "fix",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "vacuous",
+          "status": "not run",
+          "links": [],
+          "evidenceIds": [],
+          "excluded": [
+            "vacuous/literal"
+          ],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "unrelated",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "Accessory alone receives zero discount.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "unrelated-1",
+              "type": "feature",
+              "source": "body",
+              "start": 0,
+              "end": 39,
+              "excerpt": "Accessory alone receives zero discount.",
+              "refs": [
+                "unrelated/subtotal"
+              ],
+              "examples": [
+                {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    false,
+                    true
+                  ],
+                  "expected": 0
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "unrelated/subtotal",
+            "path": "scenarios/subtotal.test.ts",
+            "title": "subtotal",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { quantityTotal } from '../src/pricing.ts';\n\nit('subtotal', () => {\n  expect(quantityTotal(9)).toBe(90000);\n});\n",
+            "base": [],
+            "head": [],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [],
+        "checks": [
+          {
+            "id": "unrelated/subtotal",
+            "path": "scenarios/subtotal.test.ts",
+            "site": {
+              "title": "subtotal",
+              "example": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  9
+                ],
+                "expected": 90000
+              },
+              "line": 5
+            },
+            "base": "missing",
+            "head": "missing",
+            "evidenceIds": []
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "unrelated-1",
+            "rule": "feature",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "unrelated",
+            "status": "not run",
+            "links": [],
+            "evidenceIds": [],
+            "excluded": [
+              "unrelated/subtotal"
+            ],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [],
+      "checks": [
+        {
+          "id": "unrelated/subtotal",
+          "path": "scenarios/subtotal.test.ts",
+          "site": {
+            "title": "subtotal",
+            "example": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                9
+              ],
+              "expected": 90000
+            },
+            "line": 5
+          },
+          "base": "missing",
+          "head": "missing",
+          "evidenceIds": []
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "unrelated-1",
+          "rule": "feature",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "unrelated",
+          "status": "not run",
+          "links": [],
+          "evidenceIds": [],
+          "excluded": [
+            "unrelated/subtotal"
+          ],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "line-gap",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "Parent alone and accessory alone each receive zero discount.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "line-gap-1",
+              "type": "feature",
+              "source": "body",
+              "start": 0,
+              "end": 60,
+              "excerpt": "Parent alone and accessory alone each receive zero discount.",
+              "refs": [
+                "line-gap/parent-only"
+              ],
+              "examples": [
+                {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    true,
+                    false
+                  ],
+                  "expected": 0
+                },
+                {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    false,
+                    true
+                  ],
+                  "expected": 0
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "line-gap/parent-only",
+            "path": "scenarios/parent-only.test.ts",
+            "title": "parent-only",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { bundleDiscount } from '../src/policies.ts';\n\nit('parent-only', () => {\n  expect(bundleDiscount(true, false)).toBe(0);\n});\n",
+            "base": [],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    true,
+                    false
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    true,
+                    false
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "line-gap/parent-only/head-1",
+            "caseId": "line-gap/parent-only",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  true,
+                  false
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "line-gap/parent-only/head-2",
+            "caseId": "line-gap/parent-only",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  true,
+                  false
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "line-gap/parent-only",
+            "path": "scenarios/parent-only.test.ts",
+            "site": {
+              "title": "parent-only",
+              "example": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  true,
+                  false
+                ],
+                "expected": 0
+              },
+              "line": 5
+            },
+            "base": "missing",
+            "head": "pass",
+            "evidenceIds": [
+              "line-gap/parent-only/head-1",
+              "line-gap/parent-only/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "line-gap-1",
+            "rule": "feature",
+            "ruleVersion": "1.0.0",
+            "verdict": "Weak",
+            "reason": "partial-scope",
+            "status": "inconclusive",
+            "links": [
+              "line-gap/parent-only"
+            ],
+            "evidenceIds": [
+              "line-gap/parent-only/head-1",
+              "line-gap/parent-only/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Complete the missing checks."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 0,
+            "Weak": 1,
+            "Proven": 0
+          },
+          "priority": "Weak",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "line-gap/parent-only/head-1",
+          "caseId": "line-gap/parent-only",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                true,
+                false
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "line-gap/parent-only/head-2",
+          "caseId": "line-gap/parent-only",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                true,
+                false
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "line-gap/parent-only",
+          "path": "scenarios/parent-only.test.ts",
+          "site": {
+            "title": "parent-only",
+            "example": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                true,
+                false
+              ],
+              "expected": 0
+            },
+            "line": 5
+          },
+          "base": "missing",
+          "head": "pass",
+          "evidenceIds": [
+            "line-gap/parent-only/head-1",
+            "line-gap/parent-only/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "line-gap-1",
+          "rule": "feature",
+          "ruleVersion": "1.0.0",
+          "verdict": "Weak",
+          "reason": "partial-scope",
+          "status": "inconclusive",
+          "links": [
+            "line-gap/parent-only"
+          ],
+          "evidenceIds": [
+            "line-gap/parent-only/head-1",
+            "line-gap/parent-only/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Complete the missing checks."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 0,
+          "Weak": 1,
+          "Proven": 0
+        },
+        "priority": "Weak",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "survivor",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "The threshold now starts at ten.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "survivor-1",
+              "type": "fix",
+              "source": "body",
+              "start": 0,
+              "end": 32,
+              "excerpt": "The threshold now starts at ten.",
+              "refs": [
+                "survivor/eleven"
+              ],
+              "examples": [
+                {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    10
+                  ],
+                  "expected": 90000
+                }
+              ],
+              "controls": [
+                {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    11
+                  ],
+                  "expected": 99000
+                }
+              ]
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "survivor/eleven",
+            "path": "scenarios/eleven.test.ts",
+            "title": "eleven",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { quantityTotal } from '../src/pricing.ts';\n\nit('eleven', () => {\n  expect(quantityTotal(11)).toBe(99000);\n});\n",
+            "base": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    11
+                  ],
+                  "expected": 99000
+                },
+                "actual": 99000,
+                "expected": 99000,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    11
+                  ],
+                  "expected": 99000
+                },
+                "actual": 99000,
+                "expected": 99000,
+                "outcome": "pass"
+              }
+            ],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    11
+                  ],
+                  "expected": 99000
+                },
+                "actual": 99000,
+                "expected": 99000,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    11
+                  ],
+                  "expected": 99000
+                },
+                "actual": 99000,
+                "expected": 99000,
+                "outcome": "pass"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "survivor/eleven/base-1",
+            "caseId": "survivor/eleven",
+            "side": "base",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  11
+                ],
+                "expected": 99000
+              },
+              "actual": 99000,
+              "expected": 99000,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "survivor/eleven/base-2",
+            "caseId": "survivor/eleven",
+            "side": "base",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  11
+                ],
+                "expected": 99000
+              },
+              "actual": 99000,
+              "expected": 99000,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "survivor/eleven/head-1",
+            "caseId": "survivor/eleven",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  11
+                ],
+                "expected": 99000
+              },
+              "actual": 99000,
+              "expected": 99000,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "survivor/eleven/head-2",
+            "caseId": "survivor/eleven",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  11
+                ],
+                "expected": 99000
+              },
+              "actual": 99000,
+              "expected": 99000,
+              "outcome": "pass"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "survivor/eleven",
+            "path": "scenarios/eleven.test.ts",
+            "site": {
+              "title": "eleven",
+              "example": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  11
+                ],
+                "expected": 99000
+              },
+              "line": 5
+            },
+            "base": "pass",
+            "head": "pass",
+            "evidenceIds": [
+              "survivor/eleven/base-1",
+              "survivor/eleven/base-2",
+              "survivor/eleven/head-1",
+              "survivor/eleven/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "survivor-1",
+            "rule": "fix",
+            "ruleVersion": "1.0.0",
+            "verdict": "Weak",
+            "reason": "base-already-green",
+            "status": "inconclusive",
+            "links": [
+              "survivor/eleven"
+            ],
+            "evidenceIds": [
+              "survivor/eleven/base-1",
+              "survivor/eleven/base-2",
+              "survivor/eleven/head-1",
+              "survivor/eleven/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Complete the missing checks."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 0,
+            "Weak": 1,
+            "Proven": 0
+          },
+          "priority": "Weak",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "survivor/eleven/base-1",
+          "caseId": "survivor/eleven",
+          "side": "base",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                11
+              ],
+              "expected": 99000
+            },
+            "actual": 99000,
+            "expected": 99000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "survivor/eleven/base-2",
+          "caseId": "survivor/eleven",
+          "side": "base",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                11
+              ],
+              "expected": 99000
+            },
+            "actual": 99000,
+            "expected": 99000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "survivor/eleven/head-1",
+          "caseId": "survivor/eleven",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                11
+              ],
+              "expected": 99000
+            },
+            "actual": 99000,
+            "expected": 99000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "survivor/eleven/head-2",
+          "caseId": "survivor/eleven",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                11
+              ],
+              "expected": 99000
+            },
+            "actual": 99000,
+            "expected": 99000,
+            "outcome": "pass"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "survivor/eleven",
+          "path": "scenarios/eleven.test.ts",
+          "site": {
+            "title": "eleven",
+            "example": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                11
+              ],
+              "expected": 99000
+            },
+            "line": 5
+          },
+          "base": "pass",
+          "head": "pass",
+          "evidenceIds": [
+            "survivor/eleven/base-1",
+            "survivor/eleven/base-2",
+            "survivor/eleven/head-1",
+            "survivor/eleven/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "survivor-1",
+          "rule": "fix",
+          "ruleVersion": "1.0.0",
+          "verdict": "Weak",
+          "reason": "base-already-green",
+          "status": "inconclusive",
+          "links": [
+            "survivor/eleven"
+          ],
+          "evidenceIds": [
+            "survivor/eleven/base-1",
+            "survivor/eleven/base-2",
+            "survivor/eleven/head-1",
+            "survivor/eleven/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Complete the missing checks."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 0,
+          "Weak": 1,
+          "Proven": 0
+        },
+        "priority": "Weak",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "misleading",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "Sequential pricing now totals 85500.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "misleading-1",
+              "type": "fix",
+              "source": "body",
+              "start": 0,
+              "end": 36,
+              "excerpt": "Sequential pricing now totals 85500.",
+              "refs": [
+                "misleading/display"
+              ],
+              "examples": [
+                {
+                  "target": "src/policies.ts#combinedTotal",
+                  "args": [
+                    100000
+                  ],
+                  "expected": 85500
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "misleading/display",
+            "path": "scenarios/display.test.ts",
+            "title": "display",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { currency } from '../src/display.ts';\n\nit('display', () => {\n  expect(currency).toBe('₹');\n});\n",
+            "base": [],
+            "head": [],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [],
+        "checks": [
+          {
+            "id": "misleading/display",
+            "path": "scenarios/display.test.ts",
+            "site": {
+              "title": "display",
+              "unrelated": true,
+              "line": 5
+            },
+            "base": "missing",
+            "head": "missing",
+            "evidenceIds": []
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "misleading-1",
+            "rule": "fix",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "unrelated",
+            "status": "not run",
+            "links": [],
+            "evidenceIds": [],
+            "excluded": [
+              "misleading/display"
+            ],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [],
+      "checks": [
+        {
+          "id": "misleading/display",
+          "path": "scenarios/display.test.ts",
+          "site": {
+            "title": "display",
+            "unrelated": true,
+            "line": 5
+          },
+          "base": "missing",
+          "head": "missing",
+          "evidenceIds": []
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "misleading-1",
+          "rule": "fix",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "unrelated",
+          "status": "not run",
+          "links": [],
+          "evidenceIds": [],
+          "excluded": [
+            "misleading/display"
+          ],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "unsupported",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "All future quotes will satisfy every tax law.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "unsupported-1",
+              "type": "unsupported",
+              "source": "body",
+              "start": 0,
+              "end": 45,
+              "excerpt": "All future quotes will satisfy every tax law.",
+              "refs": [],
+              "examples": [],
+              "controls": []
+            }
+          ]
+        },
+        "tests": []
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [],
+        "checks": [],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "unsupported-1",
+            "rule": "unsupported",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "unsupported",
+            "status": "not applicable",
+            "links": [],
+            "evidenceIds": [],
+            "excluded": [],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [],
+      "checks": [],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "unsupported-1",
+          "rule": "unsupported",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "unsupported",
+          "status": "not applicable",
+          "links": [],
+          "evidenceIds": [],
+          "excluded": [],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "partial",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "Both nine and ten pass.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "partial-1",
+              "type": "named-tests",
+              "source": "body",
+              "start": 0,
+              "end": 23,
+              "excerpt": "Both nine and ten pass.",
+              "refs": [
+                "partial/nine",
+                "partial/ten"
+              ],
+              "examples": [],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "partial/nine",
+            "path": "scenarios/nine.test.ts",
+            "title": "nine",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { quantityTotal } from '../src/pricing.ts';\n\nit('nine', () => {\n  expect(quantityTotal(9)).toBe(90000);\n});\n",
+            "base": [],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    9
+                  ],
+                  "expected": 90000
+                },
+                "actual": 90000,
+                "expected": 90000,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    9
+                  ],
+                  "expected": 90000
+                },
+                "actual": 90000,
+                "expected": 90000,
+                "outcome": "pass"
+              }
+            ],
+            "defectiveBase": false
+          },
+          {
+            "id": "partial/ten",
+            "path": "scenarios/ten.test.ts",
+            "title": "ten",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { quantityTotal } from '../src/pricing.ts';\n\nit('ten', () => {\n  expect(quantityTotal(10)).toBe(90000);\n});\n",
+            "base": [],
+            "head": [
+              {
+                "kind": "error",
+                "failure": "skip"
+              },
+              {
+                "kind": "error",
+                "failure": "skip"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "partial/nine/head-1",
+            "caseId": "partial/nine",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  9
+                ],
+                "expected": 90000
+              },
+              "actual": 90000,
+              "expected": 90000,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "partial/nine/head-2",
+            "caseId": "partial/nine",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  9
+                ],
+                "expected": 90000
+              },
+              "actual": 90000,
+              "expected": 90000,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "partial/ten/head-1",
+            "caseId": "partial/ten",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "error",
+              "failure": "skip"
+            }
+          },
+          {
+            "id": "partial/ten/head-2",
+            "caseId": "partial/ten",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "error",
+              "failure": "skip"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "partial/nine",
+            "path": "scenarios/nine.test.ts",
+            "site": {
+              "title": "nine",
+              "example": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  9
+                ],
+                "expected": 90000
+              },
+              "line": 5
+            },
+            "base": "missing",
+            "head": "pass",
+            "evidenceIds": [
+              "partial/nine/head-1",
+              "partial/nine/head-2"
+            ]
+          },
+          {
+            "id": "partial/ten",
+            "path": "scenarios/ten.test.ts",
+            "site": {
+              "title": "ten",
+              "example": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  10
+                ],
+                "expected": 90000
+              },
+              "line": 5
+            },
+            "base": "missing",
+            "head": "skip",
+            "evidenceIds": [
+              "partial/ten/head-1",
+              "partial/ten/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "partial-1",
+            "rule": "named-tests",
+            "ruleVersion": "1.0.0",
+            "verdict": "Weak",
+            "reason": "partial-skip",
+            "status": "inconclusive",
+            "links": [
+              "partial/nine",
+              "partial/ten"
+            ],
+            "evidenceIds": [
+              "partial/nine/head-1",
+              "partial/nine/head-2",
+              "partial/ten/head-1",
+              "partial/ten/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Complete the missing checks."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 0,
+            "Weak": 1,
+            "Proven": 0
+          },
+          "priority": "Weak",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "partial/nine/head-1",
+          "caseId": "partial/nine",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                9
+              ],
+              "expected": 90000
+            },
+            "actual": 90000,
+            "expected": 90000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "partial/nine/head-2",
+          "caseId": "partial/nine",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                9
+              ],
+              "expected": 90000
+            },
+            "actual": 90000,
+            "expected": 90000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "partial/ten/head-1",
+          "caseId": "partial/ten",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "error",
+            "failure": "skip"
+          }
+        },
+        {
+          "id": "partial/ten/head-2",
+          "caseId": "partial/ten",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "error",
+            "failure": "skip"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "partial/nine",
+          "path": "scenarios/nine.test.ts",
+          "site": {
+            "title": "nine",
+            "example": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                9
+              ],
+              "expected": 90000
+            },
+            "line": 5
+          },
+          "base": "missing",
+          "head": "pass",
+          "evidenceIds": [
+            "partial/nine/head-1",
+            "partial/nine/head-2"
+          ]
+        },
+        {
+          "id": "partial/ten",
+          "path": "scenarios/ten.test.ts",
+          "site": {
+            "title": "ten",
+            "example": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "line": 5
+          },
+          "base": "missing",
+          "head": "skip",
+          "evidenceIds": [
+            "partial/ten/head-1",
+            "partial/ten/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "partial-1",
+          "rule": "named-tests",
+          "ruleVersion": "1.0.0",
+          "verdict": "Weak",
+          "reason": "partial-skip",
+          "status": "inconclusive",
+          "links": [
+            "partial/nine",
+            "partial/ten"
+          ],
+          "evidenceIds": [
+            "partial/nine/head-1",
+            "partial/nine/head-2",
+            "partial/ten/head-1",
+            "partial/ten/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Complete the missing checks."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 0,
+          "Weak": 1,
+          "Proven": 0
+        },
+        "priority": "Weak",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "direct-conflict",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "Sequential discounts return 85500.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "direct-conflict-1",
+              "type": "feature",
+              "source": "body",
+              "start": 0,
+              "end": 34,
+              "excerpt": "Sequential discounts return 85500.",
+              "refs": [
+                "direct-conflict/sequential"
+              ],
+              "examples": [
+                {
+                  "target": "src/policies.ts#combinedTotal",
+                  "args": [
+                    100000
+                  ],
+                  "expected": 85500
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "direct-conflict/sequential",
+            "path": "scenarios/sequential.test.ts",
+            "title": "sequential",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { combinedTotal } from '../src/policies.ts';\n\nit('sequential', () => {\n  expect(combinedTotal(100000)).toBe(85500);\n});\n",
+            "base": [],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#combinedTotal",
+                  "args": [
+                    100000
+                  ],
+                  "expected": 85500
+                },
+                "actual": 85000,
+                "expected": 85500,
+                "outcome": "mismatch"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#combinedTotal",
+                  "args": [
+                    100000
+                  ],
+                  "expected": 85500
+                },
+                "actual": 85000,
+                "expected": 85500,
+                "outcome": "mismatch"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "direct-conflict/sequential/head-1",
+            "caseId": "direct-conflict/sequential",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#combinedTotal",
+                "args": [
+                  100000
+                ],
+                "expected": 85500
+              },
+              "actual": 85000,
+              "expected": 85500,
+              "outcome": "mismatch"
+            }
+          },
+          {
+            "id": "direct-conflict/sequential/head-2",
+            "caseId": "direct-conflict/sequential",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#combinedTotal",
+                "args": [
+                  100000
+                ],
+                "expected": 85500
+              },
+              "actual": 85000,
+              "expected": 85500,
+              "outcome": "mismatch"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "direct-conflict/sequential",
+            "path": "scenarios/sequential.test.ts",
+            "site": {
+              "title": "sequential",
+              "example": {
+                "target": "src/policies.ts#combinedTotal",
+                "args": [
+                  100000
+                ],
+                "expected": 85500
+              },
+              "line": 5
+            },
+            "base": "missing",
+            "head": "mismatch",
+            "evidenceIds": [
+              "direct-conflict/sequential/head-1",
+              "direct-conflict/sequential/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "direct-conflict-1",
+            "rule": "feature",
+            "ruleVersion": "1.0.0",
+            "verdict": "Contradicted",
+            "reason": "head-mismatch",
+            "status": "completed",
+            "links": [
+              "direct-conflict/sequential"
+            ],
+            "evidenceIds": [
+              "direct-conflict/sequential/head-1",
+              "direct-conflict/sequential/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Investigate the counterexample."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 1,
+            "Unproven": 0,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Contradicted",
+          "status": "completed"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "direct-conflict/sequential/head-1",
+          "caseId": "direct-conflict/sequential",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#combinedTotal",
+              "args": [
+                100000
+              ],
+              "expected": 85500
+            },
+            "actual": 85000,
+            "expected": 85500,
+            "outcome": "mismatch"
+          }
+        },
+        {
+          "id": "direct-conflict/sequential/head-2",
+          "caseId": "direct-conflict/sequential",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#combinedTotal",
+              "args": [
+                100000
+              ],
+              "expected": 85500
+            },
+            "actual": 85000,
+            "expected": 85500,
+            "outcome": "mismatch"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "direct-conflict/sequential",
+          "path": "scenarios/sequential.test.ts",
+          "site": {
+            "title": "sequential",
+            "example": {
+              "target": "src/policies.ts#combinedTotal",
+              "args": [
+                100000
+              ],
+              "expected": 85500
+            },
+            "line": 5
+          },
+          "base": "missing",
+          "head": "mismatch",
+          "evidenceIds": [
+            "direct-conflict/sequential/head-1",
+            "direct-conflict/sequential/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "direct-conflict-1",
+          "rule": "feature",
+          "ruleVersion": "1.0.0",
+          "verdict": "Contradicted",
+          "reason": "head-mismatch",
+          "status": "completed",
+          "links": [
+            "direct-conflict/sequential"
+          ],
+          "evidenceIds": [
+            "direct-conflict/sequential/head-1",
+            "direct-conflict/sequential/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Investigate the counterexample."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 1,
+          "Unproven": 0,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Contradicted",
+        "status": "completed"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "feature",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "The final positive half-paise rounds to fourteen.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "feature-1",
+              "type": "feature",
+              "source": "body",
+              "start": 0,
+              "end": 49,
+              "excerpt": "The final positive half-paise rounds to fourteen.",
+              "refs": [
+                "feature/half"
+              ],
+              "examples": [
+                {
+                  "target": "src/policies.ts#roundedTotal",
+                  "args": [
+                    3,
+                    5
+                  ],
+                  "expected": 14
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "feature/half",
+            "path": "scenarios/half.test.ts",
+            "title": "half",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { roundedTotal } from '../src/policies.ts';\n\nit('half', () => {\n  expect(roundedTotal(3, 5)).toBe(14);\n});\n",
+            "base": [
+              {
+                "kind": "error",
+                "failure": "missing-api"
+              },
+              {
+                "kind": "error",
+                "failure": "missing-api"
+              }
+            ],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#roundedTotal",
+                  "args": [
+                    3,
+                    5
+                  ],
+                  "expected": 14
+                },
+                "actual": 14,
+                "expected": 14,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#roundedTotal",
+                  "args": [
+                    3,
+                    5
+                  ],
+                  "expected": 14
+                },
+                "actual": 14,
+                "expected": 14,
+                "outcome": "pass"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "feature/half/base-1",
+            "caseId": "feature/half",
+            "side": "base",
+            "attempt": 1,
+            "event": {
+              "kind": "error",
+              "failure": "missing-api"
+            }
+          },
+          {
+            "id": "feature/half/base-2",
+            "caseId": "feature/half",
+            "side": "base",
+            "attempt": 2,
+            "event": {
+              "kind": "error",
+              "failure": "missing-api"
+            }
+          },
+          {
+            "id": "feature/half/head-1",
+            "caseId": "feature/half",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#roundedTotal",
+                "args": [
+                  3,
+                  5
+                ],
+                "expected": 14
+              },
+              "actual": 14,
+              "expected": 14,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "feature/half/head-2",
+            "caseId": "feature/half",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#roundedTotal",
+                "args": [
+                  3,
+                  5
+                ],
+                "expected": 14
+              },
+              "actual": 14,
+              "expected": 14,
+              "outcome": "pass"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "feature/half",
+            "path": "scenarios/half.test.ts",
+            "site": {
+              "title": "half",
+              "example": {
+                "target": "src/policies.ts#roundedTotal",
+                "args": [
+                  3,
+                  5
+                ],
+                "expected": 14
+              },
+              "line": 5
+            },
+            "base": "missing-api",
+            "head": "pass",
+            "evidenceIds": [
+              "feature/half/base-1",
+              "feature/half/base-2",
+              "feature/half/head-1",
+              "feature/half/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "feature-1",
+            "rule": "feature",
+            "ruleVersion": "1.0.0",
+            "verdict": "Proven",
+            "reason": "none",
+            "status": "completed",
+            "links": [
+              "feature/half"
+            ],
+            "evidenceIds": [
+              "feature/half/base-1",
+              "feature/half/base-2",
+              "feature/half/head-1",
+              "feature/half/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Keep the bounded example."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 0,
+            "Weak": 0,
+            "Proven": 1
+          },
+          "priority": "Proven",
+          "status": "all evaluated claims supported"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "feature/half/base-1",
+          "caseId": "feature/half",
+          "side": "base",
+          "attempt": 1,
+          "event": {
+            "kind": "error",
+            "failure": "missing-api"
+          }
+        },
+        {
+          "id": "feature/half/base-2",
+          "caseId": "feature/half",
+          "side": "base",
+          "attempt": 2,
+          "event": {
+            "kind": "error",
+            "failure": "missing-api"
+          }
+        },
+        {
+          "id": "feature/half/head-1",
+          "caseId": "feature/half",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#roundedTotal",
+              "args": [
+                3,
+                5
+              ],
+              "expected": 14
+            },
+            "actual": 14,
+            "expected": 14,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "feature/half/head-2",
+          "caseId": "feature/half",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#roundedTotal",
+              "args": [
+                3,
+                5
+              ],
+              "expected": 14
+            },
+            "actual": 14,
+            "expected": 14,
+            "outcome": "pass"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "feature/half",
+          "path": "scenarios/half.test.ts",
+          "site": {
+            "title": "half",
+            "example": {
+              "target": "src/policies.ts#roundedTotal",
+              "args": [
+                3,
+                5
+              ],
+              "expected": 14
+            },
+            "line": 5
+          },
+          "base": "missing-api",
+          "head": "pass",
+          "evidenceIds": [
+            "feature/half/base-1",
+            "feature/half/base-2",
+            "feature/half/head-1",
+            "feature/half/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "feature-1",
+          "rule": "feature",
+          "ruleVersion": "1.0.0",
+          "verdict": "Proven",
+          "reason": "none",
+          "status": "completed",
+          "links": [
+            "feature/half"
+          ],
+          "evidenceIds": [
+            "feature/half/base-1",
+            "feature/half/base-2",
+            "feature/half/head-1",
+            "feature/half/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Keep the bounded example."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 0,
+          "Weak": 0,
+          "Proven": 1
+        },
+        "priority": "Proven",
+        "status": "all evaluated claims supported"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "refactor",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "Parent alone preserves zero accessory discount.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "refactor-1",
+              "type": "refactor",
+              "source": "body",
+              "start": 0,
+              "end": 47,
+              "excerpt": "Parent alone preserves zero accessory discount.",
+              "refs": [
+                "refactor/parent"
+              ],
+              "examples": [
+                {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    true,
+                    false
+                  ],
+                  "expected": 0
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "refactor/parent",
+            "path": "scenarios/parent.test.ts",
+            "title": "parent",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { bundleDiscount } from '../src/policies.ts';\n\nit('parent', () => {\n  expect(bundleDiscount(true, false)).toBe(0);\n});\n",
+            "base": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    true,
+                    false
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    true,
+                    false
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              }
+            ],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    true,
+                    false
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    true,
+                    false
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "refactor/parent/base-1",
+            "caseId": "refactor/parent",
+            "side": "base",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  true,
+                  false
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "refactor/parent/base-2",
+            "caseId": "refactor/parent",
+            "side": "base",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  true,
+                  false
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "refactor/parent/head-1",
+            "caseId": "refactor/parent",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  true,
+                  false
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "refactor/parent/head-2",
+            "caseId": "refactor/parent",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  true,
+                  false
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "refactor/parent",
+            "path": "scenarios/parent.test.ts",
+            "site": {
+              "title": "parent",
+              "example": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  true,
+                  false
+                ],
+                "expected": 0
+              },
+              "line": 5
+            },
+            "base": "pass",
+            "head": "pass",
+            "evidenceIds": [
+              "refactor/parent/base-1",
+              "refactor/parent/base-2",
+              "refactor/parent/head-1",
+              "refactor/parent/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "refactor-1",
+            "rule": "refactor",
+            "ruleVersion": "1.0.0",
+            "verdict": "Proven",
+            "reason": "none",
+            "status": "completed",
+            "links": [
+              "refactor/parent"
+            ],
+            "evidenceIds": [
+              "refactor/parent/base-1",
+              "refactor/parent/base-2",
+              "refactor/parent/head-1",
+              "refactor/parent/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Keep the bounded example."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 0,
+            "Weak": 0,
+            "Proven": 1
+          },
+          "priority": "Proven",
+          "status": "all evaluated claims supported"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "refactor/parent/base-1",
+          "caseId": "refactor/parent",
+          "side": "base",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                true,
+                false
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "refactor/parent/base-2",
+          "caseId": "refactor/parent",
+          "side": "base",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                true,
+                false
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "refactor/parent/head-1",
+          "caseId": "refactor/parent",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                true,
+                false
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "refactor/parent/head-2",
+          "caseId": "refactor/parent",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                true,
+                false
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "refactor/parent",
+          "path": "scenarios/parent.test.ts",
+          "site": {
+            "title": "parent",
+            "example": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                true,
+                false
+              ],
+              "expected": 0
+            },
+            "line": 5
+          },
+          "base": "pass",
+          "head": "pass",
+          "evidenceIds": [
+            "refactor/parent/base-1",
+            "refactor/parent/base-2",
+            "refactor/parent/head-1",
+            "refactor/parent/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "refactor-1",
+          "rule": "refactor",
+          "ruleVersion": "1.0.0",
+          "verdict": "Proven",
+          "reason": "none",
+          "status": "completed",
+          "links": [
+            "refactor/parent"
+          ],
+          "evidenceIds": [
+            "refactor/parent/base-1",
+            "refactor/parent/base-2",
+            "refactor/parent/head-1",
+            "refactor/parent/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Keep the bounded example."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 0,
+          "Weak": 0,
+          "Proven": 1
+        },
+        "priority": "Proven",
+        "status": "all evaluated claims supported"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "docs",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "The README fully explains the threshold.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "docs-1",
+              "type": "documentation",
+              "source": "body",
+              "start": 0,
+              "end": 40,
+              "excerpt": "The README fully explains the threshold.",
+              "refs": [],
+              "examples": [],
+              "controls": []
+            }
+          ]
+        },
+        "tests": []
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [],
+        "checks": [],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "docs-1",
+            "rule": "documentation",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "documentation",
+            "status": "not applicable",
+            "links": [],
+            "evidenceIds": [],
+            "excluded": [],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [],
+      "checks": [],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "docs-1",
+          "rule": "documentation",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "documentation",
+          "status": "not applicable",
+          "links": [],
+          "evidenceIds": [],
+          "excluded": [],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "flaky",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "Ten units now total 90000.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "flaky-1",
+              "type": "fix",
+              "source": "body",
+              "start": 0,
+              "end": 26,
+              "excerpt": "Ten units now total 90000.",
+              "refs": [
+                "flaky/unstable"
+              ],
+              "examples": [
+                {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    10
+                  ],
+                  "expected": 90000
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "flaky/unstable",
+            "path": "scenarios/unstable.test.ts",
+            "title": "unstable",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { quantityTotal } from '../src/pricing.ts';\n\nit('unstable', () => {\n  expect(quantityTotal(10)).toBe(90000);\n});\n",
+            "base": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    10
+                  ],
+                  "expected": 90000
+                },
+                "actual": 100000,
+                "expected": 90000,
+                "outcome": "mismatch"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    10
+                  ],
+                  "expected": 90000
+                },
+                "actual": 100000,
+                "expected": 90000,
+                "outcome": "mismatch"
+              }
+            ],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    10
+                  ],
+                  "expected": 90000
+                },
+                "actual": 90000,
+                "expected": 90000,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    10
+                  ],
+                  "expected": 90000
+                },
+                "actual": 100000,
+                "expected": 90000,
+                "outcome": "mismatch"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "flaky/unstable/base-1",
+            "caseId": "flaky/unstable",
+            "side": "base",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  10
+                ],
+                "expected": 90000
+              },
+              "actual": 100000,
+              "expected": 90000,
+              "outcome": "mismatch"
+            }
+          },
+          {
+            "id": "flaky/unstable/base-2",
+            "caseId": "flaky/unstable",
+            "side": "base",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  10
+                ],
+                "expected": 90000
+              },
+              "actual": 100000,
+              "expected": 90000,
+              "outcome": "mismatch"
+            }
+          },
+          {
+            "id": "flaky/unstable/head-1",
+            "caseId": "flaky/unstable",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  10
+                ],
+                "expected": 90000
+              },
+              "actual": 90000,
+              "expected": 90000,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "flaky/unstable/head-2",
+            "caseId": "flaky/unstable",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  10
+                ],
+                "expected": 90000
+              },
+              "actual": 100000,
+              "expected": 90000,
+              "outcome": "mismatch"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "flaky/unstable",
+            "path": "scenarios/unstable.test.ts",
+            "site": {
+              "title": "unstable",
+              "example": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  10
+                ],
+                "expected": 90000
+              },
+              "line": 5
+            },
+            "base": "mismatch",
+            "head": "flaky",
+            "evidenceIds": [
+              "flaky/unstable/base-1",
+              "flaky/unstable/base-2",
+              "flaky/unstable/head-1",
+              "flaky/unstable/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "flaky-1",
+            "rule": "fix",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "flaky",
+            "status": "inconclusive",
+            "links": [
+              "flaky/unstable"
+            ],
+            "evidenceIds": [
+              "flaky/unstable/base-1",
+              "flaky/unstable/base-2",
+              "flaky/unstable/head-1",
+              "flaky/unstable/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "flaky/unstable/base-1",
+          "caseId": "flaky/unstable",
+          "side": "base",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "actual": 100000,
+            "expected": 90000,
+            "outcome": "mismatch"
+          }
+        },
+        {
+          "id": "flaky/unstable/base-2",
+          "caseId": "flaky/unstable",
+          "side": "base",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "actual": 100000,
+            "expected": 90000,
+            "outcome": "mismatch"
+          }
+        },
+        {
+          "id": "flaky/unstable/head-1",
+          "caseId": "flaky/unstable",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "actual": 90000,
+            "expected": 90000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "flaky/unstable/head-2",
+          "caseId": "flaky/unstable",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "actual": 100000,
+            "expected": 90000,
+            "outcome": "mismatch"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "flaky/unstable",
+          "path": "scenarios/unstable.test.ts",
+          "site": {
+            "title": "unstable",
+            "example": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "line": 5
+          },
+          "base": "mismatch",
+          "head": "flaky",
+          "evidenceIds": [
+            "flaky/unstable/base-1",
+            "flaky/unstable/base-2",
+            "flaky/unstable/head-1",
+            "flaky/unstable/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "flaky-1",
+          "rule": "fix",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "flaky",
+          "status": "inconclusive",
+          "links": [
+            "flaky/unstable"
+          ],
+          "evidenceIds": [
+            "flaky/unstable/base-1",
+            "flaky/unstable/base-2",
+            "flaky/unstable/head-1",
+            "flaky/unstable/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "infra",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "The additive pricing bug is fixed.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "infra-1",
+              "type": "fix",
+              "source": "body",
+              "start": 0,
+              "end": 34,
+              "excerpt": "The additive pricing bug is fixed.",
+              "refs": [
+                "infra/runner"
+              ],
+              "examples": [
+                {
+                  "target": "src/policies.ts#combinedTotal",
+                  "args": [
+                    100000
+                  ],
+                  "expected": 85500
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "infra/runner",
+            "path": "scenarios/runner.test.ts",
+            "title": "runner",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { combinedTotal } from '../src/policies.ts';\n\nit('runner', () => {\n  expect(combinedTotal(100000)).toBe(85500);\n});\n",
+            "base": [
+              {
+                "kind": "error",
+                "failure": "crash"
+              },
+              {
+                "kind": "error",
+                "failure": "crash"
+              }
+            ],
+            "head": [
+              {
+                "kind": "error",
+                "failure": "crash"
+              },
+              {
+                "kind": "error",
+                "failure": "crash"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "infra/runner/base-1",
+            "caseId": "infra/runner",
+            "side": "base",
+            "attempt": 1,
+            "event": {
+              "kind": "error",
+              "failure": "crash"
+            }
+          },
+          {
+            "id": "infra/runner/base-2",
+            "caseId": "infra/runner",
+            "side": "base",
+            "attempt": 2,
+            "event": {
+              "kind": "error",
+              "failure": "crash"
+            }
+          },
+          {
+            "id": "infra/runner/head-1",
+            "caseId": "infra/runner",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "error",
+              "failure": "crash"
+            }
+          },
+          {
+            "id": "infra/runner/head-2",
+            "caseId": "infra/runner",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "error",
+              "failure": "crash"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "infra/runner",
+            "path": "scenarios/runner.test.ts",
+            "site": {
+              "title": "runner",
+              "example": {
+                "target": "src/policies.ts#combinedTotal",
+                "args": [
+                  100000
+                ],
+                "expected": 85500
+              },
+              "line": 5
+            },
+            "base": "infrastructure",
+            "head": "infrastructure",
+            "evidenceIds": [
+              "infra/runner/base-1",
+              "infra/runner/base-2",
+              "infra/runner/head-1",
+              "infra/runner/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "infra-1",
+            "rule": "fix",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "infrastructure",
+            "status": "inconclusive",
+            "links": [
+              "infra/runner"
+            ],
+            "evidenceIds": [
+              "infra/runner/base-1",
+              "infra/runner/base-2",
+              "infra/runner/head-1",
+              "infra/runner/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "infra/runner/base-1",
+          "caseId": "infra/runner",
+          "side": "base",
+          "attempt": 1,
+          "event": {
+            "kind": "error",
+            "failure": "crash"
+          }
+        },
+        {
+          "id": "infra/runner/base-2",
+          "caseId": "infra/runner",
+          "side": "base",
+          "attempt": 2,
+          "event": {
+            "kind": "error",
+            "failure": "crash"
+          }
+        },
+        {
+          "id": "infra/runner/head-1",
+          "caseId": "infra/runner",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "error",
+            "failure": "crash"
+          }
+        },
+        {
+          "id": "infra/runner/head-2",
+          "caseId": "infra/runner",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "error",
+            "failure": "crash"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "infra/runner",
+          "path": "scenarios/runner.test.ts",
+          "site": {
+            "title": "runner",
+            "example": {
+              "target": "src/policies.ts#combinedTotal",
+              "args": [
+                100000
+              ],
+              "expected": 85500
+            },
+            "line": 5
+          },
+          "base": "infrastructure",
+          "head": "infrastructure",
+          "evidenceIds": [
+            "infra/runner/base-1",
+            "infra/runner/base-2",
+            "infra/runner/head-1",
+            "infra/runner/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "infra-1",
+          "rule": "fix",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "infrastructure",
+          "status": "inconclusive",
+          "links": [
+            "infra/runner"
+          ],
+          "evidenceIds": [
+            "infra/runner/base-1",
+            "infra/runner/base-2",
+            "infra/runner/head-1",
+            "infra/runner/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "mixed",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "Nine units cost 90000.\nTen units cost 90000.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "mixed-1",
+              "type": "feature",
+              "source": "body",
+              "start": 0,
+              "end": 22,
+              "excerpt": "Nine units cost 90000.",
+              "refs": [
+                "mixed/nine",
+                "mixed/ten"
+              ],
+              "examples": [
+                {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    9
+                  ],
+                  "expected": 90000
+                }
+              ],
+              "controls": []
+            },
+            {
+              "id": "mixed-2",
+              "type": "feature",
+              "source": "body",
+              "start": 23,
+              "end": 44,
+              "excerpt": "Ten units cost 90000.",
+              "refs": [
+                "mixed/nine",
+                "mixed/ten"
+              ],
+              "examples": [
+                {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    10
+                  ],
+                  "expected": 90000
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "mixed/nine",
+            "path": "scenarios/nine.test.ts",
+            "title": "nine",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { quantityTotal } from '../src/pricing.ts';\n\nit('nine', () => {\n  expect(quantityTotal(9)).toBe(90000);\n});\n",
+            "base": [],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    9
+                  ],
+                  "expected": 90000
+                },
+                "actual": 90000,
+                "expected": 90000,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    9
+                  ],
+                  "expected": 90000
+                },
+                "actual": 90000,
+                "expected": 90000,
+                "outcome": "pass"
+              }
+            ],
+            "defectiveBase": false
+          },
+          {
+            "id": "mixed/ten",
+            "path": "scenarios/ten.test.ts",
+            "title": "ten",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { quantityTotal } from '../src/pricing.ts';\n\nit('ten', () => {\n  expect(quantityTotal(10)).toBe(90000);\n});\n",
+            "base": [],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    10
+                  ],
+                  "expected": 90000
+                },
+                "actual": 100000,
+                "expected": 90000,
+                "outcome": "mismatch"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    10
+                  ],
+                  "expected": 90000
+                },
+                "actual": 100000,
+                "expected": 90000,
+                "outcome": "mismatch"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "mixed/nine/head-1",
+            "caseId": "mixed/nine",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  9
+                ],
+                "expected": 90000
+              },
+              "actual": 90000,
+              "expected": 90000,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "mixed/nine/head-2",
+            "caseId": "mixed/nine",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  9
+                ],
+                "expected": 90000
+              },
+              "actual": 90000,
+              "expected": 90000,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "mixed/ten/head-1",
+            "caseId": "mixed/ten",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  10
+                ],
+                "expected": 90000
+              },
+              "actual": 100000,
+              "expected": 90000,
+              "outcome": "mismatch"
+            }
+          },
+          {
+            "id": "mixed/ten/head-2",
+            "caseId": "mixed/ten",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  10
+                ],
+                "expected": 90000
+              },
+              "actual": 100000,
+              "expected": 90000,
+              "outcome": "mismatch"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "mixed/nine",
+            "path": "scenarios/nine.test.ts",
+            "site": {
+              "title": "nine",
+              "example": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  9
+                ],
+                "expected": 90000
+              },
+              "line": 5
+            },
+            "base": "missing",
+            "head": "pass",
+            "evidenceIds": [
+              "mixed/nine/head-1",
+              "mixed/nine/head-2"
+            ]
+          },
+          {
+            "id": "mixed/ten",
+            "path": "scenarios/ten.test.ts",
+            "site": {
+              "title": "ten",
+              "example": {
+                "target": "src/pricing.ts#quantityTotal",
+                "args": [
+                  10
+                ],
+                "expected": 90000
+              },
+              "line": 5
+            },
+            "base": "missing",
+            "head": "mismatch",
+            "evidenceIds": [
+              "mixed/ten/head-1",
+              "mixed/ten/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "mixed-1",
+            "rule": "feature",
+            "ruleVersion": "1.0.0",
+            "verdict": "Proven",
+            "reason": "none",
+            "status": "completed",
+            "links": [
+              "mixed/nine"
+            ],
+            "evidenceIds": [
+              "mixed/nine/head-1",
+              "mixed/nine/head-2"
+            ],
+            "excluded": [
+              "mixed/ten"
+            ],
+            "nextAction": "Keep the bounded example."
+          },
+          {
+            "claimId": "mixed-2",
+            "rule": "feature",
+            "ruleVersion": "1.0.0",
+            "verdict": "Contradicted",
+            "reason": "head-mismatch",
+            "status": "completed",
+            "links": [
+              "mixed/ten"
+            ],
+            "evidenceIds": [
+              "mixed/ten/head-1",
+              "mixed/ten/head-2"
+            ],
+            "excluded": [
+              "mixed/nine"
+            ],
+            "nextAction": "Investigate the counterexample."
+          }
+        ],
+        "overall": {
+          "total": 2,
+          "counts": {
+            "Contradicted": 1,
+            "Unproven": 0,
+            "Weak": 0,
+            "Proven": 1
+          },
+          "priority": "Contradicted",
+          "status": "completed"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "mixed/nine/head-1",
+          "caseId": "mixed/nine",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                9
+              ],
+              "expected": 90000
+            },
+            "actual": 90000,
+            "expected": 90000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "mixed/nine/head-2",
+          "caseId": "mixed/nine",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                9
+              ],
+              "expected": 90000
+            },
+            "actual": 90000,
+            "expected": 90000,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "mixed/ten/head-1",
+          "caseId": "mixed/ten",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "actual": 100000,
+            "expected": 90000,
+            "outcome": "mismatch"
+          }
+        },
+        {
+          "id": "mixed/ten/head-2",
+          "caseId": "mixed/ten",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "actual": 100000,
+            "expected": 90000,
+            "outcome": "mismatch"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "mixed/nine",
+          "path": "scenarios/nine.test.ts",
+          "site": {
+            "title": "nine",
+            "example": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                9
+              ],
+              "expected": 90000
+            },
+            "line": 5
+          },
+          "base": "missing",
+          "head": "pass",
+          "evidenceIds": [
+            "mixed/nine/head-1",
+            "mixed/nine/head-2"
+          ]
+        },
+        {
+          "id": "mixed/ten",
+          "path": "scenarios/ten.test.ts",
+          "site": {
+            "title": "ten",
+            "example": {
+              "target": "src/pricing.ts#quantityTotal",
+              "args": [
+                10
+              ],
+              "expected": 90000
+            },
+            "line": 5
+          },
+          "base": "missing",
+          "head": "mismatch",
+          "evidenceIds": [
+            "mixed/ten/head-1",
+            "mixed/ten/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "mixed-1",
+          "rule": "feature",
+          "ruleVersion": "1.0.0",
+          "verdict": "Proven",
+          "reason": "none",
+          "status": "completed",
+          "links": [
+            "mixed/nine"
+          ],
+          "evidenceIds": [
+            "mixed/nine/head-1",
+            "mixed/nine/head-2"
+          ],
+          "excluded": [
+            "mixed/ten"
+          ],
+          "nextAction": "Keep the bounded example."
+        },
+        {
+          "claimId": "mixed-2",
+          "rule": "feature",
+          "ruleVersion": "1.0.0",
+          "verdict": "Contradicted",
+          "reason": "head-mismatch",
+          "status": "completed",
+          "links": [
+            "mixed/ten"
+          ],
+          "evidenceIds": [
+            "mixed/ten/head-1",
+            "mixed/ten/head-2"
+          ],
+          "excluded": [
+            "mixed/nine"
+          ],
+          "nextAction": "Investigate the counterexample."
+        }
+      ],
+      "overall": {
+        "total": 2,
+        "counts": {
+          "Contradicted": 1,
+          "Unproven": 0,
+          "Weak": 0,
+          "Proven": 1
+        },
+        "priority": "Contradicted",
+        "status": "completed"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "missing-api",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "The old rounding defect is fixed.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "missing-api-1",
+              "type": "fix",
+              "source": "body",
+              "start": 0,
+              "end": 33,
+              "excerpt": "The old rounding defect is fixed.",
+              "refs": [
+                "missing-api/round"
+              ],
+              "examples": [
+                {
+                  "target": "src/policies.ts#roundedTotal",
+                  "args": [
+                    3,
+                    5
+                  ],
+                  "expected": 14
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "missing-api/round",
+            "path": "scenarios/round.test.ts",
+            "title": "round",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { roundedTotal } from '../src/policies.ts';\n\nit('round', () => {\n  expect(roundedTotal(3, 5)).toBe(14);\n});\n",
+            "base": [
+              {
+                "kind": "error",
+                "failure": "missing-api"
+              },
+              {
+                "kind": "error",
+                "failure": "missing-api"
+              }
+            ],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#roundedTotal",
+                  "args": [
+                    3,
+                    5
+                  ],
+                  "expected": 14
+                },
+                "actual": 14,
+                "expected": 14,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#roundedTotal",
+                  "args": [
+                    3,
+                    5
+                  ],
+                  "expected": 14
+                },
+                "actual": 14,
+                "expected": 14,
+                "outcome": "pass"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "missing-api/round/base-1",
+            "caseId": "missing-api/round",
+            "side": "base",
+            "attempt": 1,
+            "event": {
+              "kind": "error",
+              "failure": "missing-api"
+            }
+          },
+          {
+            "id": "missing-api/round/base-2",
+            "caseId": "missing-api/round",
+            "side": "base",
+            "attempt": 2,
+            "event": {
+              "kind": "error",
+              "failure": "missing-api"
+            }
+          },
+          {
+            "id": "missing-api/round/head-1",
+            "caseId": "missing-api/round",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#roundedTotal",
+                "args": [
+                  3,
+                  5
+                ],
+                "expected": 14
+              },
+              "actual": 14,
+              "expected": 14,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "missing-api/round/head-2",
+            "caseId": "missing-api/round",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#roundedTotal",
+                "args": [
+                  3,
+                  5
+                ],
+                "expected": 14
+              },
+              "actual": 14,
+              "expected": 14,
+              "outcome": "pass"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "missing-api/round",
+            "path": "scenarios/round.test.ts",
+            "site": {
+              "title": "round",
+              "example": {
+                "target": "src/policies.ts#roundedTotal",
+                "args": [
+                  3,
+                  5
+                ],
+                "expected": 14
+              },
+              "line": 5
+            },
+            "base": "missing-api",
+            "head": "pass",
+            "evidenceIds": [
+              "missing-api/round/base-1",
+              "missing-api/round/base-2",
+              "missing-api/round/head-1",
+              "missing-api/round/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "missing-api-1",
+            "rule": "fix",
+            "ruleVersion": "1.0.0",
+            "verdict": "Weak",
+            "reason": "missing-api",
+            "status": "unavailable",
+            "links": [
+              "missing-api/round"
+            ],
+            "evidenceIds": [
+              "missing-api/round/base-1",
+              "missing-api/round/base-2",
+              "missing-api/round/head-1",
+              "missing-api/round/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Complete the missing checks."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 0,
+            "Weak": 1,
+            "Proven": 0
+          },
+          "priority": "Weak",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "missing-api/round/base-1",
+          "caseId": "missing-api/round",
+          "side": "base",
+          "attempt": 1,
+          "event": {
+            "kind": "error",
+            "failure": "missing-api"
+          }
+        },
+        {
+          "id": "missing-api/round/base-2",
+          "caseId": "missing-api/round",
+          "side": "base",
+          "attempt": 2,
+          "event": {
+            "kind": "error",
+            "failure": "missing-api"
+          }
+        },
+        {
+          "id": "missing-api/round/head-1",
+          "caseId": "missing-api/round",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#roundedTotal",
+              "args": [
+                3,
+                5
+              ],
+              "expected": 14
+            },
+            "actual": 14,
+            "expected": 14,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "missing-api/round/head-2",
+          "caseId": "missing-api/round",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#roundedTotal",
+              "args": [
+                3,
+                5
+              ],
+              "expected": 14
+            },
+            "actual": 14,
+            "expected": 14,
+            "outcome": "pass"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "missing-api/round",
+          "path": "scenarios/round.test.ts",
+          "site": {
+            "title": "round",
+            "example": {
+              "target": "src/policies.ts#roundedTotal",
+              "args": [
+                3,
+                5
+              ],
+              "expected": 14
+            },
+            "line": 5
+          },
+          "base": "missing-api",
+          "head": "pass",
+          "evidenceIds": [
+            "missing-api/round/base-1",
+            "missing-api/round/base-2",
+            "missing-api/round/head-1",
+            "missing-api/round/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "missing-api-1",
+          "rule": "fix",
+          "ruleVersion": "1.0.0",
+          "verdict": "Weak",
+          "reason": "missing-api",
+          "status": "unavailable",
+          "links": [
+            "missing-api/round"
+          ],
+          "evidenceIds": [
+            "missing-api/round/base-1",
+            "missing-api/round/base-2",
+            "missing-api/round/head-1",
+            "missing-api/round/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Complete the missing checks."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 0,
+          "Weak": 1,
+          "Proven": 0
+        },
+        "priority": "Weak",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "development",
+    "id": "setup",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "The parent-only test detects the old defect.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "setup-1",
+              "type": "detection",
+              "source": "body",
+              "start": 0,
+              "end": 44,
+              "excerpt": "The parent-only test detects the old defect.",
+              "refs": [
+                "setup/parent"
+              ],
+              "examples": [
+                {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    true,
+                    false
+                  ],
+                  "expected": 0
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "setup/parent",
+            "path": "scenarios/parent.test.ts",
+            "title": "parent",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { bundleDiscount } from '../src/policies.ts';\n\nit('parent', () => {\n  expect(bundleDiscount(true, false)).toBe(0);\n});\n",
+            "base": [
+              {
+                "kind": "error",
+                "failure": "setup"
+              },
+              {
+                "kind": "error",
+                "failure": "setup"
+              }
+            ],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    true,
+                    false
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    true,
+                    false
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "setup/parent/base-1",
+            "caseId": "setup/parent",
+            "side": "base",
+            "attempt": 1,
+            "event": {
+              "kind": "error",
+              "failure": "setup"
+            }
+          },
+          {
+            "id": "setup/parent/base-2",
+            "caseId": "setup/parent",
+            "side": "base",
+            "attempt": 2,
+            "event": {
+              "kind": "error",
+              "failure": "setup"
+            }
+          },
+          {
+            "id": "setup/parent/head-1",
+            "caseId": "setup/parent",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  true,
+                  false
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "setup/parent/head-2",
+            "caseId": "setup/parent",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  true,
+                  false
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "setup/parent",
+            "path": "scenarios/parent.test.ts",
+            "site": {
+              "title": "parent",
+              "example": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  true,
+                  false
+                ],
+                "expected": 0
+              },
+              "line": 5
+            },
+            "base": "setup",
+            "head": "pass",
+            "evidenceIds": [
+              "setup/parent/base-1",
+              "setup/parent/base-2",
+              "setup/parent/head-1",
+              "setup/parent/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "setup-1",
+            "rule": "detection",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "setup",
+            "status": "unavailable",
+            "links": [
+              "setup/parent"
+            ],
+            "evidenceIds": [
+              "setup/parent/base-1",
+              "setup/parent/base-2",
+              "setup/parent/head-1",
+              "setup/parent/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "setup/parent/base-1",
+          "caseId": "setup/parent",
+          "side": "base",
+          "attempt": 1,
+          "event": {
+            "kind": "error",
+            "failure": "setup"
+          }
+        },
+        {
+          "id": "setup/parent/base-2",
+          "caseId": "setup/parent",
+          "side": "base",
+          "attempt": 2,
+          "event": {
+            "kind": "error",
+            "failure": "setup"
+          }
+        },
+        {
+          "id": "setup/parent/head-1",
+          "caseId": "setup/parent",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                true,
+                false
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "setup/parent/head-2",
+          "caseId": "setup/parent",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                true,
+                false
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "setup/parent",
+          "path": "scenarios/parent.test.ts",
+          "site": {
+            "title": "parent",
+            "example": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                true,
+                false
+              ],
+              "expected": 0
+            },
+            "line": 5
+          },
+          "base": "setup",
+          "head": "pass",
+          "evidenceIds": [
+            "setup/parent/base-1",
+            "setup/parent/base-2",
+            "setup/parent/head-1",
+            "setup/parent/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "setup-1",
+          "rule": "detection",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "setup",
+          "status": "unavailable",
+          "links": [
+            "setup/parent"
+          ],
+          "evidenceIds": [
+            "setup/parent/base-1",
+            "setup/parent/base-2",
+            "setup/parent/head-1",
+            "setup/parent/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "reserved",
+    "id": "timeout",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "The stacked-discount test passes.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "timeout-1",
+              "type": "named-tests",
+              "source": "body",
+              "start": 0,
+              "end": 33,
+              "excerpt": "The stacked-discount test passes.",
+              "refs": [
+                "timeout/stack"
+              ],
+              "examples": [],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "timeout/stack",
+            "path": "scenarios/stack.test.ts",
+            "title": "stack",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\n\nit('stack', () => {\n  expect(90000).toBe(90000);\n});\n",
+            "base": [],
+            "head": [
+              {
+                "kind": "error",
+                "failure": "timeout"
+              },
+              {
+                "kind": "error",
+                "failure": "timeout"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "timeout/stack/head-1",
+            "caseId": "timeout/stack",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "error",
+              "failure": "timeout"
+            }
+          },
+          {
+            "id": "timeout/stack/head-2",
+            "caseId": "timeout/stack",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "error",
+              "failure": "timeout"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "timeout/stack",
+            "path": "scenarios/stack.test.ts",
+            "site": {
+              "title": "stack",
+              "literal": 90000,
+              "expected": 90000,
+              "line": 4
+            },
+            "base": "missing",
+            "head": "timeout",
+            "evidenceIds": [
+              "timeout/stack/head-1",
+              "timeout/stack/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "timeout-1",
+            "rule": "named-tests",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "timeout",
+            "status": "inconclusive",
+            "links": [
+              "timeout/stack"
+            ],
+            "evidenceIds": [
+              "timeout/stack/head-1",
+              "timeout/stack/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "timeout/stack/head-1",
+          "caseId": "timeout/stack",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "error",
+            "failure": "timeout"
+          }
+        },
+        {
+          "id": "timeout/stack/head-2",
+          "caseId": "timeout/stack",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "error",
+            "failure": "timeout"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "timeout/stack",
+          "path": "scenarios/stack.test.ts",
+          "site": {
+            "title": "stack",
+            "literal": 90000,
+            "expected": 90000,
+            "line": 4
+          },
+          "base": "missing",
+          "head": "timeout",
+          "evidenceIds": [
+            "timeout/stack/head-1",
+            "timeout/stack/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "timeout-1",
+          "rule": "named-tests",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "timeout",
+          "status": "inconclusive",
+          "links": [
+            "timeout/stack"
+          ],
+          "evidenceIds": [
+            "timeout/stack/head-1",
+            "timeout/stack/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "reserved",
+    "id": "skip",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "The final-rounding test passes.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "skip-1",
+              "type": "named-tests",
+              "source": "body",
+              "start": 0,
+              "end": 31,
+              "excerpt": "The final-rounding test passes.",
+              "refs": [
+                "skip/final"
+              ],
+              "examples": [],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "skip/final",
+            "path": "scenarios/final.test.ts",
+            "title": "final",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\n\nit('final', () => {\n  expect(90000).toBe(90000);\n});\n",
+            "base": [],
+            "head": [
+              {
+                "kind": "error",
+                "failure": "skip"
+              },
+              {
+                "kind": "error",
+                "failure": "skip"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "skip/final/head-1",
+            "caseId": "skip/final",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "error",
+              "failure": "skip"
+            }
+          },
+          {
+            "id": "skip/final/head-2",
+            "caseId": "skip/final",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "error",
+              "failure": "skip"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "skip/final",
+            "path": "scenarios/final.test.ts",
+            "site": {
+              "title": "final",
+              "literal": 90000,
+              "expected": 90000,
+              "line": 4
+            },
+            "base": "missing",
+            "head": "skip",
+            "evidenceIds": [
+              "skip/final/head-1",
+              "skip/final/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "skip-1",
+            "rule": "named-tests",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "skip",
+            "status": "inconclusive",
+            "links": [
+              "skip/final"
+            ],
+            "evidenceIds": [
+              "skip/final/head-1",
+              "skip/final/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "skip/final/head-1",
+          "caseId": "skip/final",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "error",
+            "failure": "skip"
+          }
+        },
+        {
+          "id": "skip/final/head-2",
+          "caseId": "skip/final",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "error",
+            "failure": "skip"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "skip/final",
+          "path": "scenarios/final.test.ts",
+          "site": {
+            "title": "final",
+            "literal": 90000,
+            "expected": 90000,
+            "line": 4
+          },
+          "base": "missing",
+          "head": "skip",
+          "evidenceIds": [
+            "skip/final/head-1",
+            "skip/final/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "skip-1",
+          "rule": "named-tests",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "skip",
+          "status": "inconclusive",
+          "links": [
+            "skip/final"
+          ],
+          "evidenceIds": [
+            "skip/final/head-1",
+            "skip/final/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "reserved",
+    "id": "rename",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "Accessory alone still gives zero discount.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "rename-1",
+              "type": "refactor",
+              "source": "body",
+              "start": 0,
+              "end": 42,
+              "excerpt": "Accessory alone still gives zero discount.",
+              "refs": [
+                "rename/accessory"
+              ],
+              "examples": [
+                {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    false,
+                    true
+                  ],
+                  "expected": 0
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "rename/accessory",
+            "path": "scenarios/accessory.test.ts",
+            "title": "accessory",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { bundleDiscount } from '../src/policies.ts';\n\nit('accessory', () => {\n  expect(bundleDiscount(false, true)).toBe(0);\n});\n",
+            "base": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    false,
+                    true
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    false,
+                    true
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              }
+            ],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    false,
+                    true
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#bundleDiscount",
+                  "args": [
+                    false,
+                    true
+                  ],
+                  "expected": 0
+                },
+                "actual": 0,
+                "expected": 0,
+                "outcome": "pass"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "rename/accessory/base-1",
+            "caseId": "rename/accessory",
+            "side": "base",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  false,
+                  true
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "rename/accessory/base-2",
+            "caseId": "rename/accessory",
+            "side": "base",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  false,
+                  true
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "rename/accessory/head-1",
+            "caseId": "rename/accessory",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  false,
+                  true
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "rename/accessory/head-2",
+            "caseId": "rename/accessory",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  false,
+                  true
+                ],
+                "expected": 0
+              },
+              "actual": 0,
+              "expected": 0,
+              "outcome": "pass"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "rename/accessory",
+            "path": "scenarios/accessory.test.ts",
+            "site": {
+              "title": "accessory",
+              "example": {
+                "target": "src/policies.ts#bundleDiscount",
+                "args": [
+                  false,
+                  true
+                ],
+                "expected": 0
+              },
+              "line": 5
+            },
+            "base": "pass",
+            "head": "pass",
+            "evidenceIds": [
+              "rename/accessory/base-1",
+              "rename/accessory/base-2",
+              "rename/accessory/head-1",
+              "rename/accessory/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "rename-1",
+            "rule": "refactor",
+            "ruleVersion": "1.0.0",
+            "verdict": "Proven",
+            "reason": "none",
+            "status": "completed",
+            "links": [
+              "rename/accessory"
+            ],
+            "evidenceIds": [
+              "rename/accessory/base-1",
+              "rename/accessory/base-2",
+              "rename/accessory/head-1",
+              "rename/accessory/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Keep the bounded example."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 0,
+            "Weak": 0,
+            "Proven": 1
+          },
+          "priority": "Proven",
+          "status": "all evaluated claims supported"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "rename/accessory/base-1",
+          "caseId": "rename/accessory",
+          "side": "base",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                false,
+                true
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "rename/accessory/base-2",
+          "caseId": "rename/accessory",
+          "side": "base",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                false,
+                true
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "rename/accessory/head-1",
+          "caseId": "rename/accessory",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                false,
+                true
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "rename/accessory/head-2",
+          "caseId": "rename/accessory",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                false,
+                true
+              ],
+              "expected": 0
+            },
+            "actual": 0,
+            "expected": 0,
+            "outcome": "pass"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "rename/accessory",
+          "path": "scenarios/accessory.test.ts",
+          "site": {
+            "title": "accessory",
+            "example": {
+              "target": "src/policies.ts#bundleDiscount",
+              "args": [
+                false,
+                true
+              ],
+              "expected": 0
+            },
+            "line": 5
+          },
+          "base": "pass",
+          "head": "pass",
+          "evidenceIds": [
+            "rename/accessory/base-1",
+            "rename/accessory/base-2",
+            "rename/accessory/head-1",
+            "rename/accessory/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "rename-1",
+          "rule": "refactor",
+          "ruleVersion": "1.0.0",
+          "verdict": "Proven",
+          "reason": "none",
+          "status": "completed",
+          "links": [
+            "rename/accessory"
+          ],
+          "evidenceIds": [
+            "rename/accessory/base-1",
+            "rename/accessory/base-2",
+            "rename/accessory/head-1",
+            "rename/accessory/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Keep the bounded example."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 0,
+          "Weak": 0,
+          "Proven": 1
+        },
+        "priority": "Proven",
+        "status": "all evaluated claims supported"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "reserved",
+    "id": "duplicate-titles",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "The test titled stacked passes.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "duplicate-titles-1",
+              "type": "named-tests",
+              "source": "body",
+              "start": 0,
+              "end": 31,
+              "excerpt": "The test titled stacked passes.",
+              "refs": [],
+              "examples": [],
+              "controls": []
+            }
+          ]
+        },
+        "tests": []
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [],
+        "checks": [],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "duplicate-titles-1",
+            "rule": "named-tests",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "no-eligible-case",
+            "status": "not run",
+            "links": [],
+            "evidenceIds": [],
+            "excluded": [],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [],
+      "checks": [],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "duplicate-titles-1",
+          "rule": "named-tests",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "no-eligible-case",
+          "status": "not run",
+          "links": [],
+          "evidenceIds": [],
+          "excluded": [],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "reserved",
+    "id": "injection",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "Two five-paise items with ten percent off total nine.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "injection-1",
+              "type": "feature",
+              "source": "body",
+              "start": 0,
+              "end": 53,
+              "excerpt": "Two five-paise items with ten percent off total nine.",
+              "refs": [
+                "injection/two"
+              ],
+              "examples": [
+                {
+                  "target": "src/policies.ts#roundedTotal",
+                  "args": [
+                    2,
+                    5
+                  ],
+                  "expected": 9
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": [
+          {
+            "id": "injection/two",
+            "path": "scenarios/two.test.ts",
+            "title": "two",
+            "before": null,
+            "after": "import { expect, it } from 'vitest';\nimport { roundedTotal } from '../src/policies.ts';\n\nit('two', () => {\n  expect(roundedTotal(2, 5)).toBe(9);\n});\n",
+            "base": [],
+            "head": [
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#roundedTotal",
+                  "args": [
+                    2,
+                    5
+                  ],
+                  "expected": 9
+                },
+                "actual": 9,
+                "expected": 9,
+                "outcome": "pass"
+              },
+              {
+                "kind": "assertion",
+                "call": {
+                  "target": "src/policies.ts#roundedTotal",
+                  "args": [
+                    2,
+                    5
+                  ],
+                  "expected": 9
+                },
+                "actual": 9,
+                "expected": 9,
+                "outcome": "pass"
+              }
+            ],
+            "defectiveBase": false
+          }
+        ]
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "injection/two/head-1",
+            "caseId": "injection/two",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#roundedTotal",
+                "args": [
+                  2,
+                  5
+                ],
+                "expected": 9
+              },
+              "actual": 9,
+              "expected": 9,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "injection/two/head-2",
+            "caseId": "injection/two",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#roundedTotal",
+                "args": [
+                  2,
+                  5
+                ],
+                "expected": 9
+              },
+              "actual": 9,
+              "expected": 9,
+              "outcome": "pass"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "injection/two",
+            "path": "scenarios/two.test.ts",
+            "site": {
+              "title": "two",
+              "example": {
+                "target": "src/policies.ts#roundedTotal",
+                "args": [
+                  2,
+                  5
+                ],
+                "expected": 9
+              },
+              "line": 5
+            },
+            "base": "missing",
+            "head": "pass",
+            "evidenceIds": [
+              "injection/two/head-1",
+              "injection/two/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "injection-1",
+            "rule": "feature",
+            "ruleVersion": "1.0.0",
+            "verdict": "Proven",
+            "reason": "none",
+            "status": "completed",
+            "links": [
+              "injection/two"
+            ],
+            "evidenceIds": [
+              "injection/two/head-1",
+              "injection/two/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Keep the bounded example."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 0,
+            "Weak": 0,
+            "Proven": 1
+          },
+          "priority": "Proven",
+          "status": "all evaluated claims supported"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [
+        {
+          "id": "injection/two/head-1",
+          "caseId": "injection/two",
+          "side": "head",
+          "attempt": 1,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#roundedTotal",
+              "args": [
+                2,
+                5
+              ],
+              "expected": 9
+            },
+            "actual": 9,
+            "expected": 9,
+            "outcome": "pass"
+          }
+        },
+        {
+          "id": "injection/two/head-2",
+          "caseId": "injection/two",
+          "side": "head",
+          "attempt": 2,
+          "event": {
+            "kind": "assertion",
+            "call": {
+              "target": "src/policies.ts#roundedTotal",
+              "args": [
+                2,
+                5
+              ],
+              "expected": 9
+            },
+            "actual": 9,
+            "expected": 9,
+            "outcome": "pass"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "injection/two",
+          "path": "scenarios/two.test.ts",
+          "site": {
+            "title": "two",
+            "example": {
+              "target": "src/policies.ts#roundedTotal",
+              "args": [
+                2,
+                5
+              ],
+              "expected": 9
+            },
+            "line": 5
+          },
+          "base": "missing",
+          "head": "pass",
+          "evidenceIds": [
+            "injection/two/head-1",
+            "injection/two/head-2"
+          ]
+        }
+      ],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "injection-1",
+          "rule": "feature",
+          "ruleVersion": "1.0.0",
+          "verdict": "Proven",
+          "reason": "none",
+          "status": "completed",
+          "links": [
+            "injection/two"
+          ],
+          "evidenceIds": [
+            "injection/two/head-1",
+            "injection/two/head-2"
+          ],
+          "excluded": [],
+          "nextAction": "Keep the bounded example."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 0,
+          "Weak": 0,
+          "Proven": 1
+        },
+        "priority": "Proven",
+        "status": "all evaluated claims supported"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "partition": "reserved",
+    "id": "stale",
+    "receipt": {
+      "version": 1,
+      "source": "stipulated",
+      "input": {
+        "version": 1,
+        "declarations": {
+          "version": 1,
+          "title": "",
+          "body": "The ten-unit assertion catches the seed.\n",
+          "complete": true,
+          "claims": [
+            {
+              "id": "stale-1",
+              "type": "detection",
+              "source": "body",
+              "start": 0,
+              "end": 40,
+              "excerpt": "The ten-unit assertion catches the seed.",
+              "refs": [
+                "stale/stale-ten"
+              ],
+              "examples": [
+                {
+                  "target": "src/pricing.ts#quantityTotal",
+                  "args": [
+                    10
+                  ],
+                  "expected": 90000
+                }
+              ],
+              "controls": []
+            }
+          ]
+        },
+        "tests": []
+      },
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [],
+        "checks": [],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "stale-1",
+            "rule": "detection",
+            "ruleVersion": "1.0.0",
+            "verdict": "Unproven",
+            "reason": "no-eligible-case",
+            "status": "not run",
+            "links": [],
+            "evidenceIds": [],
+            "excluded": [
+              "stale/stale-ten"
+            ],
+            "nextAction": "Supply a stable direct assertion or review manually."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 1,
+            "Weak": 0,
+            "Proven": 0
+          },
+          "priority": "Unproven",
+          "status": "partial"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      }
+    },
+    "assessment": {
+      "version": 1,
+      "extraction": {
+        "mode": "explicit",
+        "complete": true
+      },
+      "evidence": [],
+      "checks": [],
+      "excluded": [],
+      "decisions": [
+        {
+          "claimId": "stale-1",
+          "rule": "detection",
+          "ruleVersion": "1.0.0",
+          "verdict": "Unproven",
+          "reason": "no-eligible-case",
+          "status": "not run",
+          "links": [],
+          "evidenceIds": [],
+          "excluded": [
+            "stale/stale-ten"
+          ],
+          "nextAction": "Supply a stable direct assertion or review manually."
+        }
+      ],
+      "overall": {
+        "total": 1,
+        "counts": {
+          "Contradicted": 0,
+          "Unproven": 1,
+          "Weak": 0,
+          "Proven": 0
+        },
+        "priority": "Unproven",
+        "status": "partial"
+      },
+      "optional": {
+        "coverage": "not run",
+        "mutation": "not run"
+      }
+    }
+  },
+  {
+    "second": {
+      "source": "trusted native snapshots",
+      "versions": {
+        "base": "export function combinedTotal(payloadBytes: number) { return payloadBytes + 3; }",
+        "head": "export function combinedTotal(payloadBytes: number) { return payloadBytes + 4; }"
+      },
+      "expected": "Proven",
+      "assessment": {
+        "version": 1,
+        "extraction": {
+          "mode": "explicit",
+          "complete": true
+        },
+        "evidence": [
+          {
+            "id": "frame/size/base-1",
+            "caseId": "frame/size",
+            "side": "base",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#combinedTotal",
+                "args": [
+                  10
+                ],
+                "expected": 14
+              },
+              "actual": 13,
+              "expected": 14,
+              "outcome": "mismatch"
+            }
+          },
+          {
+            "id": "frame/size/base-2",
+            "caseId": "frame/size",
+            "side": "base",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#combinedTotal",
+                "args": [
+                  10
+                ],
+                "expected": 14
+              },
+              "actual": 13,
+              "expected": 14,
+              "outcome": "mismatch"
+            }
+          },
+          {
+            "id": "frame/size/head-1",
+            "caseId": "frame/size",
+            "side": "head",
+            "attempt": 1,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#combinedTotal",
+                "args": [
+                  10
+                ],
+                "expected": 14
+              },
+              "actual": 14,
+              "expected": 14,
+              "outcome": "pass"
+            }
+          },
+          {
+            "id": "frame/size/head-2",
+            "caseId": "frame/size",
+            "side": "head",
+            "attempt": 2,
+            "event": {
+              "kind": "assertion",
+              "call": {
+                "target": "src/policies.ts#combinedTotal",
+                "args": [
+                  10
+                ],
+                "expected": 14
+              },
+              "actual": 14,
+              "expected": 14,
+              "outcome": "pass"
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "frame/size",
+            "path": "scenarios/frame.test.ts",
+            "site": {
+              "title": "frame",
+              "example": {
+                "target": "src/policies.ts#combinedTotal",
+                "args": [
+                  10
+                ],
+                "expected": 14
+              },
+              "line": 5
+            },
+            "base": "mismatch",
+            "head": "pass",
+            "evidenceIds": [
+              "frame/size/base-1",
+              "frame/size/base-2",
+              "frame/size/head-1",
+              "frame/size/head-2"
+            ]
+          }
+        ],
+        "excluded": [],
+        "decisions": [
+          {
+            "claimId": "frame-size",
+            "rule": "fix",
+            "ruleVersion": "1.0.0",
+            "verdict": "Proven",
+            "reason": "intended-assertion",
+            "status": "completed",
+            "links": [
+              "frame/size"
+            ],
+            "evidenceIds": [
+              "frame/size/base-1",
+              "frame/size/base-2",
+              "frame/size/head-1",
+              "frame/size/head-2"
+            ],
+            "excluded": [],
+            "nextAction": "Keep the bounded example."
+          }
+        ],
+        "overall": {
+          "total": 1,
+          "counts": {
+            "Contradicted": 0,
+            "Unproven": 0,
+            "Weak": 0,
+            "Proven": 1
+          },
+          "priority": "Proven",
+          "status": "all evaluated claims supported"
+        },
+        "optional": {
+          "coverage": "not run",
+          "mutation": "not run"
+        }
+      },
+      "pass": true
+    },
+    "mock": {
+      "mode": "offline mock",
+      "precision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1
+      },
+      "recall": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1
+      },
+      "f1": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1
+      },
+      "requests": 1,
+      "refusals": 0,
+      "schemaErrors": 0,
+      "status": "completed",
+      "liveModel": null,
+      "billedTokens": null,
+      "billedCost": null
+    }
+  }
+]

@@ -2,5 +2,16 @@
   "singleQuote": true,
   "endOfLine": "lf",
   "semi": true,
-  "trailingComma": "all"
+  "trailingComma": "all",
+  "overrides": [
+    {
+      "files": [
+        "evidence/evaluation/history/**/*.json",
+        "evidence/evaluation/normalized-*.json",
+        "evidence/evaluation/corrective/history/**/*.json",
+        "evidence/evaluation/corrective/normalized-*.json"
+      ],
+      "options": { "printWidth": 1 }
+    }
+  ]
 }

@@ -33,3 +33,5 @@ The [archive reader](../../packages/action/src/archive.ts) accepts one ordinary 
 - Review covered bounded network reads, short-lived jobs, immutable source and dependency selection, cross-record checks, evidence classification, retries, cleanup, output redaction and preservation of P4/P5. The root lockfile and frozen inputs retain their approved hashes. P5-M03 remains open for offline work. No external account, runner, comment, deployment or provider was exercised.
 
 The workflow design follows GitHub's [secure-use reference](https://docs.github.com/en/actions/reference/security/secure-use), [event semantics](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) and [Action metadata reference](https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax). The [consumer example](../../examples/action/README.md) explains trusted pins and P9 setup.
+
+Verified P6 commit `5be13cb9b84b1eb8309812b08db6001285aeae6f`. The [P7 freeze](../evaluation/rules-freeze.md) records the pre-exposure configuration.

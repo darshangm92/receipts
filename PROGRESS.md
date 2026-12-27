@@ -1,5 +1,7 @@
 # Progress
 
+**Current checkpoint.** The P7 corrective evaluation matched all 25 verdicts, all 25 diagnostic conditions and all 20 case links. Joint P6/P7 independent review and owner sign-off are pending. See the [corrective report](evidence/phases/07-corrections.md) and the [original withheld evaluation](evidence/phases/07-benchmark.md).
+
 **Earlier acceptance checkpoint.** The owner accepted P4 and P5 after independent re-review. P5-M03 remains open with accepted risk for offline work. Resolve and retest it before enabling paid live extraction. See [P4 and P5 acceptance](#p4-and-p5-acceptance).
 
 ## Earlier checkpoints
@@ -63,3 +65,13 @@ The owner chose to keep `main` local for now. Next is P6 local Action integratio
 ## P6 local Action integration
 
 The owner authorized P6 and P7 from `c41ad057694573d8f6999a42abc2280fe608bc80`. The [P6 self-review](evidence/phases/06-action.md) records the packaged evaluator, permission matrix, tested reporter and bounded isolation profile. Tested on Windows with injected GitHub and two native harness controls. Linux container execution and hosted publication remain unverified. P5-M03 stays open with owner-accepted offline risk. Next is a durable rules freeze and first reserved evaluation, subject to the P6 commit and verified digest.
+
+Verified P6 commit `5be13cb9b84b1eb8309812b08db6001285aeae6f`. The [P7 freeze](evidence/evaluation/rules-freeze.md) records the pre-exposure configuration.
+
+## P7 frozen evaluation and independent review handoff
+
+The scorer and rules were frozen before opening reserved inputs. All 47 recorded implementation and protocol hashes were checked after the fourth evaluation. The first score and three matching normalized replays are retained in [evaluation history](evidence/evaluation/history/). Each evaluation matched 25/25 verdicts, 22/25 conditions and 19/20 required links. The skip vocabulary, ambiguous case identity and stale diagnostic link require independent corrective review. No release, P7 PASS or P7 completion commit. Keep this working tree and the original evidence. Owner decision is needed on the diagnostic contract and corrective review before changing the benchmark or proceeding. P5-M03 remains open.
+
+## P7 owner-authorized diagnostic corrections
+
+P7-L01, P7-M01 and P7-M02 were corrected on the exposed cases. The three corrective repeats matched their first run, SHA-256 `d0d1d291550a23cfbbc901f5852c4a243889833c5f1f36da7daeb00f3b578ff2`. All verdicts and observations matched the originals. The [comparison](evidence/evaluation/corrective/comparison.json) records the changed reasons and restored stale-case link. The original scores, freeze, facts and evaluation history remain available. P5-M03 remains open for offline work. Next action is joint P6/P7 independent review.

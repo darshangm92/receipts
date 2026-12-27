@@ -21,6 +21,8 @@ export function advisory(report: Assessment, source: string) {
       const cases = checks
         .filter((o) => d.links.includes(o.id))
         .map((o) => o.id + ' (' + o.base + ' / ' + o.head + ')');
+      if (d.reason === 'stale-evidence')
+        cases.push(...d.links.map((id) => id + ' (stale evidence)'));
       return (
         '| ' +
         [

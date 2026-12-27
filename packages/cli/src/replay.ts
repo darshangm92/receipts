@@ -1,4 +1,5 @@
 import { realpathSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { isEntry } from '../../../scripts/entry.ts';
 import { offline } from '../../core/src/claims/extraction.ts';
 import { assessClaims } from '../../core/src/contracts/assessment.ts';
@@ -32,7 +33,14 @@ if (isEntry(import.meta)) {
       if (!claims?.endsWith('/claims.json'))
         throw new Error('INVALID_ARGUMENT');
       const { declarations } = offline(JSON.parse(read(claims)));
-      report = assessClaims({ ...result.input, declarations });
+      // A replacement declaration can reuse an ID with a different meaning.
+      const exclusions = result.input.exclusions?.filter((e) =>
+        isDeepStrictEqual(
+          result.input.declarations.claims.find((c) => c.id === e.claimId),
+          declarations.claims.find((c) => c.id === e.claimId),
+        ),
+      );
+      report = assessClaims({ ...result.input, declarations, exclusions });
     }
     console.log(advisory(report, 'replay of ' + result.source));
   } catch {

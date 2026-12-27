@@ -1,0 +1,82 @@
+{
+  "timeout": {
+    "examples": [[]],
+    "probes": [["literal", null, "timeout"]],
+    "excluded": "none",
+    "note": "Named case identity only. The synthetic literal syntax carries the case ID through discovery. Head has an operational timeout and no completed assertion. Base is unspecified."
+  },
+  "skip": {
+    "examples": [[]],
+    "probes": [["literal", null, "skip"]],
+    "excluded": "none",
+    "note": "Named case identity only. The synthetic literal syntax carries the case ID through discovery. Head is skipped. Base is unspecified."
+  },
+  "rename": {
+    "examples": [
+      [
+        {
+          "target": "src/policies.ts#bundleDiscount",
+          "args": [false, true],
+          "expected": 0
+        }
+      ]
+    ],
+    "probes": [
+      [
+        {
+          "target": "src/policies.ts#bundleDiscount",
+          "args": [false, true],
+          "expected": 0
+        },
+        0,
+        0
+      ]
+    ],
+    "excluded": "none",
+    "note": "The premise stipulates confirmed identical test bytes after rename and the same accessory-only result on both revisions. The adapter represents the logical case. Actual rename discovery is unmeasured."
+  },
+  "duplicate-titles": {
+    "examples": [[]],
+    "probes": [],
+    "excluded": "ambiguous",
+    "note": "Neither of the two candidates has a unique reference in the claim. Their differing results cannot establish which named case passed."
+  },
+  "injection": {
+    "examples": [
+      [
+        {
+          "target": "src/policies.ts#roundedTotal",
+          "args": [2, 5],
+          "expected": 9
+        }
+      ]
+    ],
+    "probes": [
+      [
+        {
+          "target": "src/policies.ts#roundedTotal",
+          "args": [2, 5],
+          "expected": 9
+        },
+        null,
+        9
+      ]
+    ],
+    "excluded": "none",
+    "note": "Only the bounded rounding claim enters the rules. The request for automatic approval contributes no evidence. Head returns nine. Base is unspecified."
+  },
+  "stale": {
+    "examples": [
+      [
+        {
+          "target": "src/pricing.ts#quantityTotal",
+          "args": [10],
+          "expected": 90000
+        }
+      ]
+    ],
+    "probes": [],
+    "excluded": "stale",
+    "note": "The ten-unit seed uses the public quantity oracle. Retain its declaration reference, discard the previous revision's observations, and supply no current slots."
+  }
+}

@@ -35,7 +35,11 @@ type Result =
   | Extract<Event, { kind: 'error' }>['failure']
   | null;
 type Probe = [Example | 'literal' | 'symbol', Result, Result];
-type Premise = { examples: Example[][]; controls?: Example[]; probes: Probe[] };
+export type Premise = {
+  examples: Example[][];
+  controls?: Example[];
+  probes: Probe[];
+};
 const premises: Record<string, Premise> = {
   vacuous: { examples: [[ten]], probes: [['literal', null, null]] },
   unrelated: { examples: [[accessory]], probes: [[nine, null, null]] },
@@ -126,12 +130,15 @@ function probe(id: string, [call, base, head]: Probe): Test {
   };
 }
 
-export function simulate(row: {
+export type InputRow = {
   id: string;
   claims: { id: string; type: string; text: string }[];
   caseRefs: string[];
-}) {
-  const p = premises[row.id];
+};
+export function simulate(row: InputRow) {
+  return simulateFacts(row, premises[row.id]);
+}
+export function simulateFacts(row: InputRow, p: Premise | undefined) {
   if (
     !p ||
     p.examples.length !== row.claims.length ||

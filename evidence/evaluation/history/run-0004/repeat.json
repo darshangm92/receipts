@@ -1,0 +1,22 @@
+{
+  "reference": "run-0001",
+  "baseline": "e99ceb9a594c4630fcd616f660a2530bfa11d0520c0b874d7a677eb84b2a283e",
+  "equal": true,
+  "runs": [
+    {
+      "pass": false,
+      "digest": "e99ceb9a594c4630fcd616f660a2530bfa11d0520c0b874d7a677eb84b2a283e",
+      "path": "evidence\\evaluation\\history\\run-0002"
+    },
+    {
+      "pass": false,
+      "digest": "e99ceb9a594c4630fcd616f660a2530bfa11d0520c0b874d7a677eb84b2a283e",
+      "path": "evidence\\evaluation\\history\\run-0003"
+    },
+    {
+      "pass": false,
+      "digest": "e99ceb9a594c4630fcd616f660a2530bfa11d0520c0b874d7a677eb84b2a283e",
+      "path": "evidence\\evaluation\\history\\run-0004"
+    }
+  ]
+}

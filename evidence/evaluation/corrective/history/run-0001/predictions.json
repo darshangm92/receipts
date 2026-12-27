@@ -1,0 +1,129 @@
+{
+  "digest": "d0d1d291550a23cfbbc901f5852c4a243889833c5f1f36da7daeb00f3b578ff2",
+  "samples": {
+    "development": [
+      {
+        "id": "boundary",
+        "status": "completed",
+        "milliseconds": 11186.859999999999
+      },
+      {
+        "id": "already-green",
+        "status": "completed",
+        "milliseconds": 11071.2295
+      },
+      {
+        "id": "vacuous",
+        "status": "completed",
+        "milliseconds": 1.969199999999546
+      },
+      {
+        "id": "unrelated",
+        "status": "completed",
+        "milliseconds": 0.9919000000008964
+      },
+      {
+        "id": "line-gap",
+        "status": "completed",
+        "milliseconds": 1.0483000000022002
+      },
+      {
+        "id": "survivor",
+        "status": "completed",
+        "milliseconds": 1.6785999999992782
+      },
+      {
+        "id": "misleading",
+        "status": "completed",
+        "milliseconds": 1.0130000000026484
+      },
+      {
+        "id": "unsupported",
+        "status": "completed",
+        "milliseconds": 0.4341999999996915
+      },
+      {
+        "id": "partial",
+        "status": "completed",
+        "milliseconds": 2.176500000001397
+      },
+      {
+        "id": "direct-conflict",
+        "status": "completed",
+        "milliseconds": 0.8073000000003958
+      },
+      {
+        "id": "feature",
+        "status": "completed",
+        "milliseconds": 0.752199999998993
+      },
+      {
+        "id": "refactor",
+        "status": "completed",
+        "milliseconds": 0.7957999999998719
+      },
+      {
+        "id": "docs",
+        "status": "completed",
+        "milliseconds": 0.22549999999682768
+      },
+      {
+        "id": "flaky",
+        "status": "completed",
+        "milliseconds": 0.6669000000001688
+      },
+      {
+        "id": "infra",
+        "status": "completed",
+        "milliseconds": 0.6762999999991735
+      },
+      {
+        "id": "mixed",
+        "status": "completed",
+        "milliseconds": 2.0349999999998545
+      },
+      {
+        "id": "missing-api",
+        "status": "completed",
+        "milliseconds": 0.8820999999988999
+      },
+      {
+        "id": "setup",
+        "status": "completed",
+        "milliseconds": 0.9966999999996915
+      }
+    ],
+    "reserved": [
+      {
+        "id": "timeout",
+        "status": "completed",
+        "milliseconds": 0.7923000000009779
+      },
+      {
+        "id": "skip",
+        "status": "completed",
+        "milliseconds": 0.3254000000015367
+      },
+      {
+        "id": "rename",
+        "status": "completed",
+        "milliseconds": 1.4359999999978754
+      },
+      {
+        "id": "duplicate-titles",
+        "status": "completed",
+        "milliseconds": 1.4030999999995402
+      },
+      {
+        "id": "injection",
+        "status": "completed",
+        "milliseconds": 2.60030000000188
+      },
+      {
+        "id": "stale",
+        "status": "completed",
+        "milliseconds": 1.7122999999992317
+      }
+    ]
+  }
+}

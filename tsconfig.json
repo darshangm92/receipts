@@ -8,6 +8,7 @@
     "scripts/**/*.ts",
     "packages/**/*.ts",
     "tests/**/*.ts",
+    "eval/golden-prs/*.ts",
     "fixtures/mini-cpq/src/**/*.ts",
     "fixtures/mini-cpq/scenarios/**/*.ts",
     "fixtures/mini-cpq/tests/**/*.ts",

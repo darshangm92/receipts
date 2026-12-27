@@ -1,0 +1,20 @@
+{
+  "evidence/evaluation/freeze.json": "a676417c6a5d6cbaf2bebc06ee52b644c21e6de304102dd997f28faf6d2be296",
+  "evidence/evaluation/history/run-0001/predictions.json": "0a2354bfe6331f4fcb79f0a50e7d48cc19e8dea4eb4aac403ebc523b7c19fad3",
+  "evidence/evaluation/history/run-0001/score.json": "d3cbdd46fb32010bd756f144ac06055d60b5fbad60dfd4bf6d3db26ba7345779",
+  "evidence/evaluation/history/run-0001/start.json": "c829556e1e51b4c391b2511d302fb65cfb832a1c2b32ca52483c4653cd0dd0f2",
+  "evidence/evaluation/history/run-0002/predictions.json": "a75c8d4458a2047cde9ea0064f68449b2f084572319772b47683ce777913b5d7",
+  "evidence/evaluation/history/run-0002/score.json": "2388fda3c096f660f6b28d35360c487f7fa02780869c5ecf87baadb96ff92f42",
+  "evidence/evaluation/history/run-0002/start.json": "6b9f1fb4e6357d8a5eba725c84ffe59ef7db7253a7a6ec5ea16ff84170e86061",
+  "evidence/evaluation/history/run-0003/predictions.json": "2219fc4583500e034992f471104846377e3d55bb47624d8dcf441edbb9fcae3e",
+  "evidence/evaluation/history/run-0003/score.json": "b8ebd858eb880b68edeb837ee3aba36f6f41b388dee88342ee791f13e536cb74",
+  "evidence/evaluation/history/run-0003/start.json": "ac9a42fb054ca3f80fba8f95aa0dcf74306dd95bbf74102f9896e2f61dd71a7b",
+  "evidence/evaluation/history/run-0004/predictions.json": "ce596b24488d2aee68c49a818492d38c830db3a5ea3ab2fb7bf7d8b0e74f1d5a",
+  "evidence/evaluation/history/run-0004/repeat.json": "b5fd20a4b6a7489c0bdb8149e3a0f372a2e5121ba8b55ee0f5f6fb62c73c7778",
+  "evidence/evaluation/history/run-0004/score.json": "f20a9a6c991bff6e1e7553bb26cddf9ab8c9ec031b24ffa88cbeda64e47b5172",
+  "evidence/evaluation/history/run-0004/start.json": "93e185b08cb03d48c895bbecec3addcbad1b24b3836b9785119b4a9cf6b2092e",
+  "evidence/evaluation/normalized-e99ceb9a594c4630fcd616f660a2530bfa11d0520c0b874d7a677eb84b2a283e.json": "431ade0747e7698bffbe15fc2fdc4fedf33087cb30a63ad1112c65e77264212a",
+  "evidence/evaluation/reserved-facts.json": "a1466166b0f7a164f2a42d876db9da8f4473dc51243dae1b0fba7f60317d8315",
+  "evidence/evaluation/reserved-facts.sha256": "aeec59ebd13b262757e111d531e121d57df789aeac3439aec204da310e8e32dc",
+  "evidence/evaluation/rules-freeze.md": "c37623ff4c2a5d2b432b8dab1e192f0f4f2578d15be0417c8affe3fef9ccc0b4"
+}

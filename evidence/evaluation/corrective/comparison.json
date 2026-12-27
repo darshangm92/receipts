@@ -1,0 +1,53 @@
+{
+  "originalDigest": "e99ceb9a594c4630fcd616f660a2530bfa11d0520c0b874d7a677eb84b2a283e",
+  "correctiveDigest": "d0d1d291550a23cfbbc901f5852c4a243889833c5f1f36da7daeb00f3b578ff2",
+  "originalFilesVerified": 18,
+  "unchangedScenarios": 21,
+  "modifiedScenarios": [
+    {
+      "scenario": "skip",
+      "claim": "skip-1",
+      "before": {
+        "reason": "skip",
+        "links": ["skip/final"]
+      },
+      "after": {
+        "reason": "skipped",
+        "links": ["skip/final"]
+      },
+      "verdict": "Unproven",
+      "evidenceIdsUnchanged": true
+    },
+    {
+      "scenario": "duplicate-titles",
+      "claim": "duplicate-titles-1",
+      "before": {
+        "reason": "no-eligible-case",
+        "links": []
+      },
+      "after": {
+        "reason": "ambiguous-id",
+        "links": []
+      },
+      "verdict": "Unproven",
+      "evidenceIdsUnchanged": true
+    },
+    {
+      "scenario": "stale",
+      "claim": "stale-1",
+      "before": {
+        "reason": "no-eligible-case",
+        "links": []
+      },
+      "after": {
+        "reason": "stale-evidence",
+        "links": ["stale/stale-ten"]
+      },
+      "verdict": "Unproven",
+      "evidenceIdsUnchanged": true
+    }
+  ],
+  "verdictChanges": 0,
+  "changedObservationEvents": 0,
+  "supplementalResultsUnchanged": true
+}

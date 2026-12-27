@@ -12,9 +12,15 @@ P5 validates source-linked claims offline and applies the P4 rules to measured o
 for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and
 [PROGRESS.md](PROGRESS.md) for verified progress.
 
-## Local setup
+## GitHub Action
 
 The [Action consumer example](examples/action/README.md) describes the Node 24 evaluator, separate default-branch reporter, supported paths and required repository variables. Build with `npm run build:action`. Run `npm run test:action`, `npm run test:security` and `npm run check:bundle` for the local integration, adversarial controls and reproducibility check. The [P6 record](evidence/phases/06-action.md) identifies simulated, measured and outstanding hosted checks.
+
+## Frozen benchmark
+
+`npm run eval:labels` verifies the P2 commitment. `npm run eval:golden` records a new corrective evaluation and `npm run eval:repeat -- --runs 3` compares three new runs with the first corrective result. Results append to `evidence/evaluation/corrective/history/`. The [original evaluation](evidence/phases/07-benchmark.md) preserves the first three diagnostic discrepancies. The [corrective report](evidence/phases/07-corrections.md) records their resolution on the exposed cases.
+
+## Local setup
 
 Use Node.js 24 and npm 11. Run from the repository root:
 

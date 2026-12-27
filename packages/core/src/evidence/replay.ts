@@ -79,8 +79,27 @@ export function replay(text: string) {
   const raw: unknown = JSON.parse(text);
   if (raw && typeof raw === 'object' && 'input' in raw) {
     const result = stipulated(raw.input);
-    if (!isDeepStrictEqual(result, raw)) throw new Error('ASSESSMENT_DRIFT');
-    return result;
+    if (isDeepStrictEqual(result, raw)) return result;
+    // Historical 1.0.0 receipts used the raw runner spelling for a named skip.
+    // Validate the entire reconstructed legacy receipt, including all evidence.
+    if (
+      !result.input.exclusions &&
+      result.assessment.decisions.some((d) => d.reason === 'skipped')
+    ) {
+      const legacy = {
+        ...result,
+        assessment: {
+          ...result.assessment,
+          decisions: result.assessment.decisions.map((d) =>
+            d.reason === 'skipped'
+              ? { ...d, reason: 'skip', ruleVersion: '1.0.0' }
+              : d,
+          ),
+        },
+      };
+      if (isDeepStrictEqual(legacy, raw)) return legacy;
+    }
+    throw new Error('ASSESSMENT_DRIFT');
   }
   const input = fromReceipt(raw);
   return {

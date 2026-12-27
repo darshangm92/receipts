@@ -1,0 +1,846 @@
+{
+  "version": 1,
+  "digest": "d0d1d291550a23cfbbc901f5852c4a243889833c5f1f36da7daeb00f3b578ff2",
+  "pass": true,
+  "development": {
+    "scenarios": 18,
+    "claims": 19,
+    "attempts": {
+      "actualVitest": 8,
+      "stipulatedSlots": 40,
+      "actualFailures": {},
+      "stipulatedFailures": {
+        "skip": 2,
+        "missing-api": 4,
+        "crash": 4,
+        "setup": 2
+      }
+    },
+    "agreement": {
+      "numerator": 19,
+      "denominator": 19,
+      "value": 1
+    },
+    "conditions": {
+      "numerator": 19,
+      "denominator": 19,
+      "value": 1
+    },
+    "mapping": {
+      "precision": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1
+      },
+      "recall": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1
+      },
+      "correctlyUnmapped": [
+        "vacuous-1",
+        "unrelated-1",
+        "misleading-1",
+        "unsupported-1",
+        "docs-1"
+      ]
+    },
+    "confusion": [
+      {
+        "expected": "Contradicted",
+        "Contradicted": 3,
+        "Unproven": 0,
+        "Weak": 0,
+        "Proven": 0,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          16
+        ],
+        "falseNegative": [
+          0,
+          3
+        ],
+        "incorrectPredictions": [
+          0,
+          3
+        ]
+      },
+      {
+        "expected": "Unproven",
+        "Contradicted": 0,
+        "Unproven": 8,
+        "Weak": 0,
+        "Proven": 0,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          11
+        ],
+        "falseNegative": [
+          0,
+          8
+        ],
+        "incorrectPredictions": [
+          0,
+          8
+        ]
+      },
+      {
+        "expected": "Weak",
+        "Contradicted": 0,
+        "Unproven": 0,
+        "Weak": 4,
+        "Proven": 0,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          15
+        ],
+        "falseNegative": [
+          0,
+          4
+        ],
+        "incorrectPredictions": [
+          0,
+          4
+        ]
+      },
+      {
+        "expected": "Proven",
+        "Contradicted": 0,
+        "Unproven": 0,
+        "Weak": 0,
+        "Proven": 4,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          15
+        ],
+        "falseNegative": [
+          0,
+          4
+        ],
+        "incorrectPredictions": [
+          0,
+          4
+        ]
+      }
+    ],
+    "classes": [
+      {
+        "class": "Contradicted",
+        "accuracy": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 16,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0
+        }
+      },
+      {
+        "class": "Unproven",
+        "accuracy": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 11,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0
+        }
+      },
+      {
+        "class": "Weak",
+        "accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 15,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0
+        }
+      },
+      {
+        "class": "Proven",
+        "accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 15,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0
+        }
+      }
+    ],
+    "regression": {
+      "detected": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1
+      },
+      "falseAlarms": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0
+      }
+    },
+    "decisions": {
+      "inconclusive": {
+        "numerator": 5,
+        "denominator": 19,
+        "value": 0.2631578947368421
+      },
+      "missing": {
+        "numerator": 0,
+        "denominator": 19,
+        "value": 0
+      }
+    },
+    "reliability": {
+      "completed": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1
+      },
+      "failed": 0,
+      "cancelled": 0,
+      "timeouts": 0,
+      "excluded": 0,
+      "runtimeMs": {
+        "samples": 18,
+        "min": 0.5904999999984284,
+        "median": 1.8805499999998574,
+        "p95": 10929.5791,
+        "max": 10929.5791
+      }
+    },
+    "sources": {
+      "local-trusted-fixture": 2,
+      "stipulated": 16
+    },
+    "mismatches": [],
+    "unexpected": []
+  },
+  "reserved": {
+    "scenarios": 6,
+    "claims": 6,
+    "attempts": {
+      "actualVitest": 0,
+      "stipulatedSlots": 10,
+      "actualFailures": {},
+      "stipulatedFailures": {
+        "timeout": 2,
+        "skip": 2
+      }
+    },
+    "agreement": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1
+    },
+    "conditions": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1
+    },
+    "mapping": {
+      "precision": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1
+      },
+      "recall": {
+        "numerator": 5,
+        "denominator": 5,
+        "value": 1
+      },
+      "correctlyUnmapped": [
+        "duplicate-titles-1"
+      ]
+    },
+    "confusion": [
+      {
+        "expected": "Contradicted",
+        "Contradicted": 0,
+        "Unproven": 0,
+        "Weak": 0,
+        "Proven": 0,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          6
+        ],
+        "falseNegative": [
+          0,
+          0
+        ],
+        "incorrectPredictions": [
+          0,
+          0
+        ]
+      },
+      {
+        "expected": "Unproven",
+        "Contradicted": 0,
+        "Unproven": 4,
+        "Weak": 0,
+        "Proven": 0,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          2
+        ],
+        "falseNegative": [
+          0,
+          4
+        ],
+        "incorrectPredictions": [
+          0,
+          4
+        ]
+      },
+      {
+        "expected": "Weak",
+        "Contradicted": 0,
+        "Unproven": 0,
+        "Weak": 0,
+        "Proven": 0,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          6
+        ],
+        "falseNegative": [
+          0,
+          0
+        ],
+        "incorrectPredictions": [
+          0,
+          0
+        ]
+      },
+      {
+        "expected": "Proven",
+        "Contradicted": 0,
+        "Unproven": 0,
+        "Weak": 0,
+        "Proven": 2,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          4
+        ],
+        "falseNegative": [
+          0,
+          2
+        ],
+        "incorrectPredictions": [
+          0,
+          2
+        ]
+      }
+    ],
+    "classes": [
+      {
+        "class": "Contradicted",
+        "accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      {
+        "class": "Unproven",
+        "accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0
+        }
+      },
+      {
+        "class": "Weak",
+        "accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      {
+        "class": "Proven",
+        "accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0
+        }
+      }
+    ],
+    "regression": {
+      "detected": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "falseAlarms": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      }
+    },
+    "decisions": {
+      "inconclusive": {
+        "numerator": 2,
+        "denominator": 6,
+        "value": 0.3333333333333333
+      },
+      "missing": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0
+      }
+    },
+    "reliability": {
+      "completed": {
+        "numerator": 6,
+        "denominator": 6,
+        "value": 1
+      },
+      "failed": 0,
+      "cancelled": 0,
+      "timeouts": 0,
+      "excluded": 0,
+      "runtimeMs": {
+        "samples": 6,
+        "min": 0.7087000000028638,
+        "median": 1.1845000000012078,
+        "p95": 1.9096000000026834,
+        "max": 1.9096000000026834
+      }
+    },
+    "sources": {
+      "local-trusted-fixture": 0,
+      "stipulated": 6
+    },
+    "mismatches": [],
+    "unexpected": []
+  },
+  "combined": {
+    "scenarios": 24,
+    "claims": 25,
+    "attempts": {
+      "actualVitest": 8,
+      "stipulatedSlots": 50,
+      "actualFailures": {},
+      "stipulatedFailures": {
+        "skip": 4,
+        "missing-api": 4,
+        "crash": 4,
+        "setup": 2,
+        "timeout": 2
+      }
+    },
+    "agreement": {
+      "numerator": 25,
+      "denominator": 25,
+      "value": 1
+    },
+    "conditions": {
+      "numerator": 25,
+      "denominator": 25,
+      "value": 1
+    },
+    "mapping": {
+      "precision": {
+        "numerator": 20,
+        "denominator": 20,
+        "value": 1
+      },
+      "recall": {
+        "numerator": 20,
+        "denominator": 20,
+        "value": 1
+      },
+      "correctlyUnmapped": [
+        "vacuous-1",
+        "unrelated-1",
+        "misleading-1",
+        "unsupported-1",
+        "docs-1",
+        "duplicate-titles-1"
+      ]
+    },
+    "confusion": [
+      {
+        "expected": "Contradicted",
+        "Contradicted": 3,
+        "Unproven": 0,
+        "Weak": 0,
+        "Proven": 0,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          22
+        ],
+        "falseNegative": [
+          0,
+          3
+        ],
+        "incorrectPredictions": [
+          0,
+          3
+        ]
+      },
+      {
+        "expected": "Unproven",
+        "Contradicted": 0,
+        "Unproven": 12,
+        "Weak": 0,
+        "Proven": 0,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          13
+        ],
+        "falseNegative": [
+          0,
+          12
+        ],
+        "incorrectPredictions": [
+          0,
+          12
+        ]
+      },
+      {
+        "expected": "Weak",
+        "Contradicted": 0,
+        "Unproven": 0,
+        "Weak": 4,
+        "Proven": 0,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          21
+        ],
+        "falseNegative": [
+          0,
+          4
+        ],
+        "incorrectPredictions": [
+          0,
+          4
+        ]
+      },
+      {
+        "expected": "Proven",
+        "Contradicted": 0,
+        "Unproven": 0,
+        "Weak": 0,
+        "Proven": 6,
+        "missing": 0,
+        "falsePositive": [
+          0,
+          19
+        ],
+        "falseNegative": [
+          0,
+          6
+        ],
+        "incorrectPredictions": [
+          0,
+          6
+        ]
+      }
+    ],
+    "classes": [
+      {
+        "class": "Contradicted",
+        "accuracy": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 22,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0
+        }
+      },
+      {
+        "class": "Unproven",
+        "accuracy": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 13,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 12,
+          "value": 0
+        }
+      },
+      {
+        "class": "Weak",
+        "accuracy": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 21,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0
+        }
+      },
+      {
+        "class": "Proven",
+        "accuracy": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1
+        },
+        "errors": 0,
+        "falsePositive": {
+          "numerator": 0,
+          "denominator": 19,
+          "value": 0
+        },
+        "falseNegative": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0
+        },
+        "incorrectPredicted": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0
+        }
+      }
+    ],
+    "regression": {
+      "detected": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1
+      },
+      "falseAlarms": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0
+      }
+    },
+    "decisions": {
+      "inconclusive": {
+        "numerator": 7,
+        "denominator": 25,
+        "value": 0.28
+      },
+      "missing": {
+        "numerator": 0,
+        "denominator": 25,
+        "value": 0
+      }
+    },
+    "reliability": {
+      "completed": {
+        "numerator": 24,
+        "denominator": 24,
+        "value": 1
+      },
+      "failed": 0,
+      "cancelled": 0,
+      "timeouts": 0,
+      "excluded": 0,
+      "runtimeMs": {
+        "samples": 24,
+        "min": 0.5904999999984284,
+        "median": 1.5401999999994587,
+        "p95": 10897.1536,
+        "max": 10929.5791
+      }
+    },
+    "sources": {
+      "local-trusted-fixture": 2,
+      "stipulated": 22
+    },
+    "mismatches": [],
+    "unexpected": []
+  },
+  "secondTarget": {
+    "pass": true,
+    "attempts": 4
+  },
+  "mock": {
+    "mode": "offline mock",
+    "precision": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1
+    },
+    "recall": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1
+    },
+    "f1": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1
+    },
+    "requests": 1,
+    "refusals": 0,
+    "schemaErrors": 0,
+    "status": "completed",
+    "liveModel": null,
+    "billedTokens": null,
+    "billedCost": null
+  }
+}

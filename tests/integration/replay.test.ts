@@ -11,6 +11,41 @@ function run(...args: string[]) {
     timeout: 8000,
   });
 }
+it('keeps a diagnostic case link on replay and drops claim-specific exclusions when reassessing a changed claim', () => {
+  const dir = allocate('reports');
+  try {
+    const input = replay(
+      readFileSync('evidence/p3/boundary/receipt.json', 'utf8'),
+    ).input;
+    const claim = input.declarations.claims[0];
+    if (!claim) throw new Error('MISSING_FIXTURE');
+    const receipt = stipulated({
+      ...input,
+      tests: [],
+      exclusions: [{ kind: 'stale', claimId: claim.id, caseIds: claim.refs }],
+    });
+    const folder = relative('.', dir.root).split(sep).join('/');
+    writeFileSync(join(dir.root, 'receipt.json'), JSON.stringify(receipt));
+    const previous = run(folder + '/receipt.json');
+    expect(previous.status).toBe(0);
+    expect(previous.stdout).toContain('boundary/ten (stale evidence)');
+    claim.refs = ['different/reference'];
+    writeFileSync(
+      join(dir.root, 'claims.json'),
+      JSON.stringify(input.declarations),
+    );
+    const replacement = run(
+      '--claims',
+      folder + '/receipt.json',
+      folder + '/claims.json',
+    );
+    expect(replacement.status).toBe(0);
+    expect(replacement.stdout).toContain('no-eligible-case');
+    expect(replacement.stdout).not.toContain('stale-evidence');
+  } finally {
+    dir.cleanup();
+  }
+});
 it.each([
   ['boundary', 'Proven'],
   ['already-green', 'Contradicted'],

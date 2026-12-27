@@ -1,5 +1,6 @@
 import { operation, type Atomic, type Example } from '../claims/explicit.ts';
 import type { Observation, Outcome } from '../runners/attempts.ts';
+import type { Exclusion } from '../contracts/assessment.ts';
 
 export const priorities = [
   'Contradicted',
@@ -33,7 +34,11 @@ function inconsistent(rows: Observation[], side: 'base' | 'head') {
   );
 }
 
-export function decide(c: Atomic, observations: Observation[]) {
+export function decide(
+  c: Atomic,
+  observations: Observation[],
+  exclusion?: Exclusion,
+) {
   const candidates = observations.filter((o) => c.refs.includes(o.id));
   const named = c.type === 'named-tests';
   const needsBase = !named && c.type !== 'feature';
@@ -101,6 +106,20 @@ export function decide(c: Atomic, observations: Observation[]) {
   if (c.type === 'unsupported' || c.type === 'documentation')
     return result('Unproven', c.type, 'not applicable');
   if (!rows.length) {
+    if (exclusion) {
+      const stale = exclusion.kind === 'stale';
+      // The case identity survives rejection of stale observations. No stale
+      // attempt participates in this decision or its evidence IDs.
+      return {
+        ...result(
+          'Unproven',
+          stale ? 'stale-evidence' : 'ambiguous-id',
+          'not run',
+        ),
+        ruleVersion: '1.0.1',
+        links: stale ? exclusion.caseIds : [],
+      };
+    }
     const reason = candidates.some((o) => o.site.literal !== undefined)
       ? 'vacuous'
       : candidates.length
@@ -115,6 +134,11 @@ export function decide(c: Atomic, observations: Observation[]) {
     const passes = rows.filter((o) => o.head === 'pass').length;
     if (passes === c.refs.length) return result('Proven', 'none');
     const failure = rows.find((o) => o.head !== 'pass')?.head ?? 'missing';
+    if (!passes && failure === 'skip')
+      return {
+        ...result('Unproven', 'skipped', 'inconclusive'),
+        ruleVersion: '1.0.1',
+      };
     return result(
       passes ? 'Weak' : 'Unproven',
       passes && failure === 'skip' ? 'partial-skip' : failure,

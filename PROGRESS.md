@@ -87,3 +87,5 @@ From documentation checkpoint `39ec6b2b9f9195dd840fecd0dc3c3e0c48586fab`, the bu
 Builder self-review by Codex (GPT-6 family, effort unavailable) found 18/27 focused tests failing before correction and 27/27 passing afterward. Malformed archives produced zero injected writes after correction. Action passed 9/9, security 92/92, rules 68/68 and aggregate verification 365/365 in 23 files. The P2 digest and byte-for-byte Action rebuild checks passed.
 
 P5-M03 remains open with owner-accepted risk for offline work only. P9 hosted Linux and GitHub verification remain pending. Next is independent P6-M01 corrective re-review followed by owner authorization for joint local sign-off.
+
+Verified local corrective implementation `1e2f4413f39933c3f1f4b783d3c64a9b5ef69df4`. Review the changes from `39ec6b2b9f9195dd840fecd0dc3c3e0c48586fab` through this implementation.

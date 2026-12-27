@@ -50,3 +50,5 @@ The new source SHA-256 is `50c79523913d13d3e962c9dcac0eb8ee7ec37c3684ce3e2f4e3e6
 Codex (GPT-6 family, effort unavailable) performed this local self-review. Additional in-memory probes in each DEFLATE layout accepted exactly 1 MiB, rejected 1 MiB plus one output byte against that bound with `ERR_BUFFER_TOO_LARGE` and rejected a trailing compressed byte at the bound. The single inflate and explicit result checks avoid a second pass or unchecked cast. The Action retains sanitized error handling. Ownership, freshness, rerun and archive controls passed. No changes to dependencies, workflows, reporting logic, verdicts, scoring, fixtures for the benchmark or accepted diagnostics were needed.
 
 Independent corrective re-review and owner approval of P6 and joint local sign-off remain pending. GitHub responses were injected. Hosted Linux and real publication await P9. P5-M03 remains open with owner-accepted offline risk. P8 was not started.
+
+Verified local implementation `1e2f4413f39933c3f1f4b783d3c64a9b5ef69df4` is the direct child of the reproduction baseline `39ec6b2b9f9195dd840fecd0dc3c3e0c48586fab`. These are the endpoints for independent corrective re-review.

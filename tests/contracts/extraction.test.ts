@@ -43,6 +43,42 @@ function mock(text: string): Provider {
 const propose = (claim: unknown) =>
   mock(JSON.stringify({ version: 1, claims: [claim] }));
 
+it.each([
+  ['claim', record.text],
+  ['oversized', 'x'.repeat(32769)],
+  ['whitespace', ' '],
+])(
+  'rejects injected zero output before normalizing %s text',
+  async (_, text) => {
+    const model = 'fixture-model';
+    const r = await extract(
+      source,
+      refs,
+      {
+        mode: 'openai',
+        model,
+        async request() {
+          return {
+            text,
+            usage: { input: 100, cached: 20, output: 0 },
+            error: null,
+          };
+        },
+      },
+      {
+        rates: { model, date: '2026-12-26', input: 1, cached: 0.5, output: 2 },
+      },
+    );
+    expect(r.extraction).toMatchObject({
+      usageStatus: 'invalid',
+      estimatedCost: null,
+      usage: null,
+      errors: ['INVALID_RESPONSE'],
+    });
+    expect(r.declarations).toBeNull();
+  },
+);
+
 it('keeps the published schema and versioned mock in sync', () => {
   expect(JSON.parse(read('p5/proposals.schema.json'))).toEqual(
     proposalSchema(),

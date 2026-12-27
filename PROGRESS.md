@@ -111,3 +111,11 @@ Next is independent P8 review and owner acceptance. Hosted verification, deploym
 ## P8 corrective work — verification incomplete
 
 The owner authorized P8 corrective work only. The [corrective record](evidence/phases/08-corrective.md) documents the reproduced empty-index integrity bypass and Chrome favicon failure, local fixes, self-review and retests. Aggregate verification passed 416/416 and the ledger passed 51/51. Chrome 159 reported 18 individual successes but its runner was interrupted during cleanup. A clean install and the requested Chromium run remain unverified due to cache and network failures; no P8 corrective PASS or commit is claimed. The independent review and unrelated owner changes are preserved. Next: repeat the blocked checks and obtain independent corrective review before the owner decides acceptance. Hosted, deployed and submission readiness remain unverified.
+
+The owner accepted the eight files matched to the independent corrective PASS, listing SHA-256 `89eae0258cb8252c03b4786c6b341a561323a15a57051c98c0e668181406e98b`. P8 closeout is `16240c2daad980583fa0c7eec76b734a6d7b7dc8`. Independent clean installation, 416 aggregate tests, 51 ledger tests and 18 Chromium tests passed.
+
+## P5-M03 builder correction
+
+Isolated from main at `ac1a88bbee52cdde2b6f9af652972bb736be5182`. Both boundaries reject nonempty output with zero tokens. Focused red 7/8 failed, green 8/8 passed. Guarded extraction 102/102 and aggregate 423/423 passed. Independent re-review and owner decision are pending. Resolve the exact correction with `git log -1 --diff-filter=A --format=%H -- evidence/phases/05-m03.md`. [Evidence and freeze comparison](evidence/phases/05-m03.md).
+
+Verified P5 correction `7a23047ddf30886181b389f520af9b705270039c`. The owner approved public visibility for darshangm92/receipts, pushes, two same-repository PRs and reruns, owned comments, evaluator and image variables, protected main and demo base, Pages settings and project deployment with a USD 0 limit. GitHub confirmed the personal login, administrative access, private visibility and empty destination before changes. The default-branch reporter stays on main. Paid extraction, publishing a tag or release and contest submission remain outside this authorization.

@@ -107,3 +107,7 @@ Codex (GPT-6 family, effort unavailable) completed builder self-review. The [P8 
 The original and corrective P7 manifests remain intact. P8 adds the reviewed root dependency lock and a separate installation check in the local fixture reader. The original comparison lock bytes remain pinned. Historical benchmark reproduction uses `030f49e7bfd39528cad0958f845a72dc584b1bfe`. P5-M03 remains an accepted offline risk.
 
 Next is independent P8 review and owner acceptance. Hosted verification, deployment and submission remain outstanding. The owner's modified `.gitignore` and untracked review documents remain outside the implementation commit.
+
+## P8 corrective work — verification incomplete
+
+The owner authorized P8 corrective work only. The [corrective record](evidence/phases/08-corrective.md) documents the reproduced empty-index integrity bypass and Chrome favicon failure, local fixes, self-review and retests. Aggregate verification passed 416/416 and the ledger passed 51/51. Chrome 159 reported 18 individual successes but its runner was interrupted during cleanup. A clean install and the requested Chromium run remain unverified due to cache and network failures; no P8 corrective PASS or commit is claimed. The independent review and unrelated owner changes are preserved. Next: repeat the blocked checks and obtain independent corrective review before the owner decides acceptance. Hosted, deployed and submission readiness remain unverified.

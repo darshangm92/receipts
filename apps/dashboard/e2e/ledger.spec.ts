@@ -179,7 +179,7 @@ test('missing and invalid records do not become samples', async ({ page }) => {
   for (const [body, message] of [
     ['{', 'Invalid receipt data'],
     ['{"version":2}', 'Unsupported data version'],
-    ['{"version":1,"records":[]}', 'No receipts have been published'],
+    ['{"version":1,"records":[]}', 'Invalid receipt data'],
   ] as const) {
     await page.route(
       '**/ledger/index.json',
@@ -188,6 +188,9 @@ test('missing and invalid records do not become samples', async ({ page }) => {
     );
     await page.reload();
     await expect(page.getByText(message, { exact: false })).toBeVisible();
+    await expect(
+      page.getByText('No receipts have been published yet'),
+    ).toHaveCount(0);
     await expect(
       page.getByRole('link', { name: 'boundary', exact: true }),
     ).toHaveCount(0);

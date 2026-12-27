@@ -9,12 +9,17 @@ const files = readdirSync(output, {
 }).filter((e) => e.isFile());
 const assets = files.filter((f) => f.parentPath.endsWith('assets'));
 if (
-  files.length !== 9 ||
+  files.length !== 10 ||
   assets.length !== 2 ||
   !assets.every((f) => /^index-[\w-]+\.(js|css)$/.test(f.name))
 )
   throw new Error('UNEXPECTED_BUILD_OUTPUT');
 const html = readFileSync(output + 'index.html', 'utf8');
+if (
+  !html.includes('href="./favicon.svg"') ||
+  !files.some((f) => f.name === 'favicon.svg')
+)
+  throw new Error('MISSING_FAVICON');
 for (const file of assets) {
   if (!html.includes('/receipts/assets/' + file.name))
     throw new Error('WRONG_ASSET_BASE');

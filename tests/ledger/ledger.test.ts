@@ -162,10 +162,32 @@ describe('bounded loader', () => {
       ),
     );
   });
-  it('returns an empty history without adding samples', async () => {
+  it('rejects an unpinned empty replacement without adding samples', async () => {
     const fetch = serve({ 'index.json': '{"version":1,"records":[]}' });
-    expect(await request()).toEqual([]);
+    await expect(request()).rejects.toMatchObject({ kind: 'malformed' });
     expect(fetch).toHaveBeenCalledTimes(1);
+  });
+  it('accepts an empty history only with its independently configured pin', async () => {
+    const body = '{"version":1,"records":[]}';
+    vi.resetModules();
+    vi.doMock('../../apps/dashboard/src/ledger.ts', async (importOriginal) => ({
+      ...(await importOriginal<
+        typeof import('../../apps/dashboard/src/ledger.ts')
+      >()),
+      reviewedIndex: digest(Buffer.from(body)),
+    }));
+    try {
+      const { load: loadWithEmptyPin } =
+        await import('../../apps/dashboard/src/load.ts');
+      const fetch = serve({ 'index.json': body });
+      expect(
+        await loadWithEmptyPin(root, new AbortController().signal),
+      ).toEqual([]);
+      expect(fetch).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.doUnmock('../../apps/dashboard/src/ledger.ts');
+      vi.resetModules();
+    }
   });
   it.each([
     ['missing', new Response(null, { status: 404 })],

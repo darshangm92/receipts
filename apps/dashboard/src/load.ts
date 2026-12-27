@@ -89,7 +89,7 @@ export async function load(root: URL, signal: AbortSignal): Promise<Receipt[]> {
     const data = await bytes(new URL('index.json', root), signal);
     const parsed = index.safeParse(json(data));
     if (!parsed.success) throw new LoadError('malformed');
-    if (parsed.data.records.length) await verify(data, reviewedIndex);
+    await verify(data, reviewedIndex);
     const records = await Promise.all(
       parsed.data.records.map((entry) => readRecord(root, entry, signal)),
     );

@@ -75,3 +75,5 @@ The scorer and rules were frozen before opening reserved inputs. All 47 recorded
 ## P7 owner-authorized diagnostic corrections
 
 P7-L01, P7-M01 and P7-M02 were corrected on the exposed cases. The three corrective repeats matched their first run, SHA-256 `d0d1d291550a23cfbbc901f5852c4a243889833c5f1f36da7daeb00f3b578ff2`. All verdicts and observations matched the originals. The [comparison](evidence/evaluation/corrective/comparison.json) records the changed reasons and restored stale-case link. The original scores, freeze, facts and evaluation history remain available. P5-M03 remains open for offline work. Next action is joint P6/P7 independent review.
+
+Verified local P7 implementation commit `030f49e7bfd39528cad0958f845a72dc584b1bfe`. Joint review starts from P6 `5be13cb9b84b1eb8309812b08db6001285aeae6f` and this P7 commit.

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "boundary",
+      "source": "local",
+      "digest": "d5fe49f53f3c9a739f9874dd2e7fb307e4e75b8a509ac86522e4478b95cac8b2",
+      "path": "boundary-d5fe49f53f3c9a739f9874dd2e7fb307e4e75b8a509ac86522e4478b95cac8b2.json"
+    },
+    {
+      "id": "already-green",
+      "source": "local",
+      "digest": "eded1f6084ecf3107e4508e5603ac1e79c9c8142d6422deb8a5a785772906934",
+      "path": "already-green-eded1f6084ecf3107e4508e5603ac1e79c9c8142d6422deb8a5a785772906934.json"
+    },
+    {
+      "id": "mixed",
+      "source": "synthetic",
+      "digest": "c3b3baf32696f5860b298af0ddb8e13f88ba374f9e1d554eeb5c45aae75bec53",
+      "path": "mixed-c3b3baf32696f5860b298af0ddb8e13f88ba374f9e1d554eeb5c45aae75bec53.json"
+    }
+  ]
+}

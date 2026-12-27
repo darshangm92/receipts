@@ -2,9 +2,16 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "noEmit": true,
+    "jsx": "react-jsx",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "allowImportingTsExtensions": true
   },
   "include": [
+    "apps/dashboard/**/*.ts",
+    "apps/dashboard/**/*.tsx",
+    "playwright.config.ts",
+    "fixtures/mini-cpq/src/**/*.tsx",
+    "fixtures/mini-cpq/e2e/**/*.ts",
     "scripts/**/*.ts",
     "packages/**/*.ts",
     "tests/**/*.ts",

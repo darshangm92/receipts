@@ -8,15 +8,32 @@ target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
 
 ## Current development
 
-P5 validates source-linked claims offline and applies the P4 rules to measured or stipulated observations. The two trusted local comparisons exercise the regression path. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
+P8 connects the quote calculator to the local receipt ledger. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
 for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and
 [PROGRESS.md](PROGRESS.md) for verified progress.
+
+## Quote calculator and receipt history
+
+After `npm ci`, run `npm run dev:cpq` for the calculator at http://127.0.0.1:5173/ or `npm run dev:dashboard` for history at http://127.0.0.1:5174/. Both entry points share navigation. Select 10 or 11 units and inspect the linked claim. Open **Source and reproduction** for the selected Vitest source, observations, historical rule and CLI command. The calculator uses the fixture functions and looks up saved evidence. Nine units have no recorded regression receipt.
+
+The ledger includes two measured local demonstrations and one synthetic example with stipulated head outcomes. Search by claim, case or quantity and combine provenance and verdict filters. Counts reflect matching claims and distinct receipts. The public index and digest-named records are checked against the reviewed P3/P4 originals at build time. The browser validates each record and its digest before displaying stored decisions. An invalid record blocks the ledger until recovery.
+
+```sh
+npx --no-install playwright install chromium
+npm run build:dashboard
+npm run test:ledger
+npm run test:e2e
+```
+
+Playwright serves `apps/dashboard/dist` at `/receipts/` and checks refresh-safe fragment links such as `/receipts/#/receipts/boundary/boundary-1`. The manual Pages workflow checks the build on protected main. See the [local browser evidence](evidence/phases/08-dashboard.md).
 
 ## GitHub Action
 
 The [Action consumer example](examples/action/README.md) describes the Node 24 evaluator, separate default-branch reporter, supported paths and required repository variables. Build with `npm run build:action`. Run `npm run test:action`, `npm run test:security` and `npm run check:bundle` for the local integration, adversarial controls and reproducibility check. The [P6 record](evidence/phases/06-action.md) identifies simulated, measured and outstanding hosted checks.
 
 ## Frozen benchmark
+
+Use accepted revision `030f49e7bfd39528cad0958f845a72dc584b1bfe` in a separate checkout for historical benchmark reproduction. P8 changes the installation lock and local fixture reader. The runner checks the current root lock and uses the original [comparison lock bytes](evidence/p3/fixture-lock.json.txt) for the two trusted snapshots. The published P3 receipt digests remain valid.
 
 `npm run eval:labels` verifies the P2 commitment. `npm run eval:golden` records a new corrective evaluation and `npm run eval:repeat -- --runs 3` compares three new runs with the first corrective result. Results append to `evidence/evaluation/corrective/history/`. The [original evaluation](evidence/phases/07-benchmark.md) preserves the first three diagnostic discrepancies. The [corrective report](evidence/phases/07-corrections.md) records their resolution on the exposed cases.
 

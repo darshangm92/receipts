@@ -1,0 +1,622 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+        },
+        "originalDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "claims": {
+          "minItems": 1,
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+              },
+              "excerpt": {
+                "type": "string",
+                "maxLength": 220,
+                "pattern": "^[a-zA-Z0-9 ,.'()-]+$"
+              },
+              "rule": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+              },
+              "ruleVersion": {
+                "type": "string",
+                "pattern": "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}$"
+              },
+              "verdict": {
+                "type": "string",
+                "enum": ["Proven", "Contradicted", "Weak", "Unproven"]
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+              },
+              "nextAction": {
+                "type": "string",
+                "maxLength": 220,
+                "pattern": "^[a-zA-Z0-9 ,.'()-]+$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "completed",
+                  "inconclusive",
+                  "unavailable",
+                  "not applicable",
+                  "not run",
+                  "skipped"
+                ]
+              },
+              "caseId": {
+                "type": "string",
+                "maxLength": 120,
+                "pattern": "^[a-z0-9-]+(?:\\/[a-z0-9-]+){0,2}$"
+              },
+              "target": {
+                "type": "string",
+                "const": "src/pricing.ts#quantityTotal"
+              },
+              "quantity": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "expected": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "location": {
+                "type": "string",
+                "pattern": "^scenarios\\/[a-z-]{1,32}\\.test\\.ts:[1-9]\\d{0,4}$"
+              },
+              "evidenceIds": {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "^[a-z0-9-]+(?:\\/[a-z0-9-]+){0,2}$"
+                }
+              },
+              "observations": {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "pattern": "^[a-z0-9-]+(?:\\/[a-z0-9-]+){0,2}$"
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": ["base", "head"]
+                    },
+                    "attempt": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100
+                    },
+                    "actual": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": ["pass", "mismatch"]
+                    }
+                  },
+                  "required": ["id", "side", "attempt", "actual", "outcome"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "excerpt",
+              "rule",
+              "ruleVersion",
+              "verdict",
+              "reason",
+              "nextAction",
+              "status",
+              "caseId",
+              "target",
+              "quantity",
+              "expected",
+              "location",
+              "evidenceIds",
+              "observations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "coverage": {
+          "type": "string",
+          "const": "not run"
+        },
+        "mutation": {
+          "type": "string",
+          "const": "not run"
+        },
+        "source": {
+          "type": "string",
+          "const": "local"
+        },
+        "run": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "attempt": {
+          "type": "number",
+          "const": 1
+        },
+        "revisions": {
+          "type": "object",
+          "properties": {
+            "baseTip": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "head": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "mergeBase": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          },
+          "required": ["baseTip", "head", "mergeBase"],
+          "additionalProperties": false
+        },
+        "testDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "scenario": {
+          "type": "string",
+          "enum": ["boundary", "already-green"]
+        },
+        "limitations": {
+          "type": "string",
+          "maxLength": 220,
+          "pattern": "^[a-zA-Z0-9 ,.'()-]+$"
+        }
+      },
+      "required": [
+        "version",
+        "id",
+        "originalDigest",
+        "claims",
+        "coverage",
+        "mutation",
+        "source",
+        "run",
+        "attempt",
+        "revisions",
+        "testDigest",
+        "scenario",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+        },
+        "originalDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "claims": {
+          "minItems": 1,
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+              },
+              "excerpt": {
+                "type": "string",
+                "maxLength": 220,
+                "pattern": "^[a-zA-Z0-9 ,.'()-]+$"
+              },
+              "rule": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+              },
+              "ruleVersion": {
+                "type": "string",
+                "pattern": "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}$"
+              },
+              "verdict": {
+                "type": "string",
+                "enum": ["Proven", "Contradicted", "Weak", "Unproven"]
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+              },
+              "nextAction": {
+                "type": "string",
+                "maxLength": 220,
+                "pattern": "^[a-zA-Z0-9 ,.'()-]+$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "completed",
+                  "inconclusive",
+                  "unavailable",
+                  "not applicable",
+                  "not run",
+                  "skipped"
+                ]
+              },
+              "caseId": {
+                "type": "string",
+                "maxLength": 120,
+                "pattern": "^[a-z0-9-]+(?:\\/[a-z0-9-]+){0,2}$"
+              },
+              "target": {
+                "type": "string",
+                "const": "src/pricing.ts#quantityTotal"
+              },
+              "quantity": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "expected": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "location": {
+                "type": "string",
+                "pattern": "^scenarios\\/[a-z-]{1,32}\\.test\\.ts:[1-9]\\d{0,4}$"
+              },
+              "evidenceIds": {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "^[a-z0-9-]+(?:\\/[a-z0-9-]+){0,2}$"
+                }
+              },
+              "observations": {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "pattern": "^[a-z0-9-]+(?:\\/[a-z0-9-]+){0,2}$"
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": ["base", "head"]
+                    },
+                    "attempt": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100
+                    },
+                    "actual": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": ["pass", "mismatch"]
+                    }
+                  },
+                  "required": ["id", "side", "attempt", "actual", "outcome"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "excerpt",
+              "rule",
+              "ruleVersion",
+              "verdict",
+              "reason",
+              "nextAction",
+              "status",
+              "caseId",
+              "target",
+              "quantity",
+              "expected",
+              "location",
+              "evidenceIds",
+              "observations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "coverage": {
+          "type": "string",
+          "const": "not run"
+        },
+        "mutation": {
+          "type": "string",
+          "const": "not run"
+        },
+        "source": {
+          "type": "string",
+          "const": "synthetic"
+        },
+        "scenario": {
+          "type": "string",
+          "const": "mixed"
+        }
+      },
+      "required": [
+        "version",
+        "id",
+        "originalDigest",
+        "claims",
+        "coverage",
+        "mutation",
+        "source",
+        "scenario"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+        },
+        "originalDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "claims": {
+          "minItems": 1,
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+              },
+              "excerpt": {
+                "type": "string",
+                "maxLength": 220,
+                "pattern": "^[a-zA-Z0-9 ,.'()-]+$"
+              },
+              "rule": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+              },
+              "ruleVersion": {
+                "type": "string",
+                "pattern": "^\\d{1,4}\\.\\d{1,4}\\.\\d{1,4}$"
+              },
+              "verdict": {
+                "type": "string",
+                "enum": ["Proven", "Contradicted", "Weak", "Unproven"]
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,47}$"
+              },
+              "nextAction": {
+                "type": "string",
+                "maxLength": 220,
+                "pattern": "^[a-zA-Z0-9 ,.'()-]+$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "completed",
+                  "inconclusive",
+                  "unavailable",
+                  "not applicable",
+                  "not run",
+                  "skipped"
+                ]
+              },
+              "caseId": {
+                "type": "string",
+                "maxLength": 120,
+                "pattern": "^[a-z0-9-]+(?:\\/[a-z0-9-]+){0,2}$"
+              },
+              "target": {
+                "type": "string",
+                "const": "src/pricing.ts#quantityTotal"
+              },
+              "quantity": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "expected": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "location": {
+                "type": "string",
+                "pattern": "^scenarios\\/[a-z-]{1,32}\\.test\\.ts:[1-9]\\d{0,4}$"
+              },
+              "evidenceIds": {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "^[a-z0-9-]+(?:\\/[a-z0-9-]+){0,2}$"
+                }
+              },
+              "observations": {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 120,
+                      "pattern": "^[a-z0-9-]+(?:\\/[a-z0-9-]+){0,2}$"
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": ["base", "head"]
+                    },
+                    "attempt": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100
+                    },
+                    "actual": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": ["pass", "mismatch"]
+                    }
+                  },
+                  "required": ["id", "side", "attempt", "actual", "outcome"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "excerpt",
+              "rule",
+              "ruleVersion",
+              "verdict",
+              "reason",
+              "nextAction",
+              "status",
+              "caseId",
+              "target",
+              "quantity",
+              "expected",
+              "location",
+              "evidenceIds",
+              "observations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "coverage": {
+          "type": "string",
+          "const": "not run"
+        },
+        "mutation": {
+          "type": "string",
+          "const": "not run"
+        },
+        "source": {
+          "type": "string",
+          "const": "hosted"
+        },
+        "run": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "attempt": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "pr": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "revisions": {
+          "type": "object",
+          "properties": {
+            "baseTip": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "head": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "mergeBase": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          },
+          "required": ["baseTip", "head", "mergeBase"],
+          "additionalProperties": false
+        },
+        "artifactDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "version",
+        "id",
+        "originalDigest",
+        "claims",
+        "coverage",
+        "mutation",
+        "source",
+        "run",
+        "attempt",
+        "pr",
+        "revisions",
+        "artifactDigest"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

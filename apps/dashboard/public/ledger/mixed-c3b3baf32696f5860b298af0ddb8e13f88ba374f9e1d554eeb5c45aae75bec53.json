@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "id": "mixed",
+  "originalDigest": "bc31f62ae4f6b85df37b2d577b63e0a82ec24ff2c39e2d6afe5b1705ee349709",
+  "claims": [
+    {
+      "id": "mixed-1",
+      "excerpt": "Nine units cost 90000.",
+      "rule": "feature",
+      "ruleVersion": "1.0.0",
+      "verdict": "Proven",
+      "reason": "none",
+      "nextAction": "Keep the bounded example.",
+      "status": "completed",
+      "caseId": "mixed/nine",
+      "target": "src/pricing.ts#quantityTotal",
+      "quantity": 9,
+      "expected": 90000,
+      "location": "scenarios/nine.test.ts:5",
+      "evidenceIds": [
+        "mixed/nine/head-1",
+        "mixed/nine/head-2"
+      ],
+      "observations": [
+        {
+          "id": "mixed/nine/head-1",
+          "side": "head",
+          "attempt": 1,
+          "actual": 90000,
+          "outcome": "pass"
+        },
+        {
+          "id": "mixed/nine/head-2",
+          "side": "head",
+          "attempt": 2,
+          "actual": 90000,
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "id": "mixed-2",
+      "excerpt": "Ten units cost 90000.",
+      "rule": "feature",
+      "ruleVersion": "1.0.0",
+      "verdict": "Contradicted",
+      "reason": "head-mismatch",
+      "nextAction": "Investigate the counterexample.",
+      "status": "completed",
+      "caseId": "mixed/ten",
+      "target": "src/pricing.ts#quantityTotal",
+      "quantity": 10,
+      "expected": 90000,
+      "location": "scenarios/ten.test.ts:5",
+      "evidenceIds": [
+        "mixed/ten/head-1",
+        "mixed/ten/head-2"
+      ],
+      "observations": [
+        {
+          "id": "mixed/ten/head-1",
+          "side": "head",
+          "attempt": 1,
+          "actual": 100000,
+          "outcome": "mismatch"
+        },
+        {
+          "id": "mixed/ten/head-2",
+          "side": "head",
+          "attempt": 2,
+          "actual": 100000,
+          "outcome": "mismatch"
+        }
+      ]
+    }
+  ],
+  "coverage": "not run",
+  "mutation": "not run",
+  "source": "synthetic",
+  "scenario": "mixed"
+}

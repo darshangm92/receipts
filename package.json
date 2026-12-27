@@ -13,6 +13,11 @@
     "fixtures/*"
   ],
   "scripts": {
+    "dev:cpq": "vite --config apps/dashboard/vite.config.ts --mode cpq",
+    "dev:dashboard": "vite --config apps/dashboard/vite.config.ts --mode dashboard",
+    "build:dashboard": "node scripts/public-ledger.ts && vite build --config apps/dashboard/vite.config.ts && node scripts/check-dashboard.ts",
+    "test:ledger": "vitest run tests/ledger",
+    "test:e2e": "playwright test",
     "check:node": "node scripts/check-node.ts",
     "build:action": "node scripts/action-bundle.mjs",
     "check:bundle": "node scripts/action-bundle.mjs --check",
@@ -42,11 +47,16 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.1",
     "@types/node": "^24.0.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
     "eslint": "^10.17.0",
     "prettier": "^3.6.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.0",
+    "vite": "8.4.5",
     "vitest": "^4.0.0"
   }
 }

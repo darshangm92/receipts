@@ -33,9 +33,18 @@ export function inputs(title: Scenario) {
     return data;
   };
   const cpq = 'fixtures/mini-cpq/';
+  // The P3 comparison uses the original pinned lock bytes on both sides.
+  // Separately fail closed on changes to the actual installation manifest.
+  read(
+    'package-lock.json',
+    '24c21e60e3e603441385954870edfb5ab058198e2153c2f1e0523ef75d7caaab',
+  );
   const shared = {
     'package.json': read(cpq + 'package.json', pins.manifest),
-    'package-lock.json': read('package-lock.json', pins.lockfile),
+    'package-lock.json': read(
+      'evidence/p3/fixture-lock.json.txt',
+      pins.lockfile,
+    ),
     'vitest.config.mjs': read(cpq + 'scenarios/harness.mjs', pins.config),
   };
   const base = read(cpq + 'scenarios/base/pricing.ts', pins.base);

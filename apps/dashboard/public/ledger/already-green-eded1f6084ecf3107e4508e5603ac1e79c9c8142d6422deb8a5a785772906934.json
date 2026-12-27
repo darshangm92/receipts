@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "already-green",
+  "originalDigest": "f923cf115e33ec8aed0ccfd5a7703dd2fb5135760bda8eb0dd8cd3a7554a8bf8",
+  "claims": [
+    {
+      "id": "already-green-1",
+      "excerpt": "The eleven-unit test detects the old tier defect.",
+      "rule": "direct-regression",
+      "ruleVersion": "1.0.0",
+      "verdict": "Contradicted",
+      "reason": "base-already-green",
+      "nextAction": "Test the defective input.",
+      "status": "completed",
+      "caseId": "already-green/eleven",
+      "target": "src/pricing.ts#quantityTotal",
+      "quantity": 11,
+      "expected": 99000,
+      "location": "scenarios/selected.test.ts:5",
+      "evidenceIds": [
+        "base-1",
+        "base-2",
+        "head-1",
+        "head-2"
+      ],
+      "observations": [
+        {
+          "id": "base-1",
+          "side": "base",
+          "attempt": 1,
+          "actual": 99000,
+          "outcome": "pass"
+        },
+        {
+          "id": "base-2",
+          "side": "base",
+          "attempt": 2,
+          "actual": 99000,
+          "outcome": "pass"
+        },
+        {
+          "id": "head-1",
+          "side": "head",
+          "attempt": 1,
+          "actual": 99000,
+          "outcome": "pass"
+        },
+        {
+          "id": "head-2",
+          "side": "head",
+          "attempt": 2,
+          "actual": 99000,
+          "outcome": "pass"
+        }
+      ]
+    }
+  ],
+  "coverage": "not run",
+  "mutation": "not run",
+  "source": "local",
+  "run": "86376dc7-956e-4821-bf0b-333a42722ef1",
+  "attempt": 1,
+  "revisions": {
+    "baseTip": "12f3f1f2d5e15f1fc4b9661072e54bf616cd5b5b",
+    "head": "780bddba14ca316d084446936059659b1521e076",
+    "mergeBase": "12f3f1f2d5e15f1fc4b9661072e54bf616cd5b5b"
+  },
+  "testDigest": "63603d61efd73b7eed750aa67c528a3ae1d36113c8a46577d5548ea012af39ce",
+  "scenario": "already-green",
+  "limitations": "Two attempts per side cannot exclude all flakes."
+}

@@ -46,7 +46,7 @@ for (const [scenario, verdict, actual] of [
         [cpq + 'src/pricing.ts', r.selection.production.head],
         [cpq + 'scenarios/harness.mjs', r.selection.config],
         [cpq + 'package.json', r.selection.manifest],
-        ['package-lock.json', r.selection.lockfile],
+        ['evidence/p3/fixture-lock.json.txt', r.selection.lockfile],
       ] as const)
         expect(digest(readFileSync(path))).toBe(hash);
     },

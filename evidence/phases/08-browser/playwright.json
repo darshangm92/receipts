@@ -1,0 +1,100 @@
+{
+  "startTime": "2026-12-27T08:43:40.806Z",
+  "durationMs": 13421.463,
+  "passed": 18,
+  "skipped": 0,
+  "failed": 0,
+  "flaky": 0,
+  "tests": [
+    {
+      "title": "quote to boundary and original observations",
+      "status": "passed",
+      "durationMs": 816
+    },
+    {
+      "title": "quote to already-green and original observations",
+      "status": "passed",
+      "durationMs": 637
+    },
+    {
+      "title": "history, combined filters and exact synthetic claim",
+      "status": "passed",
+      "durationMs": 621
+    },
+    {
+      "title": "no local evidence for nine, unknown pages, IDs and assets",
+      "status": "passed",
+      "durationMs": 354
+    },
+    {
+      "title": "network failure and recovery",
+      "status": "passed",
+      "durationMs": 511
+    },
+    {
+      "title": "offline loading, retry and explicit loading state",
+      "status": "passed",
+      "durationMs": 512
+    },
+    {
+      "title": "missing and invalid records do not become samples",
+      "status": "passed",
+      "durationMs": 725
+    },
+    {
+      "title": "desktop layout and automated accessibility",
+      "status": "passed",
+      "durationMs": 2081
+    },
+    {
+      "title": "tablet layout and automated accessibility",
+      "status": "passed",
+      "durationMs": 1985
+    },
+    {
+      "title": "mobile layout and automated accessibility",
+      "status": "passed",
+      "durationMs": 1944
+    },
+    {
+      "title": "narrow layout and automated accessibility",
+      "status": "passed",
+      "durationMs": 1832
+    },
+    {
+      "title": "keyboard-only evidence journey and visible focus",
+      "status": "passed",
+      "durationMs": 725
+    },
+    {
+      "title": "unknown receipt recovery",
+      "status": "passed",
+      "durationMs": 591
+    },
+    {
+      "title": "200% text enlargement and long evidence references",
+      "status": "passed",
+      "durationMs": 1183
+    },
+    {
+      "title": "tier boundaries, minimum and integer currency",
+      "status": "passed",
+      "durationMs": 383
+    },
+    {
+      "title": "invalid input clears stale amounts and reset restores the evidence link",
+      "status": "passed",
+      "durationMs": 564
+    },
+    {
+      "title": "bundle requires both selections",
+      "status": "passed",
+      "durationMs": 484
+    },
+    {
+      "title": "sequential and half-up examples",
+      "status": "passed",
+      "durationMs": 352
+    }
+  ]
+}

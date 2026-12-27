@@ -3,6 +3,8 @@ dist/
 coverage/
 .receipts/
 package-lock.json
+# Immutable JSON bytes checked by scripts/public-ledger.ts.
+apps/dashboard/public/ledger/*.json
 PLAN.md
 AGENTS.md
 eval/golden-prs/holdout/

@@ -107,7 +107,13 @@ async function request(
       provider.request(source, controller.signal),
       timeout,
     ]);
-    if (result.usage !== null && !Usage.safeParse(result.usage).success)
+    if (
+      result.usage !== null &&
+      (!Usage.safeParse(result.usage).success ||
+        (result.usage.output === 0 &&
+          typeof result.text === 'string' &&
+          result.text.length > 0))
+    )
       return {
         text: null,
         error: 'INVALID_RESPONSE',

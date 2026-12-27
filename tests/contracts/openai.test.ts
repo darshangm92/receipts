@@ -29,6 +29,56 @@ const response = {
   },
 };
 const rates = { date: '2026-12-26', model, input: 1, cached: 0.5, output: 2 };
+const zeroOutput = { ...response.usage, output_tokens: 0, total_tokens: 100 };
+
+it.each([
+  ['completed message', 'completed', [message]],
+  ['partial message', 'incomplete', [message]],
+  ['discarded second message', 'completed', [message, message]],
+  [
+    'refusal',
+    'completed',
+    [{ ...message, content: [{ type: 'refusal', refusal: ' ' }] }],
+  ],
+] as const)('rejects zero output for %s', async (_, status, output) => {
+  const { provider } = simulate({
+    ...response,
+    status,
+    output,
+    usage: zeroOutput,
+  });
+  const r = await extract(source, refs, provider, { rates });
+  expect(r.extraction).toMatchObject({
+    usageStatus: 'invalid',
+    estimatedCost: null,
+    usage: null,
+    errors: ['INVALID_RESPONSE'],
+  });
+  expect(r.declarations).toBeNull();
+  expect(await provider.request(source, new AbortController().signal)).toEqual({
+    text: null,
+    usage: null,
+    error: 'INVALID_RESPONSE',
+    invalidUsage: true,
+  });
+});
+
+it('preserves zero output on an empty incomplete response', async () => {
+  const { provider } = simulate({
+    ...response,
+    status: 'incomplete',
+    output: [],
+    usage: zeroOutput,
+  });
+  const r = await extract(source, refs, provider, { rates });
+  expect(r.declarations).toBeNull();
+  expect(r.extraction).toMatchObject({
+    errors: ['INCOMPLETE'],
+    usageStatus: 'reported',
+    usage: { input: 100, cached: 20, output: 0 },
+    estimatedCost: { usd: 0.00009, pricingDate: rates.date },
+  });
+});
 function simulate(raw: unknown) {
   const transport = vi.fn<typeof fetch>(async () => Response.json(raw));
   return { transport, provider: openai(model, key, transport) };

@@ -91,6 +91,19 @@ function decode(raw: unknown, model: string): ProviderResult {
   if (!account.success) return { ...invalid, invalidUsage: true };
   const tokens = account.data.usage ?? null;
   const parsed = Envelope.safeParse(raw);
+  // Check before status handling drops partial or refused content. A malformed
+  // output envelope cannot establish that the provider returned no content.
+  if (
+    tokens?.output === 0 &&
+    (!parsed.success ||
+      parsed.data.output.some((message) =>
+        message.content.some(
+          (part) =>
+            (part.type === 'refusal' ? part.refusal : part.text).length > 0,
+        ),
+      ))
+  )
+    return { ...invalid, invalidUsage: true };
   if (!parsed.success) return { ...invalid, usage: tokens };
   const data = parsed.data;
   if (data.status === 'incomplete')

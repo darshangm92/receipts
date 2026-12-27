@@ -107,3 +107,7 @@ Codex (GPT-6 family, effort unavailable) completed builder self-review. The [P8 
 The original and corrective P7 manifests remain intact. P8 adds the reviewed root dependency lock and a separate installation check in the local fixture reader. The original comparison lock bytes remain pinned. Historical benchmark reproduction uses `030f49e7bfd39528cad0958f845a72dc584b1bfe`. P5-M03 remains an accepted offline risk.
 
 Next is independent P8 review and owner acceptance. Hosted verification, deployment and submission remain outstanding. The owner's modified `.gitignore` and untracked review documents remain outside the implementation commit.
+
+## P5-M03 builder correction
+
+Isolated from main at `ac1a88bbee52cdde2b6f9af652972bb736be5182`. Both boundaries reject nonempty output with zero tokens. Focused red 7/8 failed, green 8/8 passed. Guarded extraction 102/102 and aggregate 423/423 passed. Independent re-review and owner decision are pending. Resolve the exact correction with `git log -1 --diff-filter=A --format=%H -- evidence/phases/05-m03.md`. [Evidence and freeze comparison](evidence/phases/05-m03.md).

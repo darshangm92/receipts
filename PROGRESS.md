@@ -1,6 +1,6 @@
 # Progress
 
-**Current checkpoint.** The owner accepted the [corrected P7 benchmark](evidence/phases/07-corrections.md). The [P6-M01 correction](evidence/phases/06-corrections.md) awaits independent corrective re-review. P6 acceptance and joint local sign-off remain pending. P8 is not authorized.
+**Current checkpoint.** The owner accepted P6 and approved [joint P6/P7 local sign-off](evidence/phases/06-corrections.md#independent-corrective-review-and-owner-sign-off). P6-M01 is resolved. The [accepted P7 benchmark](evidence/phases/07-corrections.md) remains intact. P8 is not authorized.
 
 **Earlier acceptance checkpoint.** The owner accepted P4 and P5 after independent re-review. P5-M03 remains open with accepted risk for offline work. Resolve and retest it before enabling paid live extraction. See [P4 and P5 acceptance](#p4-and-p5-acceptance).
 
@@ -89,3 +89,11 @@ Builder self-review by Codex (GPT-6 family, effort unavailable) found 18/27 focu
 P5-M03 remains open with owner-accepted risk for offline work only. P9 hosted Linux and GitHub verification remain pending. Next is independent P6-M01 corrective re-review followed by owner authorization for joint local sign-off.
 
 Verified local corrective implementation `1e2f4413f39933c3f1f4b783d3c64a9b5ef69df4`. Review the changes from `39ec6b2b9f9195dd840fecd0dc3c3e0c48586fab` through this implementation.
+
+## Joint P6/P7 local sign-off
+
+The owner accepted P6 with correction `1e2f4413f39933c3f1f4b783d3c64a9b5ef69df4` and confirmed joint local sign-off with P7 at `030f49e7bfd39528cad0958f845a72dc584b1bfe`. Independent corrective review passed through documentation checkpoint `d8027ba2e91be891d4aac83603754e711076ff69`. The review reproduced the original publication defect, verified zero writes from malformed archives after correction and confirmed 365/365 aggregate tests across 23 files.
+
+Both historical freezes remain unchanged. The authorized archive reader correction is the only new difference. Use the accepted P7 revision for historical reproduction. A new freeze for the corrected source requires separate authorization.
+
+P5-M03 remains open with owner-accepted risk for offline work only. P9 hosted Linux and GitHub verification remain outstanding. Await separate owner authorization before starting P8.

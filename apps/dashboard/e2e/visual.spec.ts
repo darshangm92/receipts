@@ -35,7 +35,7 @@ for (const [name, width, height] of [
     await page.setViewportSize({ width, height });
     await page.goto('./');
     await expect(
-      page.getByRole('link', { name: 'Inspect 10-unit claim' }),
+      page.getByRole('link', { name: 'Inspect local 10-unit claim' }),
     ).toBeVisible();
     await check(page, name + '-quote');
     await page.getByRole('link', { name: 'Receipt history' }).click();
@@ -61,7 +61,7 @@ for (const [name, width, height] of [
 test('keyboard-only evidence journey and visible focus', async ({ page }) => {
   await page.goto('./');
   await expect(
-    page.getByRole('link', { name: 'Inspect 10-unit claim' }),
+    page.getByRole('link', { name: 'Inspect local 10-unit claim' }),
   ).toBeVisible();
   const keyboard = page.keyboard;
   for (let i = 0; i < 8; i++) await keyboard.press('Tab');
@@ -70,7 +70,7 @@ test('keyboard-only evidence journey and visible focus', async ({ page }) => {
   await keyboard.press('ControlOrMeta+a');
   await keyboard.type('11');
   for (let i = 0; i < 5; i++) await keyboard.press('Tab');
-  const link = page.getByRole('link', { name: 'Inspect 11-unit claim' });
+  const link = page.getByRole('link', { name: 'Inspect hosted 11-unit claim' });
   await expect(link).toBeFocused();
   await expect(link).toHaveCSS('outline-style', 'solid');
   await check(page, 'keyboard-focus');
@@ -80,7 +80,7 @@ test('keyboard-only evidence journey and visible focus', async ({ page }) => {
   for (let i = 0; i < 3; i++) await keyboard.press('Tab');
   await expect(page.getByText('Source and reproduction')).toBeFocused();
   await keyboard.press('Enter');
-  await expect(page.getByText('npm run demo -- already-green')).toBeVisible();
+  await expect(page.getByText('Download receipt JSON')).toBeVisible();
 });
 
 test('unknown receipt recovery', async ({ page }) => {
@@ -100,10 +100,10 @@ test('200% text enlargement and long evidence references', async ({ page }) => {
   await page.addStyleTag({ content: ':root { font-size: 200%; }' });
   await expect(page.locator('html')).toHaveCSS('font-size', '32px');
   await expect(
-    page.getByRole('link', { name: 'Inspect 10-unit claim' }),
+    page.getByRole('link', { name: 'Inspect local 10-unit claim' }),
   ).toBeVisible();
   await check(page, 'enlarged-quote');
-  await page.getByRole('link', { name: 'Inspect 10-unit claim' }).click();
+  await page.getByRole('link', { name: 'Inspect local 10-unit claim' }).click();
   await page.getByText('Source and reproduction').click();
   await check(page, 'enlarged-trace');
 });

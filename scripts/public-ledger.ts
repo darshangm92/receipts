@@ -140,6 +140,23 @@ export function projection() {
     measured('boundary'),
     measured('already-green'),
     synthetic(),
+    ...(['boundary', 'already-green'] as const).map((scenario) => {
+      const dir = 'evidence/release/' + scenario + '/';
+      const row = record.parse(
+        JSON.parse(readFileSync(dir + 'projection.json', 'utf8')),
+      );
+      if (
+        row.source !== 'hosted' ||
+        row.id !== 'hosted-' + scenario ||
+        row.attempt !== 2
+      )
+        throw new Error('HOSTED_PROJECTION');
+      const receipt = readFileSync(dir + 'attempt-2.json');
+      if (digest(receipt) !== row.originalDigest)
+        throw new Error('HOSTED_RECEIPT_DRIFT');
+      files.set(row.originalDigest + '.receipt.json', receipt);
+      return row;
+    }),
   ].map((receipt) => {
     if (receipt.source === 'local') {
       const bytes = readFileSync(
@@ -177,5 +194,7 @@ if (isEntry(import.meta)) {
         writeFileSync(folder + '/' + name, bytes, { flag: 'wx' });
   }
   verifyLedger();
-  console.log('Verified three reviewed records and the static index.');
+  console.log(
+    'Verified five reviewed records, hosted evidence and the static index.',
+  );
 }

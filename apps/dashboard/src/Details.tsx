@@ -131,6 +131,42 @@ function Trace({ receipt: r, claim: c }: { receipt: Receipt; claim: Claim }) {
             </dd>
             <dt>Artifact SHA-256</dt>
             <dd>{r.artifactDigest}</dd>
+            <dt>Hosted evidence</dt>
+            <dd>
+              <a
+                href={
+                  'https://github.com/darshangm92/receipts/actions/runs/' +
+                  r.run +
+                  '/attempts/' +
+                  r.attempt
+                }
+              >
+                Workflow attempt
+              </a>
+              {' · '}
+              <a
+                href={
+                  'https://github.com/darshangm92/receipts/blob/' +
+                  r.revisions.head +
+                  '/fixtures/mini-cpq/' +
+                  c.location.replace(':', '#L')
+                }
+              >
+                Test at PR head
+              </a>
+              {' · '}
+              <a
+                href={
+                  import.meta.env.BASE_URL +
+                  'ledger/' +
+                  r.originalDigest +
+                  '.receipt.json'
+                }
+                download
+              >
+                Download receipt JSON
+              </a>
+            </dd>
           </>
         )}
         {r.source !== 'synthetic' && (

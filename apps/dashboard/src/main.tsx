@@ -55,7 +55,8 @@ function Evidence({ data, quantity }: { data: State; quantity: number }) {
             })}
           </div>
           <a className="action" href={link(receipt, claim)}>
-            Inspect {quantity}-unit claim <span aria-hidden="true">→</span>
+            Inspect {receipt.source} {quantity}-unit claim{' '}
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       ))}

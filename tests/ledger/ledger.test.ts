@@ -40,7 +40,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('reviewed publication', () => {
   it('replays and compares every public byte, including selected test sources', () => {
     verifyLedger();
-    expect(projection().size).toBe(6);
+    expect(projection().size).toBe(10);
     expect(
       manifest.records.map((e) => digest(readFileSync(folder + e.path))),
     ).toEqual(manifest.records.map((e) => e.digest));
@@ -48,8 +48,12 @@ describe('reviewed publication', () => {
       'local',
       'local',
       'synthetic',
+      'hosted',
+      'hosted',
     ]);
     expect(records.flatMap((r) => r.claims).map((c) => c.verdict)).toEqual([
+      'Proven',
+      'Contradicted',
       'Proven',
       'Contradicted',
       'Proven',
@@ -71,11 +75,11 @@ describe('reviewed publication', () => {
   });
   it('keeps receipt, claim and case counts distinct', () => {
     const rows = filter(records, '', '', '');
-    expect(rows).toHaveLength(4);
-    expect(new Set(rows.map((row) => row.receipt.id)).size).toBe(3);
-    expect(new Set(rows.map((row) => row.claim.caseId)).size).toBe(4);
-    expect(filter(records, '', '', 'Proven')).toHaveLength(2);
-    expect(filter(records, '', '', 'Contradicted')).toHaveLength(2);
+    expect(rows).toHaveLength(6);
+    expect(new Set(rows.map((row) => row.receipt.id)).size).toBe(5);
+    expect(new Set(rows.map((row) => row.claim.caseId)).size).toBe(6);
+    expect(filter(records, '', '', 'Proven')).toHaveLength(3);
+    expect(filter(records, '', '', 'Contradicted')).toHaveLength(3);
     expect(filter(records, '', '', 'Weak')).toHaveLength(0);
     expect(filter(records, '', '', 'Unproven')).toHaveLength(0);
     expect(
@@ -84,13 +88,18 @@ describe('reviewed publication', () => {
       ),
     ).toEqual(['mixed-2']);
     expect(filter(records, 'ten', 'local', 'Contradicted')).toEqual([]);
-    expect(filter(records, '', 'hosted', '')).toEqual([]);
+    expect(filter(records, '', 'hosted', '').map((r) => r.receipt.id)).toEqual([
+      'hosted-boundary',
+      'hosted-already-green',
+    ]);
     expect(matches(records, 9)).toEqual([]);
     expect(matches(records, 10).map((row) => row.claim.id)).toEqual([
       'boundary-1',
+      'claim-1',
     ]);
     expect(matches(records, 11).map((row) => row.claim.id)).toEqual([
       'already-green-1',
+      'claim-1',
     ]);
   });
 });
@@ -155,7 +164,10 @@ describe('strict contracts', () => {
 describe('bounded loader', () => {
   it('loads only indexed objects under the supplied root', async () => {
     const fetch = serve();
-    expect(await request()).toEqual(records);
+    expect(await request()).toEqual([
+      ...records.slice(3),
+      ...records.slice(0, 3),
+    ]);
     expect(fetch.mock.calls.map(([url]) => url.href)).toEqual(
       ['index.json', ...manifest.records.map((e) => e.path)].map(
         (path) => root.href + path,

@@ -5,6 +5,8 @@ coverage/
 package-lock.json
 # Immutable JSON bytes checked by scripts/public-ledger.ts.
 apps/dashboard/public/ledger/*.json
+evidence/release/*/attempt-*.json
+evidence/release/*/projection.json
 PLAN.md
 AGENTS.md
 eval/golden-prs/holdout/

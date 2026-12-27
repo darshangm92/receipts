@@ -2,6 +2,7 @@ import { z } from 'zod';
 import {
   Decision,
   hash,
+  sha,
   Revisions,
   target,
 } from '../../../packages/core/src/contracts/records.ts';
@@ -24,10 +25,10 @@ export const labels = {
   hosted: 'Hosted workflow',
 };
 export const verdicts = Decision.shape.verdict;
-// Bind nonempty indexes to the reviewed build, even if both a record and
+// Bind every index to the reviewed build, even if both a record and
 // its digest are replaced on the static host.
 export const reviewedIndex =
-  '06f6933d125340e33b76b5225f7c3ae42db733c2815ecd2328300cfecc1dc74e';
+  '65564f4f1c673aae2858803ba6b48f298c9f9cc9b8a683a3e394a4bacc061c44';
 const entry = z
   .strictObject({
     id,
@@ -55,7 +56,10 @@ const observation = z.strictObject({
 const claim = z
   .strictObject({
     id,
-    excerpt: plain,
+    excerpt: z
+      .string()
+      .regex(/^[a-zA-Z0-9 ,.'()/-]+$/)
+      .max(220),
     rule: id,
     ruleVersion: z.string().regex(/^\d{1,4}\.\d{1,4}\.\d{1,4}$/),
     verdict: verdicts,
@@ -126,7 +130,9 @@ export const record = z
       run: z.int().positive(),
       attempt,
       pr: z.int().positive(),
-      revisions: Revisions,
+      revisions: z
+        .strictObject({ baseTip: sha, head: sha, mergeBase: sha })
+        .refine((r) => r.head !== r.mergeBase && r.head !== r.baseTip),
       artifactDigest: hash,
     }),
   ])

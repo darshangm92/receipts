@@ -27,7 +27,7 @@ for (const [units, id, caseId, verdict, base, head, reason] of [
       page.getByRole('status', { name: 'Quote total' }),
     ).toContainText(head);
     await page
-      .getByRole('link', { name: 'Inspect ' + units + '-unit claim' })
+      .getByRole('link', { name: 'Inspect local ' + units + '-unit claim' })
       .click();
     await expect(page).toHaveURL(
       new RegExp('/receipts/#/receipts/' + id + '/' + id + '-1$'),
@@ -87,7 +87,7 @@ test('history, combined filters and exact synthetic claim', async ({
 }) => {
   await page.goto('./#/receipts');
   await expect(page.getByRole('status')).toHaveText(
-    'Matching claims · 4 Receipts · 3',
+    'Matching claims · 6 Receipts · 5',
   );
   await page.getByLabel('Provenance').selectOption('synthetic');
   await page.getByLabel('Verdict').selectOption('Contradicted');

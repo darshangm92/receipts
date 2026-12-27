@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "policy": {
+    "repository": "darshangm92/receipts",
+    "id": 1513962160,
+    "branch": "receipts-demo-base",
+    "reportBranch": "main",
+    "evaluator": "0c685272067616582d6e94cd63a9a1cf506b490a",
+    "image": "152aceace5c03e2597988763165ee33e3fd3633636db0fc983cd2e126b02cfde"
+  },
+  "demos": [
+    {
+      "scenario": "boundary",
+      "attempts": [
+        {
+          "identity": {
+            "version": 1,
+            "repository": 1513962160,
+            "pr": 1,
+            "run": 52143561977,
+            "attempt": 1,
+            "workflow": 470570708,
+            "base": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+            "head": "902aecf2542b5e76bad4782989901b1163f80978",
+            "mergeBase": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+            "source": "72fa7c8f0049e107033a606a983783c3eb876c3907425366d4f596ccdc729a81",
+            "evaluator": "0c685272067616582d6e94cd63a9a1cf506b490a",
+            "image": "152aceace5c03e2597988763165ee33e3fd3633636db0fc983cd2e126b02cfde"
+          },
+          "artifact": 17989411929,
+          "zipDigest": "c89df6f088b131fa66b0ce375067d08d23d1d251e44231e0ae2a1af51b558254",
+          "receiptDigest": "067cea281208ecde892fa3ea5e2f600621fb867dcf80abdc54ba1e613904149b",
+          "comment": 8125988036
+        },
+        {
+          "identity": {
+            "version": 1,
+            "repository": 1513962160,
+            "pr": 1,
+            "run": 52143561977,
+            "attempt": 2,
+            "workflow": 470570708,
+            "base": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+            "head": "902aecf2542b5e76bad4782989901b1163f80978",
+            "mergeBase": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+            "source": "72fa7c8f0049e107033a606a983783c3eb876c3907425366d4f596ccdc729a81",
+            "evaluator": "0c685272067616582d6e94cd63a9a1cf506b490a",
+            "image": "152aceace5c03e2597988763165ee33e3fd3633636db0fc983cd2e126b02cfde"
+          },
+          "artifact": 17988793808,
+          "zipDigest": "1a2f6a240a8ecab8a1275ddc2c2fda5c04df4d94bb48b9cdb0197ffcae9c83cd",
+          "receiptDigest": "cd622af9cbf70edd916ae6ba396c0f3a9f19897c1c799788b0a8956fbf281c2a",
+          "comment": 8125988036
+        }
+      ]
+    },
+    {
+      "scenario": "already-green",
+      "attempts": [
+        {
+          "identity": {
+            "version": 1,
+            "repository": 1513962160,
+            "pr": 2,
+            "run": 52143566731,
+            "attempt": 1,
+            "workflow": 470570708,
+            "base": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+            "head": "3fa1bbe4baa5b3d3744fb75855c7aa2ff648fce7",
+            "mergeBase": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+            "source": "bc00d412ed076fb1a9ae5f21f4c52ebd8bd047b7e148d0b6b2808d290bc36260",
+            "evaluator": "0c685272067616582d6e94cd63a9a1cf506b490a",
+            "image": "152aceace5c03e2597988763165ee33e3fd3633636db0fc983cd2e126b02cfde"
+          },
+          "artifact": 17989870585,
+          "zipDigest": "2903fb688f2ee2eed4dd2f42fabb05b8aaecdc0812e365c8ce8f98a12a769c55",
+          "receiptDigest": "434851615765db40885003aa2731174bc3cbe02fd9aade80b413f35e689eca23",
+          "comment": 8125989226
+        },
+        {
+          "identity": {
+            "version": 1,
+            "repository": 1513962160,
+            "pr": 2,
+            "run": 52143566731,
+            "attempt": 2,
+            "workflow": 470570708,
+            "base": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+            "head": "3fa1bbe4baa5b3d3744fb75855c7aa2ff648fce7",
+            "mergeBase": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+            "source": "bc00d412ed076fb1a9ae5f21f4c52ebd8bd047b7e148d0b6b2808d290bc36260",
+            "evaluator": "0c685272067616582d6e94cd63a9a1cf506b490a",
+            "image": "152aceace5c03e2597988763165ee33e3fd3633636db0fc983cd2e126b02cfde"
+          },
+          "artifact": 17989344787,
+          "zipDigest": "e1646348049968d18a7239802e1245756785803b51369e56bdfd5818130e12d8",
+          "receiptDigest": "fb881364f859d56b32bb059efbbeb4d3251f773a17e7bca6197323510b28a63e",
+          "comment": 8125989226
+        }
+      ]
+    }
+  ]
+}

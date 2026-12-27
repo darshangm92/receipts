@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "hosted-already-green",
+  "originalDigest": "fb881364f859d56b32bb059efbbeb4d3251f773a17e7bca6197323510b28a63e",
+  "claims": [
+    {
+      "id": "claim-1",
+      "excerpt": "Test already-green/already-green detects the old defect for quantityTotal(11) with expected 99000.",
+      "rule": "detection",
+      "ruleVersion": "1.0.0",
+      "verdict": "Contradicted",
+      "reason": "base-already-green",
+      "nextAction": "Investigate the counterexample.",
+      "status": "completed",
+      "caseId": "already-green/already-green",
+      "target": "src/pricing.ts#quantityTotal",
+      "quantity": 11,
+      "expected": 99000,
+      "location": "scenarios/already-green.test.ts:5",
+      "evidenceIds": [
+        "already-green/already-green/base-1",
+        "already-green/already-green/base-2",
+        "already-green/already-green/head-1",
+        "already-green/already-green/head-2"
+      ],
+      "observations": [
+        {
+          "id": "already-green/already-green/base-1",
+          "side": "base",
+          "attempt": 1,
+          "actual": 99000,
+          "outcome": "pass"
+        },
+        {
+          "id": "already-green/already-green/base-2",
+          "side": "base",
+          "attempt": 2,
+          "actual": 99000,
+          "outcome": "pass"
+        },
+        {
+          "id": "already-green/already-green/head-1",
+          "side": "head",
+          "attempt": 1,
+          "actual": 99000,
+          "outcome": "pass"
+        },
+        {
+          "id": "already-green/already-green/head-2",
+          "side": "head",
+          "attempt": 2,
+          "actual": 99000,
+          "outcome": "pass"
+        }
+      ]
+    }
+  ],
+  "coverage": "not run",
+  "mutation": "not run",
+  "source": "hosted",
+  "run": 52143566731,
+  "attempt": 2,
+  "pr": 2,
+  "revisions": {
+    "baseTip": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+    "head": "3fa1bbe4baa5b3d3744fb75855c7aa2ff648fce7",
+    "mergeBase": "8e51b482c8612ac851e7c43b7691a2721fc32a71"
+  },
+  "artifactDigest": "e1646348049968d18a7239802e1245756785803b51369e56bdfd5818130e12d8"
+}

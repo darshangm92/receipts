@@ -44,7 +44,7 @@ test('invalid input clears stale amounts and reset restores the evidence link', 
   await page.getByRole('button', { name: 'Reset' }).click();
   await expect(input).toHaveValue('10');
   await expect(
-    page.getByRole('link', { name: 'Inspect 10-unit claim' }),
+    page.getByRole('link', { name: 'Inspect local 10-unit claim' }),
   ).toBeVisible();
 });
 test('bundle requires both selections', async ({ page }) => {

@@ -9,7 +9,7 @@ const files = readdirSync(output, {
 }).filter((e) => e.isFile());
 const assets = files.filter((f) => f.parentPath.endsWith('assets'));
 if (
-  files.length !== 10 ||
+  files.length !== 15 ||
   assets.length !== 2 ||
   !assets.every((f) => /^index-[\w-]+\.(js|css)$/.test(f.name))
 )

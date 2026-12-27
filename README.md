@@ -2,13 +2,13 @@
 
 AI agents say the tests pass. Receipts makes them show it.
 
-Receipts is a regression-first GitHub Action project that will evaluate whether
+Receipts is a regression-first GitHub Action project that evaluates whether
 pull request claims are supported by reproducible test evidence. The initial
 target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
 
 ## Current development
 
-P8 connects the quote calculator to the local receipt ledger. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
+The quote calculator links to local and hosted receipts. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
 for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and
 [PROGRESS.md](PROGRESS.md) for verified progress.
 
@@ -16,7 +16,7 @@ for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and
 
 After `npm ci`, run `npm run dev:cpq` for the calculator at http://127.0.0.1:5173/ or `npm run dev:dashboard` for history at http://127.0.0.1:5174/. Both entry points share navigation. Select 10 or 11 units and inspect the linked claim. Open **Source and reproduction** for the selected Vitest source, observations, historical rule and CLI command. The calculator uses the fixture functions and looks up saved evidence. Nine units have no recorded regression receipt.
 
-The ledger includes two measured local demonstrations and one synthetic example with stipulated head outcomes. Search by claim, case or quantity and combine provenance and verdict filters. Counts reflect matching claims and distinct receipts. The public index and digest-named records are checked against the reviewed P3/P4 originals at build time. The browser validates each record and its digest before displaying stored decisions. An invalid record blocks the ledger until recovery.
+The ledger includes two hosted PRs, two measured local demonstrations and one synthetic example with stipulated head outcomes. Search by claim, case or quantity and combine provenance and verdict filters. Counts reflect matching claims and distinct receipts. The public index and digest-named records are checked against the reviewed P3/P4 and P9 originals at build time. The browser validates each record and its digest before displaying stored decisions. An invalid record blocks the ledger until recovery.
 
 ```sh
 npx --no-install playwright install chromium
@@ -25,7 +25,7 @@ npm run test:ledger
 npm run test:e2e
 ```
 
-Playwright serves `apps/dashboard/dist` at `/receipts/` and checks refresh-safe fragment links such as `/receipts/#/receipts/boundary/boundary-1`. The manual Pages workflow checks the build on protected main. See the [local browser evidence](evidence/phases/08-dashboard.md).
+Playwright serves `apps/dashboard/dist` at `/receipts/` and checks refresh-safe fragment links such as `/receipts/#/receipts/boundary/boundary-1`. The manual Pages workflow builds and deploys a selected protected-main commit. See the [local browser evidence](evidence/phases/08-dashboard.md).
 
 ## GitHub Action
 

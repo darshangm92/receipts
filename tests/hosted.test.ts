@@ -34,6 +34,12 @@ it('captures the current owned advisory and reassesses its downloadable fixture 
   });
   expect(f.writes).toHaveLength(before);
   await expect(
+    checkAttempt(f.api, f.p, 'boundary', measured, {
+      bytes,
+      log: 'unverified upload',
+    }),
+  ).rejects.toThrow('ORIGINAL_UPLOAD');
+  await expect(
     checkAttempt(f.api, f.p, 'already-green', measured),
   ).rejects.toThrow('DEMO_FIXTURE');
   await expect(

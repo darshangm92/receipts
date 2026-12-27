@@ -2,11 +2,11 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
 import { chromium, expect } from '@playwright/test';
 import { z } from 'zod';
-import { integer, github } from '../packages/action/src/github.ts';
+import { integer } from '../packages/action/src/github.ts';
 import { requireCheck, digest } from '../packages/action/src/archive.ts';
 import { sha } from '../packages/core/src/contracts/records.ts';
 import { index, record, reviewedIndex } from '../apps/dashboard/src/ledger.ts';
-import { approvedRepository, hosted, reviewedJson } from './hosted.ts';
+import { approvedRepository, hosted, readApi, reviewedJson } from './hosted.ts';
 import { isEntry } from './entry.ts';
 
 export function pagesUrl(repository: string) {
@@ -26,9 +26,7 @@ export async function verifyPages() {
     'APPROVED_REPOSITORY',
   );
   const url = pagesUrl(m.policy.repository);
-  const token = process.env.GH_TOKEN;
-  requireCheck(token, 'READ_TOKEN_REQUIRED');
-  const api = github(m.policy.repository, token);
+  const api = readApi(m.policy.repository);
   const deployment = z
     .object({ id: integer, sha, environment: z.literal('github-pages') })
     .parse(await api.read('deployments/' + deploy.id));
@@ -78,7 +76,7 @@ export async function verifyPages() {
         claim.quantity === (d.scenario === 'boundary' ? 10 : 11),
       'HOSTED_LEDGER_CLAIM',
     );
-    return { route: '#/receipts/' + row.id + '/' + claim.id, claim };
+    return { route: '#/receipts/' + row.id + '/' + claim.id, claim, row };
   });
   for (const entry of readdirSync(root, {
     recursive: true,
@@ -120,7 +118,7 @@ export async function verifyPages() {
     await expect(
       page.getByRole('heading', { name: 'Quote calculator' }),
     ).toBeVisible();
-    for (const { route, claim } of links) {
+    for (const { route, claim, row } of links) {
       await page.goto(url + route);
       for (let pass = 0; pass < 2; pass++) {
         if (pass) await page.reload();
@@ -132,9 +130,33 @@ export async function verifyPages() {
         ).toBeVisible();
         await expect(page.getByRole('table')).toBeVisible();
         await expect(
-          page.getByText(claim.verdict, { exact: true }),
+          page.locator('.badge').filter({ hasText: claim.verdict }),
         ).toBeVisible();
       }
+      await page.getByText('Source and reproduction', { exact: true }).click();
+      const source =
+        'https://github.com/' +
+        m.policy.repository +
+        '/blob/' +
+        row.revisions.head +
+        '/fixtures/mini-cpq/' +
+        claim.location.replace(':', '#L');
+      await expect(
+        page.getByRole('link', { name: 'Test at PR head' }),
+      ).toHaveAttribute('href', source);
+      const res = await fetch(source, {
+        redirect: 'error',
+        credentials: 'omit',
+        signal: AbortSignal.timeout(15000),
+      });
+      await res.body?.cancel();
+      requireCheck(res.ok, 'PUBLIC_SOURCE_LINK');
+      await expect(
+        page.getByRole('link', { name: 'Download receipt JSON' }),
+      ).toHaveAttribute(
+        'href',
+        '/receipts/ledger/' + row.originalDigest + '.receipt.json',
+      );
     }
     console.log(
       'Public Pages bytes and both signed-out deep links verified at',

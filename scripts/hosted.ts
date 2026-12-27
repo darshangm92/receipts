@@ -1,10 +1,10 @@
 import { readFileSync, lstatSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { allocate } from './scratch.ts';
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import {
-  github,
   integer,
   Pr,
   repo,
@@ -22,11 +22,13 @@ import { Policy, reassess, validate } from '../packages/action/src/report.ts';
 import {
   Identity,
   sourceHash,
+  declarations,
   snapshot,
   workflowPath,
 } from '../packages/action/src/snapshot.ts';
 import { hash, sha } from '../packages/core/src/contracts/records.ts';
 import { pins } from '../packages/core/src/evidence/profile.ts';
+import { record as ledgerRecord } from '../apps/dashboard/src/ledger.ts';
 import { isEntry } from './entry.ts';
 
 const attempt = z.strictObject({
@@ -87,6 +89,42 @@ export function approvedRepository() {
   return slug.parse(process.env.RECEIPTS_APPROVED_REPOSITORY);
 }
 
+export function readApi(repository: string): Api {
+  requireCheck(repository === approvedRepository(), 'APPROVED_REPOSITORY');
+  function get(path: string, maxBuffer: number) {
+    requireCheck(
+      /^[A-Za-z0-9_/?=&.-]+$/.test(path) && !path.split('/').includes('..'),
+      'API_PATH',
+    );
+    return execFileSync(
+      'gh',
+      [
+        'api',
+        '--hostname',
+        'github.com',
+        '--method',
+        'GET',
+        'repos/' + repository + '/' + path,
+      ],
+      { maxBuffer, timeout: 30000, windowsHide: true },
+    );
+  }
+  return {
+    async read(path) {
+      return JSON.parse(get(path, 4 * limit).toString('utf8'));
+    },
+    async archive(id) {
+      return get(
+        'actions/artifacts/' + integer.parse(id) + '/zip',
+        limit + 1024,
+      );
+    },
+    async write() {
+      throw new Error('READ_ONLY');
+    },
+  };
+}
+
 const ref = z.object({ sha, repo: z.object({ id: integer }) });
 const historicalRun = z.object({
   id: integer,
@@ -123,6 +161,7 @@ export async function checkAttempt(
   policy: Policy,
   scenario: 'boundary' | 'already-green',
   record: z.infer<typeof attempt>,
+  firstCapture?: { bytes: Buffer; log: string },
 ) {
   const id = record.identity;
   const run = historicalRun.parse(
@@ -174,22 +213,51 @@ export async function checkAttempt(
     'DEMO_FIXTURE',
   );
   const name = 'receipts-' + id.run + '-' + id.attempt;
-  const a = artifact.parse(
-    await api.read('actions/artifacts/' + record.artifact),
-  );
-  requireCheck(
-    a.id === record.artifact &&
-      a.name === name &&
-      a.digest === 'sha256:' + record.zipDigest &&
-      a.workflow_run.id === id.run &&
-      a.workflow_run.head_sha === id.head &&
-      a.workflow_run.repository_id === policy.id &&
-      a.workflow_run.head_repository_id === policy.id,
-    'ARTIFACT_IDENTITY',
-  );
-  const zip = await api.archive(a.id);
-  requireCheck(zip.length === a.size_in_bytes, 'ARTIFACT_SIZE');
-  const bytes = receiptBytes(zip, record.zipDigest);
+  let bytes: Buffer;
+  if (firstCapture) {
+    requireCheck(id.attempt === 1, 'FIRST_CAPTURE_ONLY');
+    const upload = firstCapture.log
+      .split(/\r?\n/)
+      .filter((line) =>
+        line.startsWith(
+          'evaluate\tRun actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\t',
+        ),
+      );
+    requireCheck(
+      upload.some((line) =>
+        line.endsWith(
+          'SHA256 digest of uploaded artifact zip is ' + record.zipDigest,
+        ),
+      ) &&
+        upload.some((line) =>
+          line.endsWith(
+            'Artifact ' +
+              name +
+              '.zip successfully finalized. Artifact ID ' +
+              record.artifact,
+          ),
+        ),
+      'ORIGINAL_UPLOAD',
+    );
+    bytes = firstCapture.bytes;
+  } else {
+    const a = artifact.parse(
+      await api.read('actions/artifacts/' + record.artifact),
+    );
+    requireCheck(
+      a.id === record.artifact &&
+        a.name === name &&
+        a.digest === 'sha256:' + record.zipDigest &&
+        a.workflow_run.id === id.run &&
+        a.workflow_run.head_sha === id.head &&
+        a.workflow_run.repository_id === policy.id &&
+        a.workflow_run.head_repository_id === policy.id,
+      'ARTIFACT_IDENTITY',
+    );
+    const zip = await api.archive(a.id);
+    requireCheck(zip.length === a.size_in_bytes, 'ARTIFACT_SIZE');
+    bytes = receiptBytes(zip, record.zipDigest);
+  }
   requireCheck(digest(bytes) === record.receiptDigest, 'RECEIPT_DIGEST');
   const payload: unknown = JSON.parse(
     new TextDecoder('utf-8', { fatal: true }).decode(bytes),
@@ -205,6 +273,50 @@ export async function checkAttempt(
   );
   return {
     caseId: data.tests[0].id,
+    projection: ledgerRecord.parse({
+      version: 1,
+      id: 'hosted-' + scenario,
+      source: 'hosted',
+      originalDigest: record.receiptDigest,
+      artifactDigest: record.zipDigest,
+      run: id.run,
+      attempt: id.attempt,
+      pr: id.pr,
+      revisions: { head: id.head, mergeBase: id.mergeBase, baseTip: id.base },
+      ...report.optional,
+      claims: [
+        {
+          id: decision.claimId,
+          excerpt: declarations(pr, data).claims.find(
+            (c) => c.id === decision.claimId,
+          )?.excerpt,
+          rule: decision.rule,
+          ruleVersion: decision.ruleVersion,
+          verdict: decision.verdict,
+          reason: decision.reason,
+          nextAction: decision.nextAction,
+          status: decision.status,
+          caseId: data.tests[0].id,
+          target: data.tests[0].example.target,
+          quantity: data.tests[0].example.args[0],
+          expected: data.tests[0].example.expected,
+          location: data.tests[0].path + ':' + report.checks[0]?.site.line,
+          evidenceIds: decision.evidenceIds,
+          observations: report.evidence
+            .filter((e) => decision.evidenceIds.includes(e.id))
+            .map((e) => {
+              requireCheck(e.event.kind === 'assertion', 'HOSTED_ASSERTION');
+              return {
+                id: e.id,
+                side: e.side,
+                attempt: e.attempt,
+                actual: e.event.actual,
+                outcome: e.event.outcome,
+              };
+            }),
+        },
+      ],
+    }),
     verdict: decision.verdict,
     run: id.run,
     attempt: id.attempt,
@@ -217,12 +329,70 @@ export async function verifyHosted() {
     m.policy.repository === approvedRepository(),
     'APPROVED_REPOSITORY',
   );
-  const token = process.env.GH_TOKEN;
-  requireCheck(token, 'READ_TOKEN_REQUIRED');
-  const api = github(m.policy.repository, token);
+  const api = readApi(m.policy.repository);
   for (const d of m.demos) {
-    for (const t of d.attempts)
-      console.log(await checkAttempt(api, m.policy, d.scenario, t));
+    for (const t of d.attempts) {
+      const archived = readFileSync(
+        'evidence/release/' +
+          d.scenario +
+          '/attempt-' +
+          t.identity.attempt +
+          '.json',
+      );
+      const firstCapture =
+        t.identity.attempt === 1
+          ? {
+              bytes: archived,
+              log: execFileSync(
+                'gh',
+                [
+                  'run',
+                  'view',
+                  String(t.identity.run),
+                  '--attempt',
+                  '1',
+                  '--repo',
+                  m.policy.repository,
+                  '--log',
+                ],
+                {
+                  encoding: 'utf8',
+                  timeout: 60000,
+                  maxBuffer: 4 * limit,
+                  windowsHide: true,
+                },
+              ),
+            }
+          : undefined;
+      const { projection, ...summary } = await checkAttempt(
+        api,
+        m.policy,
+        d.scenario,
+        t,
+        firstCapture,
+      );
+      requireCheck(
+        digest(
+          readFileSync(
+            'evidence/release/' +
+              d.scenario +
+              '/attempt-' +
+              t.identity.attempt +
+              '.json',
+          ),
+        ) === t.receiptDigest,
+        'ARCHIVED_RECEIPT_DRIFT',
+      );
+      if (t.identity.attempt === 2)
+        requireCheck(
+          isDeepStrictEqual(
+            projection,
+            reviewedJson('evidence/release/' + d.scenario + '/projection.json'),
+          ),
+          'PROJECTION_DRIFT',
+        );
+      console.log(summary);
+    }
     const { comment, identity: id } = d.attempts[1];
     const c = z
       .object({
@@ -329,11 +499,11 @@ if (isEntry(import.meta)) {
       reviewedJson('evidence/release/policy.json'),
     );
     requireCheck(
-      policy.repository === approvedRepository() && process.env.GH_TOKEN,
+      policy.repository === approvedRepository(),
       'APPROVED_READ_ACCESS',
     );
     const { measured, observation, bytes } = await captureAttempt(
-      github(policy.repository, process.env.GH_TOKEN),
+      readApi(policy.repository),
       policy,
       scenario,
       run,

@@ -40,6 +40,7 @@ export async function main(env: NodeJS.ProcessEnv) {
     repository: env.GITHUB_REPOSITORY,
     id: Number(env.GITHUB_REPOSITORY_ID),
     branch: env.RECEIPTS_BASE,
+    reportBranch: env.RECEIPTS_REPORT_BRANCH,
     evaluator: env.RECEIPTS_EVALUATOR,
     image: env.RECEIPTS_IMAGE,
   });
@@ -86,7 +87,7 @@ export async function main(env: NodeJS.ProcessEnv) {
   } else {
     requireCheck(
       env.GITHUB_EVENT_NAME === 'workflow_run' &&
-        env.GITHUB_REF === 'refs/heads/' + p.branch,
+        env.GITHUB_REF === 'refs/heads/' + (p.reportBranch ?? p.branch),
       'REPORT_EVENT',
     );
     const data = z

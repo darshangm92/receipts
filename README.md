@@ -126,3 +126,7 @@ The optional OpenAI adapter requires a caller-supplied transport, pinned model a
 The repository disables npm's update notifier. After building with the existing installation, run `node scripts/check-extraction-offline.mjs` on Windows to repeat the cold-cache check. It runs the documented extraction tests, mock and replay with fresh disposable caches and verifies source and compiled output. Positive controls exercise the Node network guard before the measurements.
 
 For reported zero output tokens, the adapter and shared provider boundary reject nonempty returned text and withhold the estimate. An empty incomplete response can still account for input tokens. [Offline regression and historical reproduction](evidence/phases/05-m03.md).
+
+## Verify the hosted demonstrations
+
+Run `npm run verify:hosted` and `npm run verify:pages` with the approved repository, reviewed attempt and deployment records, and read-only credentials. Missing evidence fails the checks. Rerun capture and signed-out checks are described in the [hosted verification record](evidence/release/hosted-verification.md).

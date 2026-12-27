@@ -5,7 +5,8 @@ on:
     types: [completed]
 permissions: {}
 env:
-  RECEIPTS_BASE: main
+  RECEIPTS_BASE: ${{ vars.RECEIPTS_BASE || 'main' }}
+  RECEIPTS_REPORT_BRANCH: main
   RECEIPTS_EVALUATOR: ${{ vars.RECEIPTS_EVALUATOR }}
   RECEIPTS_IMAGE: ${{ vars.RECEIPTS_IMAGE }}
 concurrency:

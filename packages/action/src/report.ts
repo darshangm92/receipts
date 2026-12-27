@@ -22,6 +22,10 @@ export const Policy = z.object({
   repository: slug,
   id: integer,
   branch: z.string().regex(/^[a-zA-Z0-9_-]{1,100}$/),
+  reportBranch: z
+    .string()
+    .regex(/^[a-zA-Z0-9_-]{1,100}$/)
+    .optional(),
   evaluator: sha,
   image: hash,
 });
@@ -74,7 +78,12 @@ export async function context(api: Api, policy: Policy, trigger: Trigger) {
   const trusted = z
     .object({ sha, type: z.literal('file') })
     .parse(
-      await api.read('contents/' + workflowPath + '?ref=' + policy.branch),
+      await api.read(
+        'contents/' +
+          workflowPath +
+          '?ref=' +
+          (policy.reportBranch ?? policy.branch),
+      ),
     );
   const [link] = run.pull_requests;
   const pr = Pr.parse(await api.read('pulls/' + link.number));

@@ -1,21 +1,22 @@
 name: Receipts evaluation
 on:
   pull_request:
-    branches: [main]
+    branches: [main, receipts-demo-base]
     types: [opened, reopened, synchronize, edited]
 permissions: {}
 env:
-  RECEIPTS_BASE: main
+  RECEIPTS_BASE: ${{ vars.RECEIPTS_BASE || 'main' }}
+  RECEIPTS_REPORT_BRANCH: main
   RECEIPTS_EVALUATOR: ${{ vars.RECEIPTS_EVALUATOR }}
   RECEIPTS_IMAGE: ${{ vars.RECEIPTS_IMAGE }}
 jobs:
   skipped:
-    if: github.event.pull_request.head.repo.id != github.repository_id || !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+    if: github.base_ref != (vars.RECEIPTS_BASE || 'main') || github.event.pull_request.head.repo.id != github.repository_id || !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
     runs-on: ubuntu-24.04
     steps:
       - run: echo 'Skipped. This PR is outside the same-repository author policy.' >> "$GITHUB_STEP_SUMMARY"
   evaluate:
-    if: github.event.pull_request.head.repo.id == github.repository_id && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+    if: github.base_ref == (vars.RECEIPTS_BASE || 'main') && github.event.pull_request.head.repo.id == github.repository_id && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -39,6 +40,8 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           docker pull "node@sha256:$RECEIPTS_IMAGE"
+      - name: Measure isolation with a trusted benign control
+        run: node scripts/probe-container.mjs
       - uses: ./packages/action
         with:
           mode: evaluate
@@ -48,4 +51,4 @@ jobs:
           name: receipts-${{ github.run_id }}-${{ github.run_attempt }}
           path: receipt.json
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90

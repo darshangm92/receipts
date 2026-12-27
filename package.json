@@ -13,6 +13,8 @@
     "fixtures/*"
   ],
   "scripts": {
+    "verify:hosted": "node scripts/hosted.ts",
+    "verify:pages": "npm run build:dashboard && node scripts/pages.ts",
     "dev:cpq": "vite --config apps/dashboard/vite.config.ts --mode cpq",
     "dev:dashboard": "vite --config apps/dashboard/vite.config.ts --mode dashboard",
     "build:dashboard": "node scripts/public-ledger.ts && vite build --config apps/dashboard/vite.config.ts && node scripts/check-dashboard.ts",

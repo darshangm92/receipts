@@ -8,5 +8,10 @@
     "sourceMap": true
   },
   "include": ["scripts/**/*.ts"],
-  "exclude": ["scripts/public-ledger.ts", "scripts/check-dashboard.ts"]
+  "exclude": [
+    "scripts/public-ledger.ts",
+    "scripts/check-dashboard.ts",
+    "scripts/hosted.ts",
+    "scripts/pages.ts"
+  ]
 }

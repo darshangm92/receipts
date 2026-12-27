@@ -97,3 +97,13 @@ The owner accepted P6 with correction `1e2f4413f39933c3f1f4b783d3c64a9b5ef69df4`
 Both historical freezes remain unchanged. The authorized archive reader correction is the only new difference. Use the accepted P7 revision for historical reproduction. A new freeze for the corrected source requires separate authorization.
 
 P5-M03 remains open with owner-accepted risk for offline work only. P9 hosted Linux and GitHub verification remain outstanding. Await separate owner authorization before starting P8.
+
+## P8 local builder verification
+
+The owner authorized P8 only from `64984fa2788a4002dcf0981a982fc12c1b73d538`. Verified implementation `de8f01f111189d6ba35c54cf932c5f2e05c5b40e` on local main. Review the range from the starting revision through this commit.
+
+Codex (GPT-6 family, effort unavailable) completed builder self-review. The [P8 report](evidence/phases/08-dashboard.md) records the four pricing scenarios, two local comparisons, one synthetic receipt, browser evidence, six corrections and retests. Aggregate verification passed 415/415 in 24 files. Ledger passed 50/50 and Chromium passed 18/18 under `/receipts/`. The protected-main Pages workflow prepares a build only.
+
+The original and corrective P7 manifests remain intact. P8 adds the reviewed root dependency lock and a separate installation check in the local fixture reader. The original comparison lock bytes remain pinned. Historical benchmark reproduction uses `030f49e7bfd39528cad0958f845a72dc584b1bfe`. P5-M03 remains an accepted offline risk.
+
+Next is independent P8 review and owner acceptance. Hosted verification, deployment and submission remain outstanding. The owner's modified `.gitignore` and untracked review documents remain outside the implementation commit.

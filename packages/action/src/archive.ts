@@ -1,4 +1,4 @@
-import { crc32, inflateRawSync } from 'node:zlib';
+import { crc32, InflateRaw, inflateRawSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 
 export const limit = 1024 * 1024;
@@ -85,10 +85,24 @@ export function receiptBytes(zip: Buffer, expectedDigest: string) {
       'ARCHIVE_SIZES',
     );
   const compressed = zip.subarray(start, tail);
-  const bytes =
-    method === 0
-      ? compressed
-      : inflateRawSync(compressed, { maxOutputLength: raw });
+  let bytes = compressed;
+  if (method === 8) {
+    // Raw inflate stops at the first stream. Check the input count as well as the output.
+    const result: unknown = inflateRawSync(compressed, {
+      info: true,
+      maxOutputLength: raw,
+    });
+    requireCheck(
+      result instanceof Object &&
+        'engine' in result &&
+        result.engine instanceof InflateRaw &&
+        result.engine.bytesWritten === size &&
+        'buffer' in result &&
+        Buffer.isBuffer(result.buffer),
+      'ARCHIVE_CONTENT',
+    );
+    bytes = result.buffer;
+  }
   requireCheck(bytes.length === raw && crc32(bytes) === crc, 'ARCHIVE_CONTENT');
   return bytes;
 }

@@ -1,6 +1,6 @@
 # Progress
 
-**Current checkpoint.** The P7 corrective evaluation matched all 25 verdicts, all 25 diagnostic conditions and all 20 case links. Joint P6/P7 independent review and owner sign-off are pending. See the [corrective report](evidence/phases/07-corrections.md) and the [original withheld evaluation](evidence/phases/07-benchmark.md).
+**Current checkpoint.** The owner accepted the [corrected P7 benchmark](evidence/phases/07-corrections.md). The [P6-M01 correction](evidence/phases/06-corrections.md) awaits independent corrective re-review. P6 acceptance and joint local sign-off remain pending. P8 is not authorized.
 
 **Earlier acceptance checkpoint.** The owner accepted P4 and P5 after independent re-review. P5-M03 remains open with accepted risk for offline work. Resolve and retest it before enabling paid live extraction. See [P4 and P5 acceptance](#p4-and-p5-acceptance).
 
@@ -77,3 +77,13 @@ The scorer and rules were frozen before opening reserved inputs. All 47 recorded
 P7-L01, P7-M01 and P7-M02 were corrected on the exposed cases. The three corrective repeats matched their first run, SHA-256 `d0d1d291550a23cfbbc901f5852c4a243889833c5f1f36da7daeb00f3b578ff2`. All verdicts and observations matched the originals. The [comparison](evidence/evaluation/corrective/comparison.json) records the changed reasons and restored stale-case link. The original scores, freeze, facts and evaluation history remain available. P5-M03 remains open for offline work. Next action is joint P6/P7 independent review.
 
 Verified local P7 implementation commit `030f49e7bfd39528cad0958f845a72dc584b1bfe`. Joint review starts from P6 `5be13cb9b84b1eb8309812b08db6001285aeae6f` and this P7 commit.
+
+## P7 acceptance and P6-M01 correction
+
+The owner accepted P7 at `030f49e7bfd39528cad0958f845a72dc584b1bfe` after independent verification. The accepted results were 25/25 verdicts, 25/25 conditions and 20/20 links with three identical corrective repeats. The original and corrective histories and manifests remain intact.
+
+From documentation checkpoint `39ec6b2b9f9195dd840fecd0dc3c3e0c48586fab`, the builder reproduced P6-M01 (Medium) and required exact DEFLATE consumption before publication. Only the archive reader diverges from the accepted corrective freeze. Historical evaluation requires the accepted P7 source. See the [reproduction and freeze impact](evidence/phases/06-corrections.md).
+
+Builder self-review by Codex (GPT-6 family, effort unavailable) found 18/27 focused tests failing before correction and 27/27 passing afterward. Malformed archives produced zero injected writes after correction. Action passed 9/9, security 92/92, rules 68/68 and aggregate verification 365/365 in 23 files. The P2 digest and byte-for-byte Action rebuild checks passed.
+
+P5-M03 remains open with owner-accepted risk for offline work only. P9 hosted Linux and GitHub verification remain pending. Next is independent P6-M01 corrective re-review followed by owner authorization for joint local sign-off.

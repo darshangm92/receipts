@@ -10,9 +10,13 @@ import {
 } from '../../packages/action/src/report.ts';
 import { workflowPath } from '../../packages/action/src/snapshot.ts';
 
-export function archive(bytes: Buffer, deflate = false, descriptor = false) {
-  const name = Buffer.from('receipt.json'),
-    data = deflate ? deflateRawSync(bytes) : bytes;
+export function archive(
+  bytes: Buffer,
+  deflate = false,
+  descriptor = false,
+  data: Buffer = deflate ? deflateRawSync(bytes) : bytes,
+) {
+  const name = Buffer.from('receipt.json');
   const local = Buffer.alloc(30),
     central = Buffer.alloc(46),
     end = Buffer.alloc(22),
@@ -172,7 +176,10 @@ export async function fixture() {
     outcome: side === 'base' ? 'mismatch' : 'pass',
   }));
   function setArtifact(input: unknown) {
-    zip = Buffer.from(archive(Buffer.from(JSON.stringify(input)), true, true));
+    return setArchive(archive(Buffer.from(JSON.stringify(input)), true, true));
+  }
+  function setArchive(bytes: Buffer) {
+    zip = Buffer.from(bytes);
     const name = 'receipts-100-' + run.run_attempt;
     const artifact = {
       id: 9,
@@ -210,6 +217,7 @@ export async function fixture() {
     writes,
     payload,
     setArtifact,
+    setArchive,
     artifact,
     user,
   };

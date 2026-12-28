@@ -20,7 +20,7 @@
 
 ## Commands
 
-**P1 through P8 commands are implemented and locally verified.** Use the accepted P7 revision for historical benchmark commands. Later commands are planned and become usable only when the named phase adds and verifies them. Run from the root. In each phase synchronize this table, PLAN.md and README.md with actual scripts. Do not mark missing commands as passing or add no-op scripts.
+**P1 through P8 commands are implemented and locally verified. P9 hosted and Pages commands have also passed against real runs and the deployed revision.** Use the accepted P7 revision for historical benchmark commands. Later commands are planned and become usable only when the named phase adds and verifies them. Run from the root. In each phase synchronize this table, PLAN.md and README.md with actual scripts. Do not mark missing commands as passing or add no-op scripts.
 
 | From | Purpose | Commands |
 | --- | --- | --- |

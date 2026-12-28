@@ -1,6 +1,8 @@
 # Progress
 
-**Current checkpoint.** The owner accepted P6 and approved [joint P6/P7 local sign-off](evidence/phases/06-corrections.md#independent-corrective-review-and-owner-sign-off). P6-M01 is resolved. The [accepted P7 benchmark](evidence/phases/07-corrections.md) remains intact. P8 is not authorized.
+**Current checkpoint.** P9 hosted builder PASS. See the [hosted evidence](evidence/release/hosted-verification.md) and the release worklist below.
+
+**Historical P6/P7 checkpoint.** The owner accepted P6 and approved [joint P6/P7 local sign-off](evidence/phases/06-corrections.md#independent-corrective-review-and-owner-sign-off). P6-M01 is resolved. The [accepted P7 benchmark](evidence/phases/07-corrections.md) remains intact. P8 is not authorized.
 
 **Earlier acceptance checkpoint.** The owner accepted P4 and P5 after independent re-review. P5-M03 remains open with accepted risk for offline work. Resolve and retest it before enabling paid live extraction. See [P4 and P5 acceptance](#p4-and-p5-acceptance).
 
@@ -119,3 +121,7 @@ The owner accepted the eight files matched to the independent corrective PASS, l
 Isolated from main at `ac1a88bbee52cdde2b6f9af652972bb736be5182`. Both boundaries reject nonempty output with zero tokens. Focused red 7/8 failed, green 8/8 passed. Guarded extraction 102/102 and aggregate 423/423 passed. Independent re-review and owner decision are pending. Resolve the exact correction with `git log -1 --diff-filter=A --format=%H -- evidence/phases/05-m03.md`. [Evidence and freeze comparison](evidence/phases/05-m03.md).
 
 Verified P5 correction `7a23047ddf30886181b389f520af9b705270039c`. The owner approved public visibility for darshangm92/receipts, pushes, two same-repository PRs and reruns, owned comments, evaluator and image variables, protected main and demo base, Pages settings and project deployment with a USD 0 limit. GitHub confirmed the personal login, administrative access, private visibility and empty destination before changes. The default-branch reporter stays on main. Paid extraction, publishing a tag or release and contest submission remain outside this authorization.
+
+## P9 hosted builder PASS
+
+Deployment `e1073cd69fe6a2ccbf9236362a68a0f403cb0148` serves the [public dashboard](https://darshangm92.github.io/receipts/). Two real PRs, four evaluated attempts and 16 assertion observations produced Proven and Contradicted. Each bot comment retained its original ID. Hosted Linux measured isolation and job permissions. Signed-out Pages verification matched 15 files, two deep links, refreshes, evidence and test links. Windows passed 427 aggregate tests, 51 ledger tests and 18 Chromium tests. The [phase record](evidence/release/hosted-verification.md) includes the original ZIP retention limitation, simulated fork control, historical references and exact deployment record. Independent re-review and owner acceptance of P5-M03 and P9 remain pending. P10 engineering reproduction may proceed. Release publication and final submission retain separate authorization.

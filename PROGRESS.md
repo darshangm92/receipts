@@ -1,6 +1,6 @@
 # Progress
 
-**Current checkpoint.** P9 hosted builder PASS. See the [hosted evidence](evidence/release/hosted-verification.md) and the release worklist below.
+**Current checkpoint.** P10 engineering verification passed. The [release handoff](evidence/release/handoff.md) lists the exact candidate, public deployment, checksum, independent reviews and outstanding owner decisions.
 
 **Historical P6/P7 checkpoint.** The owner accepted P6 and approved [joint P6/P7 local sign-off](evidence/phases/06-corrections.md#independent-corrective-review-and-owner-sign-off). P6-M01 is resolved. The [accepted P7 benchmark](evidence/phases/07-corrections.md) remains intact. P8 is not authorized.
 
@@ -125,3 +125,7 @@ Verified P5 correction `7a23047ddf30886181b389f520af9b705270039c`. The owner app
 ## P9 hosted builder PASS
 
 Deployment `e1073cd69fe6a2ccbf9236362a68a0f403cb0148` serves the [public dashboard](https://darshangm92.github.io/receipts/). Two real PRs, four evaluated attempts and 16 assertion observations produced Proven and Contradicted. Each bot comment retained its original ID. Hosted Linux measured isolation and job permissions. Signed-out Pages verification matched 15 files, two deep links, refreshes, evidence and test links. Windows passed 427 aggregate tests, 51 ledger tests and 18 Chromium tests. The [phase record](evidence/release/hosted-verification.md) includes the original ZIP retention limitation, simulated fork control, historical references and exact deployment record. Independent re-review and owner acceptance of P5-M03 and P9 remain pending. P10 engineering reproduction may proceed. Release publication and final submission retain separate authorization.
+
+## P10 engineering handoff
+
+P9 builder closeout `72d7317a0a9183d169902055f7d69c0edaeb8066`. The exact local release candidate is `1b7b36dea0086c6fe3a1d8487471816f3df6690b`. Its source bundle cloned successfully, installed 155 packages from the lockfile, passed 427/427 tests across 25 files and reproduced both CLI outcomes. Full release verification rechecked the hosted runs and the signed-out Pages build. The bundle-clone rehearsal rebuilt the identical SHA-256. The [handoff](evidence/release/handoff.md) records the checksum, build/deploy differences, public evidence and distinct readiness states. Independent re-review, owner acceptance and organizer fields remain open. No release publication or contest submission. Next owner action is to review the handoff and supply the official stage names, form requirements and deadline/timezone before final sign-off.

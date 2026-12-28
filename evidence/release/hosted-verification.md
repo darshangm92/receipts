@@ -31,6 +31,8 @@ The reviewed ledger index is `65564f4f1c673aae2858803ba6b48f298c9f9cc9b8a683a3e3
 
 ## Deployment and builder verdict
 
+The verified P9 closeout for independent review is `72d7317a0a9183d169902055f7d69c0edaeb8066`.
+
 P9 builder PASS. [Pages deployment 52202980836](https://github.com/darshangm92/receipts/actions/runs/52202980836) published protected main `e1073cd69fe6a2ccbf9236362a68a0f403cb0148`. GitHub deployment ID 8892159446 and its success status resolve to the [public dashboard](https://darshangm92.github.io/receipts/). The first dispatch was blocked before execution by an automatic-review usage limit. The authorized retry ran once. The signed-out verifier matched all 15 public build files, both hosted claim routes and refreshes, exact revision test links, downloadable receipt links and provenance labels. Separate read-only hosted verification completed for all four attempts and both comment IDs. Aggregate passed 427/427 across 25 files. The Action bundle matched its rebuilt bytes. Screenshots from the local Chromium accessibility run remain in ignored scratch, with the original P8 captures preserved.
 
 The copy of the published artifact is tied to the deployed SHA. This closeout adds the deployment ID and results after deployment. For independent P9 re-review use the commit introducing [pages.json](pages.json), resolved by `git log -1 --format=%H --diff-filter=A -- evidence/release/pages.json`. Review status and owner acceptance remain pending.

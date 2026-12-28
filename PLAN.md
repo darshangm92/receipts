@@ -451,4 +451,4 @@ Use lower effort for routine edits and reserve high effort for ambiguous logic, 
 
 Current local status is recorded in PROGRESS.md. Approval authorizes Phase 1 and the subsequent local workflow within agreed scope. Spending, sign-in, remote changes, deployment, irreversible operations and submission retain their separate approval boundaries.
 
-P9 implementation note. The hosted and Pages verification scripts now exist. See evidence/release/hosted-verification.md for their inputs and measured status.
+P9 hosted and Pages verification passed at the revisions in evidence/release/hosted-verification.md. P10 implements the full clean-candidate release command and a local-only rehearsal. The judge guide in evidence/release/ documents inputs, outputs and the distinction between engineering verification and owner submission.

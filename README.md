@@ -8,6 +8,8 @@ target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
 
 ## Current development
 
+The [live dashboard](https://darshangm92.github.io/receipts/) contains the two real PR comparisons. For the full-history runnable artifact, checksums and local commands, start with the [judge guide](evidence/release/judge-guide.md). The [Codex Evidence Pack](evidence/release/codex-evidence-pack.md) records measured results, stage mapping and organizer questions.
+
 The quote calculator links to local and hosted receipts. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
 for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and
 [PROGRESS.md](PROGRESS.md) for verified progress.

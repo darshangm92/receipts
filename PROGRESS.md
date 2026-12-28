@@ -133,3 +133,7 @@ P9 builder closeout `72d7317a0a9183d169902055f7d69c0edaeb8066`. The exact local 
 ## P10 focused corrections
 
 Starting checkpoint `959c01ccdd10b9b3cfbe2168d7adb2a0dfed3d36`. Independent recommendations were PASS for P1–P9 and CONDITIONAL PASS for P10. [Builder self-review](evidence/phases/10-corrections.md) records the marker-only failure, corrected full advisory checks, bundle-first instructions and historical freeze reconciliation. Focused hosted and documentation checks passed 35/35. The overlapping hosted, Action and security run passed 134/134. Bundle bytes matched. After a test-only union type error, type checking and focused lint passed. Next verify and package this exact candidate from a clean clone, then record its identity separately. No publication, deployment or submission authorized.
+
+### Corrective candidate verified
+
+Builder PASS at `9b2721cf28a8a7498324f900c7ae0cf4f80f630c`. The full-history clone passed locked installation, 459/459 tests across 26 files and both sequential release checks. Live read-only checks passed for the two advisories, four attempts and deployment at `e1073cd`. A separate clone of the [corrected handoff](evidence/release/handoff.md) verified the expected SHA, ancestry, historical bytes and clean status. This documentation checkpoint follows the executable candidate. Codex GPT-6, effort unavailable. Implementation token counts unavailable. Next is an independent corrective review in a fresh session. Owner acceptance, organizer clarifications, public distribution and final submission remain open.

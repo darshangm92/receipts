@@ -2,6 +2,12 @@
 
 ## P10 corrective distribution
 
+**Executable candidate** `9b2721cf28a8a7498324f900c7ae0cf4f80f630c`, child of `959c01c`. Supply this checkpoint separately with the owner's `.receipts/release-handoff/9b2721c/receipts.bundle` and adjacent `SHA256SUMS`. The bundle is 1,336,335 bytes. SHA-256 is `b92fe6ace12145323297af39f8ed4d063167743f9e9abe61f05738c64c88003d`. Git verified complete history. A fresh clone checked out exactly that detached HEAD with 30 commits, 245 tracked files and clean status. The original delivery remains intact.
+
+This later documentation commit is outside the bundle. Resolve it in the owner checkout with `git log -1 --format=%H -S9b2721cf28a8a7498324f900c7ae0cf4f80f630c -- evidence/release/handoff.md`. Give judges the executable SHA above for checkout. [Corrective test ledger and limitations](../phases/10-corrections.md)
+
+Clean installation, 459 tests, both CLI results, both release modes, the rebuilt Action, four hosted attempts, two complete current advisories and signed-out Pages passed. Public main was `72d7317a0a9183d169902055f7d69c0edaeb8066`. The matching dashboard remains deployed from `e1073cd69fe6a2ccbf9236362a68a0f403cb0148`. No corrective commit was pushed or deployed. Independent corrective review and owner sign-off are pending. Submission is blocked and has not occurred.
+
 Use the [supplied bundle](judge-guide.md#supplied-bundle) with its external checksum and the candidate SHA from the matching later checkpoint. The [conditional public checkout](judge-guide.md#conditional-public-checkout) is unavailable until owner-authorized publication and independent verification. At correction start, public main was P9 `72d7317`, Pages served `e1073cd`, and neither local P10 revision below was on main. No P10 release has been published.
 
 The independent review recommended PASS for P1–P9 including P5-M03, CONDITIONAL PASS for P10 and CONDITIONAL PASS overall. Owner acceptance and independent review of the correction remain separate decisions. Confirm the organizer gates below, attachment formats and limits, eligibility and any video or social requirements before submission.

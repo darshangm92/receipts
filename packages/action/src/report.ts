@@ -195,7 +195,7 @@ export function reassess(ctx: Context, input: unknown) {
   });
 }
 const marker = '<!-- receipts-advisory-v1 ';
-function markdown(
+export function markdown(
   assessment: Assessment,
   id: Identity,
   repository: string,
@@ -310,7 +310,7 @@ export async function validate(api: Api, p: Policy, t: Trigger) {
     body: markdown(assessment, ctx.identity, p.repository, a.id),
   };
 }
-const Comment = z.object({
+export const Comment = z.object({
   id: integer,
   user: z.object({ id: integer, login: z.string(), type: z.string() }),
   body: z.string().max(65536),

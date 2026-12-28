@@ -74,3 +74,170 @@ it('restricts public checks to the approved personal project URL', () => {
   ])
     expect(() => pagesUrl(slug)).toThrow();
 });
+
+async function routine() {
+  const f = await prepared();
+  const { measured } = await captureAttempt(f.api, f.p, 'boundary', 100, 1);
+  const [comment] = f.comments;
+  if (!comment) throw new Error('MISSING_FIXTURE_COMMENT');
+  f.writes.length = 0;
+  async function verify() {
+    try {
+      return await checkAttempt(f.api, f.p, 'boundary', measured);
+    } finally {
+      expect(f.writes).toEqual([]);
+    }
+  }
+  return { ...f, comment, measured, verify };
+}
+
+it.each([
+  ['verdict', '| Proven |', '| Weak |'],
+  ['reason', 'intended-assertion', 'base-already-green'],
+  ['next step', 'Keep the bounded example.', 'Remove it.'],
+  ['claim', 'claim-1', 'claim-2'],
+  ['artifact', '/artifacts/9', '/artifacts/8'],
+  ['observation label', '[Observations]', '[Other]'],
+  ['head', '/tree/' + '2'.repeat(40), '/tree/other'],
+  ['merge base', '/tree/' + '3'.repeat(40), '/tree/other'],
+  ['attempt link', '/attempts/1', '/attempts/2'],
+  [
+    'status',
+    'Coverage and mutation: not run.',
+    'Coverage and mutation: passed.',
+  ],
+  ['missing section', '## Receipts advisory', ''],
+  ['additional section', '## Receipts advisory', '## Receipts advisory\nextra'],
+  ['attempt marker', '100 1 -->', '100 2 -->'],
+  ['repository marker', '22 5 100', '23 5 100'],
+])(
+  'rejects an altered %s on routine verification',
+  async (_, original, replacement) => {
+    const f = await routine();
+    expect(f.comment.body).toContain(original);
+    f.comment.body = f.comment.body.replace(original, replacement);
+    await expect(f.verify()).rejects.toThrow(/^CURRENT_ADVISORY$/);
+  },
+);
+
+it('accepts the unchanged advisory with a newer base tip and 99 listed comments', async () => {
+  const f = await routine();
+  f.routes.set('pulls/5', {
+    ...f.pr,
+    base: { ...f.pr.base, sha: '4'.repeat(40) },
+  });
+  for (let i = 0; i < 98; i++)
+    f.comments.push({ ...f.comment, id: 200 + i, body: 'unrelated' });
+  const result = await f.verify();
+  expect(result.projection).toMatchObject({
+    source: 'hosted',
+    revisions: {
+      head: f.pr.head.sha,
+      baseTip: f.pr.base.sha,
+      mergeBase: '3'.repeat(40),
+    },
+  });
+});
+
+it.each([
+  'duplicate',
+  'missing',
+  'bot id',
+  'login',
+  'type',
+  'issue',
+  'recorded id',
+  'edited after listing',
+])('rejects uncertain advisory ownership or content: %s', async (change) => {
+  const f = await routine();
+  switch (change) {
+    case 'duplicate':
+      f.comments.push({
+        ...f.comment,
+        id: 124,
+        body: f.comment.body.replace('100 1 -->', '99 1 -->'),
+      });
+      break;
+    case 'missing':
+      f.comments.pop();
+      break;
+    case 'bot id':
+      f.comment.user.id++;
+      break;
+    case 'login':
+      f.comment.user.login = 'other';
+      break;
+    case 'type':
+      f.comment.user.type = 'User';
+      break;
+    case 'issue':
+      f.comment.issue_url = 'https://api.github.com/repos/owner/repo/issues/6';
+      break;
+    case 'recorded id':
+      f.measured.comment++;
+      break;
+    case 'edited after listing':
+      f.routes.set('issues/comments/123', {
+        ...f.comment,
+        body: f.comment.body + 'x',
+      });
+      break;
+  }
+  await expect(f.verify()).rejects.toThrow(/^CURRENT_ADVISORY$/);
+});
+
+it.each([100, 101])('fails closed on a page of %i comments', async (count) => {
+  const f = await routine();
+  for (let i = 1; i < count; i++)
+    f.comments.push({ ...f.comment, id: 200 + i, body: 'unrelated' });
+  await expect(f.verify()).rejects.toThrow(/^COMMENT_LIST$/);
+});
+
+it('rejects an incomplete listing without echoing its contents', async () => {
+  const f = await routine();
+  f.routes.set('issues/5/comments?per_page=100', {
+    truncated: true,
+    items: f.comments,
+  });
+  await expect(f.verify()).rejects.toThrow(/^COMMENT_LIST$/);
+});
+
+it('rejects a newer run attempt even when the old advisory remains intact', async () => {
+  const f = await routine();
+  f.routes.set('actions/runs/100', { ...f.run, run_attempt: 2 });
+  await expect(f.verify()).rejects.toThrow('STALE_ATTEMPT');
+});
+
+it('rejects a changed current PR head', async () => {
+  const f = await routine();
+  f.routes.set('pulls/5', {
+    ...f.pr,
+    head: { ...f.pr.head, sha: '4'.repeat(40) },
+  });
+  await expect(f.verify()).rejects.toThrow('PR_PROVENANCE');
+});
+
+it('sanitizes failed advisory reads', async () => {
+  const f = await routine();
+  f.routes.delete('issues/comments/123');
+  await expect(f.verify()).rejects.toThrow(/^ADVISORY_READ$/);
+});
+
+it('verifies the second attempt after the original comment is updated in place', async () => {
+  const f = await prepared();
+  f.trigger.attempt = f.run.run_attempt = f.payload.identity.attempt = 2;
+  f.routes.set('actions/runs/100/attempts/2', f.run);
+  f.routes.set('actions/artifacts/9', f.setArtifact(f.payload));
+  await publish(f.api, f.p, f.trigger);
+  expect(f.writes).toEqual([
+    'POST issues/5/comments',
+    'PATCH issues/comments/123',
+  ]);
+  f.writes.length = 0;
+  const { measured } = await captureAttempt(f.api, f.p, 'boundary', 100, 2);
+  expect(measured.comment).toBe(123);
+  await expect(
+    checkAttempt(f.api, f.p, 'boundary', measured),
+  ).resolves.toMatchObject({ attempt: 2 });
+  expect(f.writes).toEqual([]);
+});

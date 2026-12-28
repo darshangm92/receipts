@@ -14,6 +14,10 @@ Use Node 24 and npm 11. Configure the named repository in `RECEIPTS_APPROVED_REP
 
 ## Checkpoint
 
+For the P10 correction, routine verification checks the entire current advisory against the Action renderer after independent reassessment. The historical run association pins the base tip even when the branch advances. The current PR head, source, latest attempt, recorded comment ID and bot identity must still agree. The verifier requests 100 comments and accepts at most 99. A full page, malformed response, duplicate or missing owned marker, changed text or disagreement on direct reread fails closed. Verification performs reads only.
+
+The current advisory represents attempt 2. Original upload logs corroborate the attempt 1 artifact IDs (PR 1 `17989411929`, PR 2 `17989870585`) and recorded ZIP digests. The [manifest](hosted.json) binds each historical identity to its captured JSON digest. Those logs cannot recover ZIP bytes or independently prove their contents today. Attempt 2 archives remain independently downloadable with read access while retained. For future reruns, preserve reviewed original archive bytes when authorized, together with upload IDs, full digests, run, attempt, workflow and revision identities.
+
 P6 and P7 have owner acceptance, and P8's independently reviewed correction was accepted at `16240c2daad980583fa0c7eec76b734a6d7b7dc8`. Verified P5 correction `7a23047ddf30886181b389f520af9b705270039c`. The integration at `f426c865958230396c02ea218299fbde36e9caaf` passed installation and project checks on [hosted Linux](https://github.com/darshangm92/receipts/actions/runs/52143049596). This project CI run carries no PR observations.
 
 ## Observed results

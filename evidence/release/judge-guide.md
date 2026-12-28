@@ -2,11 +2,48 @@
 
 Open the [ten-unit claim](https://darshangm92.github.io/receipts/#/receipts/hosted-boundary/claim-1), then the [eleven-unit claim](https://darshangm92.github.io/receipts/#/receipts/hosted-already-green/claim-1). Each page shows two measured base and two head totals. Expand **Source and reproduction** to visit the pinned test at its PR head, inspect the original run or download the validated receipt. The ten-unit change corrects 100000 to 90000 paise. Both revisions already charged 99000 paise at eleven units.
 
-## Reproduce locally
+## Supplied bundle
 
-Use a full Git checkout and Node 24 with npm 11. Windows PowerShell can use `npm.cmd`. Run the following from the repository root.
+Ask the owner for `receipts.bundle`, its adjacent `SHA256SUMS` and the matching later handoff checkpoint through a trusted channel. Check the checksum against that checkpoint independently of the bundle. Use its **executable candidate** SHA, never the later documentation SHA. The copy of the handoff inside the bundle predates its own packaging. The original `1b7b36d` checksum belongs to the earlier delivery at `959c01c` only.
+
+Install Git and Node.js 24 with npm 11. Start in the delivery directory. In Git Bash or a shell with `sha256sum`, replace both placeholders with the trusted values. Stop on any mismatch.
 
 ```sh
+set -eu
+candidate='REPLACE_WITH_FULL_CANDIDATE_SHA'
+checksum='REPLACE_WITH_BUNDLE_SHA256'
+test "$(cat SHA256SUMS)" = "$checksum  receipts.bundle"
+sha256sum -c SHA256SUMS
+git clone receipts.bundle receipts-review
+cd receipts-review
+test "$(git rev-parse HEAD)" = "$candidate"
+test "$(git rev-parse --is-shallow-repository)" = false
+git status --short --branch
+```
+
+A detached HEAD with no changes is expected. PowerShell users can compare `(Get-FileHash .\receipts.bundle -Algorithm SHA256).Hash` with both trusted values before cloning and use `npm.cmd` below. A source ZIP lacks the Git database. Shallow history can omit the P2 label blobs and P7 ancestry required by verification. The bundle includes all candidate ancestors. Live PR branches and hosted artifacts are separate.
+
+## Conditional public checkout
+
+**Currently unpublished.** At correction start, public main was P9 `72d7317a0a9183d169902055f7d69c0edaeb8066`. Pages was deployed from `e1073cd69fe6a2ccbf9236362a68a0f403cb0148`. Public main at that revision lacks the P10 verifier. Only use this alternative after the owner publishes the exact candidate and an independent signed-out full clone confirms availability. In a fresh directory, substitute the executable SHA from the external handoff.
+
+```sh
+set -eu
+candidate='REPLACE_WITH_FULL_CANDIDATE_SHA'
+git clone https://github.com/darshangm92/receipts.git receipts-review
+cd receipts-review
+git checkout --detach "$candidate"
+test "$(git rev-parse HEAD)" = "$candidate"
+test "$(git rev-parse --is-shallow-repository)" = false
+```
+
+## Verify either checkout
+
+From the clean root, check the major versions first. Install the locked dependencies from the registry or a populated trusted npm cache. Repository settings disable lifecycle scripts.
+
+```sh
+node --version
+npm --version
 npm ci
 npm run verify
 npm run demo -- boundary
@@ -16,9 +53,16 @@ npm run verify:release -- --local
 
 The demos print Proven and Contradicted respectively and save validated JSON and Markdown in ignored scratch. The source bundle contains the exact candidate and all reachable Git history required by the frozen-label checks. Dependency archives come from the lockfile. The prebuilt Action is included at `packages/action/dist/action.mjs`. The release check rebuilds it byte for byte and verifies the Zod license notice. The dashboard includes third-party notices. No project-wide open-source license has been selected.
 
-The release check prints the bundle path and SHA-256 and places `SHA256SUMS` beside it. Compare that SHA-256 before opening the bundle. Use `git clone receipts.bundle receipts-review`, enter `receipts-review`, verify `git rev-parse HEAD` and run the commands above. A full public Git clone at the specified candidate SHA is also supported.
+The local rehearsal repeats both demos and writes a new bundle and checksum under ignored scratch. The external checksum authenticates the supplied file when obtained from the trusted checkpoint.
 
-For full engineering verification, use a signed-in GitHub CLI with read access and Chromium installed. Set `RECEIPTS_APPROVED_REPOSITORY=darshangm92/receipts` in the process environment. Run `npm run verify:release` from the clean checkout. This also checks the recorded GitHub runs and deployment. The browser uses a fresh signed-out context. Verification leaves review, publication and submission decisions to the owner.
+For optional read-only hosted verification use an authenticated GitHub CLI with read access to the repository, logs and artifacts. Install the matching browser with `npx --no-install playwright install chromium` if needed. In the same clean checkout run the following in the shell above.
+
+```sh
+export RECEIPTS_APPROVED_REPOSITORY=darshangm92/receipts
+npm run verify:release
+```
+
+This repeats the local checks, verifies retained run evidence and both complete current advisories, then compares the rebuilt dashboard with the deployment in a fresh signed-out browser. Expired artifacts or logs can prevent external verification.
 
 ## Release notes and security review
 

@@ -1,5 +1,15 @@
 # Release handoff
 
+## P10 corrective distribution
+
+Use the [supplied bundle](judge-guide.md#supplied-bundle) with its external checksum and the candidate SHA from the matching later checkpoint. The [conditional public checkout](judge-guide.md#conditional-public-checkout) is unavailable until owner-authorized publication and independent verification. At correction start, public main was P9 `72d7317`, Pages served `e1073cd`, and neither local P10 revision below was on main. No P10 release has been published.
+
+The independent review recommended PASS for P1–P9 including P5-M03, CONDITIONAL PASS for P10 and CONDITIONAL PASS overall. Owner acceptance and independent review of the correction remain separate decisions. Confirm the organizer gates below, attachment formats and limits, eligibility and any video or social requirements before submission.
+
+## Original candidate and checkpoint
+
+The following record describes the original candidate and decisions at `959c01ccdd10b9b3cfbe2168d7adb2a0dfed3d36`. Its checksum applies only to `1b7b36d`.
+
 | Item          | Verified revision                          | Evidence                                                                                                                                              | Owner action                                                                                                  |
 | ------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | P5-M03        | `7a23047ddf30886181b389f520af9b705270039c` | [Defect reproduction, offline driver and both freeze comparisons](../phases/05-m03.md)                                                                | Independent corrective re-review and sign-off. Paid extraction remains disabled.                              |

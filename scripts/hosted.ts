@@ -18,7 +18,13 @@ import {
   receiptBytes,
   limit,
 } from '../packages/action/src/archive.ts';
-import { Policy, reassess, validate } from '../packages/action/src/report.ts';
+import {
+  Comment,
+  markdown,
+  Policy,
+  reassess,
+  validate,
+} from '../packages/action/src/report.ts';
 import {
   Identity,
   sourceHash,
@@ -106,7 +112,7 @@ export function readApi(repository: string): Api {
         'GET',
         'repos/' + repository + '/' + path,
       ],
-      { maxBuffer, timeout: 30000, windowsHide: true },
+      { maxBuffer, timeout: 30000, windowsHide: true, stdio: 'pipe' },
     );
   }
   return {
@@ -156,12 +162,15 @@ const artifact = z.object({
   }),
 });
 
-export async function checkAttempt(
+type AttemptRecord = z.infer<typeof attempt>;
+type FirstCapture = { bytes: Buffer; log: string };
+
+async function inspectAttempt(
   api: Api,
   policy: Policy,
   scenario: 'boundary' | 'already-green',
-  record: z.infer<typeof attempt>,
-  firstCapture?: { bytes: Buffer; log: string },
+  record: Omit<AttemptRecord, 'comment'>,
+  firstCapture?: FirstCapture,
 ) {
   const id = record.identity;
   const run = historicalRun.parse(
@@ -272,6 +281,7 @@ export async function checkAttempt(
     'DEMO_VERDICT',
   );
   return {
+    body: markdown(report, id, policy.repository, record.artifact),
     caseId: data.tests[0].id,
     projection: ledgerRecord.parse({
       version: 1,
@@ -323,6 +333,85 @@ export async function checkAttempt(
     receiptDigest: record.receiptDigest,
   };
 }
+// A full first page cannot establish uniqueness. Mirror the publisher's
+// ownership boundary and reread the recorded target to catch intervening edits.
+async function currentAdvisory(
+  api: Api,
+  policy: Policy,
+  id: Identity,
+  body: string,
+  recordedId?: number,
+) {
+  async function read(path: string) {
+    try {
+      return await api.read(path);
+    } catch {
+      // A failed transport or JSON parse can include untrusted response bytes.
+      throw new Error('ADVISORY_READ');
+    }
+  }
+  const latest = historicalRun.safeParse(await read('actions/runs/' + id.run));
+  requireCheck(
+    latest.success &&
+      latest.data.id === id.run &&
+      latest.data.repository.id === policy.id &&
+      latest.data.head_sha === id.head &&
+      latest.data.pull_requests[0].number === id.pr &&
+      latest.data.run_attempt === id.attempt,
+    'STALE_ATTEMPT',
+  );
+  const listing = z
+    .array(Comment)
+    .max(99)
+    .safeParse(await read('issues/' + id.pr + '/comments?per_page=100'));
+  requireCheck(listing.success, 'COMMENT_LIST');
+  const url =
+    'https://api.github.com/repos/' + policy.repository + '/issues/' + id.pr;
+  const matches = listing.data.filter(
+    (c) =>
+      c.user.id === 41898282 &&
+      c.user.type === 'Bot' &&
+      c.user.login === 'github-actions[bot]' &&
+      c.issue_url === url &&
+      c.body.startsWith(
+        '<!-- receipts-advisory-v1 ' + policy.id + ' ' + id.pr + ' ',
+      ),
+  );
+  const [comment] = matches;
+  requireCheck(
+    matches.length === 1 &&
+      comment?.body === body &&
+      (recordedId === undefined || comment.id === recordedId),
+    'CURRENT_ADVISORY',
+  );
+  const fresh = Comment.safeParse(await read('issues/comments/' + comment.id));
+  requireCheck(
+    fresh.success && isDeepStrictEqual(fresh.data, comment),
+    'CURRENT_ADVISORY',
+  );
+  return comment.id;
+}
+
+export async function checkAttempt(
+  api: Api,
+  policy: Policy,
+  scenario: 'boundary' | 'already-green',
+  record: AttemptRecord,
+  firstCapture?: FirstCapture,
+) {
+  const { body, ...observation } = await inspectAttempt(
+    api,
+    policy,
+    scenario,
+    record,
+    firstCapture,
+  );
+  // The rerun replaced the first advisory in place.
+  if (!firstCapture)
+    await currentAdvisory(api, policy, record.identity, body, record.comment);
+  return observation;
+}
+
 export async function verifyHosted() {
   const m = hosted.parse(reviewedJson('evidence/release/hosted.json'));
   requireCheck(
@@ -393,39 +482,6 @@ export async function verifyHosted() {
         );
       console.log(summary);
     }
-    const { comment, identity: id } = d.attempts[1];
-    const c = z
-      .object({
-        id: integer,
-        issue_url: z.string(),
-        body: z.string().max(65536),
-        user: z.object({
-          id: z.literal(41898282),
-          type: z.literal('Bot'),
-          login: z.literal('github-actions[bot]'),
-        }),
-      })
-      .parse(await api.read('issues/comments/' + comment));
-    requireCheck(
-      c.id === comment &&
-        c.issue_url ===
-          'https://api.github.com/repos/' +
-            m.policy.repository +
-            '/issues/' +
-            id.pr &&
-        c.body.startsWith(
-          '<!-- receipts-advisory-v1 ' +
-            id.repository +
-            ' ' +
-            id.pr +
-            ' ' +
-            id.run +
-            ' ' +
-            id.attempt +
-            ' -->\n',
-        ),
-      'OWNED_COMMENT',
-    );
   }
 }
 export async function captureAttempt(
@@ -442,45 +498,22 @@ export async function captureAttempt(
   } = z
     .object({ total_count: z.literal(1), artifacts: z.tuple([artifact]) })
     .parse(await api.read('actions/runs/' + run + '/artifacts?name=' + name));
-  const comments = z
-    .array(
-      z.object({
-        id: integer,
-        issue_url: z.string(),
-        user: z.object({ id: integer, login: z.string(), type: z.string() }),
-        body: z.string().max(65536),
-      }),
-    )
-    .max(99)
-    .parse(await api.read('issues/' + id.pr + '/comments?per_page=100'));
-  const matches = comments.filter(
-    (c) =>
-      c.user.id === 41898282 &&
-      c.user.type === 'Bot' &&
-      c.user.login === 'github-actions[bot]' &&
-      c.issue_url ===
-        'https://api.github.com/repos/' +
-          policy.repository +
-          '/issues/' +
-          id.pr &&
-      c.body.startsWith(
-        '<!-- receipts-advisory-v1 ' + policy.id + ' ' + id.pr + ' ',
-      ),
-  );
-  const [comment] = matches;
-  requireCheck(
-    matches.length === 1 && comment?.body === body,
-    'CURRENT_ADVISORY',
-  );
+  const comment = await currentAdvisory(api, policy, id, body);
   const bytes = receiptBytes(await api.archive(a.id), a.digest.slice(7));
   const measured = attempt.parse({
     identity: id,
     artifact: a.id,
     zipDigest: a.digest.slice(7),
     receiptDigest: digest(bytes),
-    comment: comment.id,
+    comment,
   });
-  const observation = await checkAttempt(api, policy, scenario, measured);
+  const { body: expected, ...observation } = await inspectAttempt(
+    api,
+    policy,
+    scenario,
+    measured,
+  );
+  requireCheck(expected === body, 'CURRENT_ADVISORY');
   return { measured, observation, bytes };
 }
 if (isEntry(import.meta)) {

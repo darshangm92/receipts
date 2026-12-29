@@ -1,5 +1,13 @@
 # Release handoff
 
+## Current R1–R3 retest candidate
+
+Give the reviewer the [supplied bundle](judge-guide.md#supplied-bundle), adjacent `SHA256SUMS` and **this later checkpoint separately**. The executable is `7ab3a4f136ae8852b4339eb676f2776f06f3854d`. The owner copy is `.receipts/p10-r123/handoff/7ab3a4f/receipts.bundle`, 1,347,692 bytes, SHA-256 `22e780265a4da11cfdd132063aaea848e47abb72ecd31b62d77baae6a1db0d4b`. Check the external hash before cloning. The documentation checkpoint is the commit introducing [the corrective record](../phases/10-r123.md), identifiable with `git log -1 --format=%H --diff-filter=A -- evidence/phases/10-r123.md`. The older handoff inside the bundle predates these results.
+
+Builder PASS for independent retest. Both release modes produced identical bytes. The detached bundle clone verified 248 paths, 33 reachable commits, P2/P7 ancestry, strict object integrity and a clean tree. The clean source clone passed 494 tests, both demos and read-only hosted and signed-out Pages verification. The existing deployment remains `e1073cd69fe6a2ccbf9236362a68a0f403cb0148`. No new release is available through [conditional public checkout](judge-guide.md#conditional-public-checkout). Independent retest, owner acceptance, publication and organizer gates remain open. No submission.
+
+The sections below retain the previous delivery records and their historical review states.
+
 ## P10 corrective distribution
 
 **Executable candidate** `9b2721cf28a8a7498324f900c7ae0cf4f80f630c`, child of `959c01c`. Supply this checkpoint separately with the owner's `.receipts/release-handoff/9b2721c/receipts.bundle` and adjacent `SHA256SUMS`. The bundle is 1,336,335 bytes. SHA-256 is `b92fe6ace12145323297af39f8ed4d063167743f9e9abe61f05738c64c88003d`. Git verified complete history. A fresh clone checked out exactly that detached HEAD with 30 commits, 245 tracked files and clean status. The original delivery remains intact.

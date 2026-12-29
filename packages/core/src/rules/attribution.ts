@@ -93,7 +93,7 @@ export function decide(
     return {
       claimId: c.id,
       rule: c.type,
-      ruleVersion: '1.0.0',
+      ruleVersion: c.type === 'detection' ? '1.1.0' : '1.0.0',
       verdict,
       reason,
       status,
@@ -116,7 +116,7 @@ export function decide(
           stale ? 'stale-evidence' : 'ambiguous-id',
           'not run',
         ),
-        ruleVersion: '1.0.1',
+        ruleVersion: c.type === 'detection' ? '1.1.0' : '1.0.1',
         links: stale ? exclusion.caseIds : [],
       };
     }
@@ -172,7 +172,7 @@ export function decide(
     return result('Contradicted', 'changed-result');
   if (
     c.type === 'detection' &&
-    direct.some((o) => o.defectiveBase && o.base === 'pass')
+    direct.some((o) => o.history === 'unaffected' && o.base === 'pass')
   )
     return result('Contradicted', 'base-already-green');
 
@@ -184,7 +184,7 @@ export function decide(
       case 'refactor':
         return o.base === 'pass';
       case 'detection':
-        return o.defectiveBase && o.base === 'mismatch';
+        return o.history === 'affected' && o.base === 'mismatch';
       default:
         return o.base === 'mismatch';
     }
@@ -240,8 +240,19 @@ export function decide(
       'base-already-green',
       partialControl ? 'inconclusive' : 'completed',
     );
-  if (c.type === 'detection' && direct.some((o) => !o.defectiveBase))
-    return result(verdict, 'unconfirmed-base', 'unavailable');
+  if (c.type === 'detection') {
+    for (const reason of [
+      'unconfirmed-base',
+      'unsupported-oracle',
+      'inconsistent-base',
+    ] as const)
+      if (direct.some((o) => o.history === reason))
+        return result(
+          verdict,
+          reason,
+          reason === 'unconfirmed-base' ? 'unavailable' : 'inconclusive',
+        );
+  }
   return result(
     verdict,
     partial ? 'partial-scope' : 'insufficient-support',

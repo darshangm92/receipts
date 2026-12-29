@@ -127,3 +127,16 @@ it('checks bundle drift against a fresh independent build', () => {
     rmSync(dir, { recursive: true });
   }
 });
+it('runs the bundled publisher with verified ancestry and rejects an invented historical oracle', () => {
+  const run = spawnSync(process.execPath, ['tests/action/bundle-probe.ts'], {
+    env: {},
+    encoding: 'utf8',
+    timeout: 15000,
+  });
+  expect(run.status, run.stderr).toBe(0);
+  expect(run.stdout.match(/checked parent metadata/g)).toHaveLength(6);
+  expect(run.stdout).toContain(
+    '| Unproven | mismatch / pass | unsupported-oracle.',
+  );
+  expect(run.stdout).not.toContain('| Proven |');
+});

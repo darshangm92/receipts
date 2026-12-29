@@ -1,14 +1,14 @@
+import { ancestry } from './ancestry.ts';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { discover } from '../../core/src/evidence/discover.ts';
-import { pins } from '../../core/src/evidence/profile.ts';
 import { hash, sha } from '../../core/src/contracts/records.ts';
 import {
   sourceDigest,
   Source,
   reconcile,
 } from '../../core/src/claims/proposals.ts';
-import { digest, requireCheck } from './archive.ts';
+import { requireCheck } from './archive.ts';
 import { integer, type Api, type Pr } from './github.ts';
 
 export const workflowPath = '.github/workflows/receipts-evaluate.yml';
@@ -34,6 +34,7 @@ const entry = z.object({
   sha,
 });
 const Tree = z.object({
+  sha,
   truncated: z.literal(false),
   tree: z.array(entry).max(16000),
 });
@@ -45,6 +46,7 @@ async function tree(api: Api, revision: string) {
   const result = Tree.parse(
     await api.read('git/trees/' + sha.parse(revision) + '?recursive=1'),
   );
+  requireCheck(result.sha === revision, 'TREE_IDENTITY');
   const entries = new Map<string, Entry>();
   for (const row of result.tree) {
     requireCheck(!entries.has(row.path), 'DUPLICATE_PATH');
@@ -77,18 +79,15 @@ async function blob(api: Api, row: Entry | undefined, maximum: number) {
   );
 }
 export async function snapshot(api: Api, pr: Pr, trustedWorkflow: string) {
-  const comparison = z
-    .object({
-      base_commit: z.object({ sha }),
-      merge_base_commit: z.object({ sha }),
-    })
-    .parse(await api.read('compare/' + pr.base.sha + '...' + pr.head.sha));
-  requireCheck(comparison.base_commit.sha === pr.base.sha, 'COMPARE_BASE');
-  const mergeBase = comparison.merge_base_commit.sha;
+  const { mergeBase, baseTree, headTree, tipTree } = await ancestry(
+    api,
+    pr.base.sha,
+    pr.head.sha,
+  );
   const [base, head, tip] = await Promise.all([
-    tree(api, mergeBase),
-    tree(api, pr.head.sha),
-    tree(api, pr.base.sha),
+    tree(api, baseTree),
+    tree(api, headTree),
+    tree(api, tipTree),
   ]);
   for (const t of [base, head, tip])
     requireCheck(
@@ -158,12 +157,6 @@ export function prSource(pr: Pr) {
 }
 export function sourceHash(pr: Pr) {
   return sourceDigest(prSource(pr));
-}
-export function knownDefect(s: Snapshot, target: string) {
-  return (
-    target === 'src/pricing.ts#quantityTotal' &&
-    digest(s.files.base['src/pricing.ts'] ?? '') === pins.base
-  );
 }
 export function declarations(pr: Pr, s: Snapshot) {
   const source = prSource(pr);

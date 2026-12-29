@@ -11,7 +11,6 @@ import { Observation, type Attempt } from './isolation.ts';
 import {
   Identity,
   declarations,
-  knownDefect,
   snapshot,
   sourceHash,
   workflowPath,
@@ -185,7 +184,7 @@ export function reassess(ctx: Context, input: unknown) {
       after: t.after,
       base: row.base,
       head: row.head,
-      defectiveBase: knownDefect(ctx.data, t.example.target),
+      baseDigest: digest(ctx.data.files.base['src/pricing.ts'] ?? ''),
     };
   });
   return assessClaims({
@@ -340,6 +339,20 @@ export async function publish(api: Api, p: Policy, t: Trigger) {
     isDeepStrictEqual((await context(api, p, t)).identity, id),
     'STALE_PUBLICATION',
   );
+  async function write(target: string, method: 'PATCH' | 'POST') {
+    // The graph and the owned-comment read may take time. Refresh the
+    // destination after those reads, even if the head SHA stayed constant.
+    const live = Pr.parse(await api.read('pulls/' + id.pr));
+    requireCheck(
+      live.number === id.pr &&
+        sameRepo(live, p.id, p.repository, p.branch) &&
+        live.base.sha === id.base &&
+        live.head.sha === id.head &&
+        sourceHash(live) === id.source,
+      'STALE_PUBLICATION',
+    );
+    await api.write(target, method, body);
+  }
   if (current) {
     const target = 'issues/comments/' + current.id;
     const fresh = Comment.parse(await api.read(target));
@@ -354,6 +367,6 @@ export async function publish(api: Api, p: Policy, t: Trigger) {
           (Number(stamp[1]) === t.run && Number(stamp[2]) <= t.attempt)),
       'OLDER_RUN',
     );
-    if (fresh.body !== body) await api.write(target, 'PATCH', body);
-  } else await api.write(path, 'POST', body);
+    if (fresh.body !== body) await write(target, 'PATCH');
+  } else await write(path, 'POST');
 }

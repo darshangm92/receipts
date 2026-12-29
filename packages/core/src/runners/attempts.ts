@@ -1,3 +1,5 @@
+import { history } from '../evidence/history.ts';
+import { hash } from '../contracts/records.ts';
 import { z } from 'zod';
 import { amount, caseId, Example, key, unique } from '../claims/explicit.ts';
 import { discover, type Site } from '../evidence/discover.ts';
@@ -40,7 +42,9 @@ const Test = z.strictObject({
   // Attempt slots are ordered. No synthesis of missing attempts.
   base: runs,
   head: runs,
-  defectiveBase: z.boolean(),
+  // Older stipulated records include this flag. It grants no authority.
+  defectiveBase: z.boolean().optional(),
+  baseDigest: hash.optional(),
 });
 export type Test = z.infer<typeof Test>;
 export const Suite = z
@@ -108,7 +112,7 @@ export function observe(test: Test) {
     id: test.id,
     path: test.path,
     site,
-    defectiveBase: test.defectiveBase,
+    history: history(test.baseDigest, site.example, actual(test.base)),
     base: classifyAttempts(site, test.base),
     head: classifyAttempts(site, test.head),
     evidenceIds: evidence(test).map((row) => row.id),

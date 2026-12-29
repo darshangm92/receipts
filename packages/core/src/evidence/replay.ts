@@ -8,7 +8,7 @@ import { assessClaims, AssessmentInput } from '../contracts/assessment.ts';
 import { regular, digest } from '../git/files.ts';
 import type { Event } from '../runners/attempts.ts';
 
-// Only verified fixture receipts enter the regression adapter.
+// Only internally consistent, feasible fixture records enter the regression adapter.
 export function fromReceipt(input: unknown) {
   const r = Receipt.parse(input);
   return regressionInput(r);
@@ -65,7 +65,7 @@ function regressionInput(r: Receipt) {
         after: bytes.toString('utf8'),
         base: attempts('base'),
         head: attempts('head'),
-        defectiveBase: true,
+        baseDigest: r.selection.production.base,
       },
     ],
   });
@@ -137,6 +137,12 @@ export function replay(text: string) {
   return {
     version: 1,
     source: 'local-trusted-fixture',
+    provenance: {
+      version: 1,
+      kind: 'recorded',
+      authenticated: false,
+      fresh: false,
+    } as const,
     recorded: receipt.optional.coverage,
     mutation: receipt.optional.mutation,
     input,

@@ -41,6 +41,13 @@ export function advisory(
   return [
     '# Advisory assessment · ' +
       (provenance.includes(source) ? source : 'unavailable'),
+    ...(source === 'replay of local-trusted-fixture'
+      ? [
+          'Recorded fixture v1. Operands checked, producer and revision IDs unauthenticated. No fresh execution.',
+        ]
+      : source === 'replay of stipulated'
+        ? ['Synthetic inputs. No execution.']
+        : []),
     overall.status + ' · priority ' + (overall.priority ?? 'none'),
     priorities.map((v) => v + ' ' + String(overall.counts[v])).join(' · '),
     '',

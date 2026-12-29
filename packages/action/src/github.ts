@@ -8,7 +8,7 @@ export const slug = z
   .max(150)
   .regex(/^[a-z\d][a-z\d-]*\/[a-z\d_-][a-z\d._-]*$/i);
 export interface Api {
-  read(path: string): Promise<unknown>;
+  read(path: string, signal?: AbortSignal): Promise<unknown>;
   archive(id: number): Promise<Buffer>;
   write(path: string, method: 'PATCH' | 'POST', body: string): Promise<void>;
 }
@@ -48,7 +48,9 @@ export function github(repository: string, token: string): Api {
         ...init,
         headers,
         redirect: 'manual',
-        signal: AbortSignal.timeout(15000),
+        signal: init?.signal
+          ? AbortSignal.any([init.signal, AbortSignal.timeout(15000)])
+          : AbortSignal.timeout(15000),
       });
       if (
         init?.method ||
@@ -60,9 +62,14 @@ export function github(repository: string, token: string): Api {
     }
   };
   return {
-    async read(path) {
+    async read(path, signal) {
       return JSON.parse(
-        (await bounded(await request(path), 4 * limit)).toString('utf8'),
+        (
+          await bounded(
+            await request(path, signal ? { signal } : undefined),
+            4 * limit,
+          )
+        ).toString('utf8'),
       ) as unknown;
     },
     async archive(id) {

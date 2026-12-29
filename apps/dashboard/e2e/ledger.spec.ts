@@ -1,4 +1,23 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+async function localDetail(page: Page, id: string, verdict: string) {
+  const heading =
+    id === 'boundary'
+      ? 'The inclusive ten-unit tier now totals 90000 paise.'
+      : 'The eleven-unit test detects the old tier defect.';
+  const detail = page.getByRole('main').filter({
+    has: page.getByRole('heading', { level: 1, name: heading, exact: true }),
+  });
+  await expect(
+    detail.getByRole('link', { name: id, exact: true }),
+  ).toHaveAttribute('href', '#/receipts/' + id);
+  await expect(
+    detail.getByText(id + '-1', { exact: true }).filter({ visible: true }),
+  ).toBeVisible();
+  await expect(detail.getByText('Local demonstration')).toBeVisible();
+  await expect(detail.getByText(verdict, { exact: false })).toBeVisible();
+  return detail;
+}
 
 for (const [units, id, caseId, verdict, base, head, reason] of [
   [
@@ -32,14 +51,14 @@ for (const [units, id, caseId, verdict, base, head, reason] of [
     await expect(page).toHaveURL(
       new RegExp('/receipts/#/receipts/' + id + '/' + id + '-1$'),
     );
-    await expect(page.getByText(verdict, { exact: false })).toBeVisible();
-    await expect(page.getByText('Local demonstration')).toBeVisible();
-    await expect(page.getByText(caseId, { exact: true })).toBeVisible();
+    const detail = await localDetail(page, id, verdict);
+    await expect(detail).toBeFocused();
+    await expect(detail.getByText(caseId, { exact: true })).toBeVisible();
     await expect(
-      page.getByText('Expected ' + head, { exact: false }),
+      detail.getByText('Expected ' + head, { exact: false }),
     ).toBeVisible();
     for (const n of [1, 2]) {
-      const row = page
+      const row = detail
         .getByRole('row')
         .filter({ has: page.getByRole('rowheader', { name: String(n) }) });
       await expect(row.getByRole('cell')).toHaveText([
@@ -47,12 +66,20 @@ for (const [units, id, caseId, verdict, base, head, reason] of [
         head + 'Pass',
       ]);
     }
-    await page.getByText('Source and reproduction').click();
+    await detail.getByText('Source and reproduction').click();
     await expect(
-      page.getByText('direct-regression v1.0.0 · ' + reason),
+      detail
+        .getByRole('definition')
+        .filter({ hasText: new RegExp('^' + id + '-1$') }),
     ).toBeVisible();
-    await expect(page.getByText('npm run demo -- ' + id)).toBeVisible();
-    const source = page.getByRole('link', {
+    await expect(
+      detail.getByText('base-1, base-2, head-1, head-2'),
+    ).toBeVisible();
+    await expect(
+      detail.getByText('direct-regression v1.0.0 · ' + reason),
+    ).toBeVisible();
+    await expect(detail.getByText('npm run demo -- ' + id)).toBeVisible();
+    const source = detail.getByRole('link', {
       name: 'fixtures/mini-cpq/scenarios/' + id + '.ts',
     });
     const href = await source.evaluate((link: HTMLAnchorElement) => link.href);
@@ -66,7 +93,7 @@ for (const [units, id, caseId, verdict, base, head, reason] of [
         ')',
     );
     await expect(
-      page.getByText('evidence/p3/' + id + '/receipt.json'),
+      detail.getByText('evidence/p3/' + id + '/receipt.json'),
     ).toBeVisible();
     await page.goBack();
     await expect(
@@ -75,10 +102,14 @@ for (const [units, id, caseId, verdict, base, head, reason] of [
     await expect(page.getByLabel('Quantity', { exact: true })).toHaveValue(
       String(units),
     );
+    await expect(page.getByRole('main')).toBeFocused();
     await page.goForward();
-    await expect(page.getByRole('table')).toBeVisible();
+    await localDetail(page, id, verdict);
+    await expect(detail.getByRole('table')).toBeVisible();
+    await expect(detail).toBeFocused();
     await page.reload();
-    await expect(page.getByRole('table')).toBeVisible();
+    await localDetail(page, id, verdict);
+    await expect(detail.getByRole('table')).toBeVisible();
   });
 }
 
@@ -205,4 +236,56 @@ test('missing and invalid records do not become samples', async ({ page }) => {
   await expect(
     page.getByRole('link', { name: 'boundary', exact: true }),
   ).toHaveCount(0);
+});
+test('delayed hash notification leaves both quote badges until the local claim renders', async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    window.addEventListener('hashchange', (e) => e.stopImmediatePropagation(), {
+      once: true,
+    }),
+  );
+  await page.goto('./');
+  await page.getByRole('button', { name: '11 units' }).click();
+  await page.getByRole('link', { name: 'Inspect local 11-unit claim' }).click();
+  await expect(page).toHaveURL(/already-green-1$/);
+  await expect(page.getByText('Contradicted')).toHaveCount(2);
+  const destination = localDetail(page, 'already-green', 'Contradicted');
+  await expect(
+    page.getByRole('heading', { name: 'Quote calculator' }),
+  ).toBeVisible();
+  await page.evaluate(() =>
+    window.dispatchEvent(new HashChangeEvent('hashchange')),
+  );
+  await destination;
+  await expect(page.getByRole('main')).toBeFocused();
+});
+test('rapid changes during delayed ledger loading settle on the requested claim', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const gate = Promise.withResolvers<undefined>();
+  await page.route('**/ledger/index.json', async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  await page.goto('./#/receipts/boundary/boundary-1');
+  await expect(page.getByRole('status')).toHaveText('Loading receipts\u2026');
+  await page.evaluate(() => {
+    location.hash = '/receipts/hosted-boundary/claim-1';
+    location.hash = '/receipts/already-green/already-green-1';
+  });
+  gate.resolve(undefined);
+  await localDetail(page, 'already-green', 'Contradicted');
+  await page.goBack();
+  const main = page.getByRole('main').filter({
+    has: page.getByRole('link', { name: 'hosted-boundary', exact: true }),
+  });
+  await expect(main.getByText('Hosted workflow')).toBeVisible();
+  await expect(
+    main.getByText('boundary/boundary', { exact: true }),
+  ).toBeVisible();
+  await expect(main.getByText('Proven')).toBeVisible();
+  await page.goForward();
+  await localDetail(page, 'already-green', 'Contradicted');
 });

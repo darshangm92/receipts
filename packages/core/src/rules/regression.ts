@@ -1,3 +1,4 @@
+import { history } from '../evidence/history.ts';
 import {
   Claim,
   Decision,
@@ -10,6 +11,7 @@ export function assess(
   claim: Claim,
   refs: Revisions,
   observations: readonly Observation[],
+  baseDigest?: string,
 ) {
   Claim.parse(claim);
   Revisions.parse(refs);
@@ -52,6 +54,11 @@ export function assess(
       nextAction,
     });
   }
+  const relation = history(
+    baseDigest,
+    { target: claim.target, args: [claim.input], expected: claim.expected },
+    base.actual,
+  );
   let decision: Decision;
   if (!stable)
     decision = decide(
@@ -65,6 +72,12 @@ export function assess(
       'head-mismatch',
       'Investigate the comparison.',
     );
+  else if (
+    claim.type === 'detection' &&
+    relation !== 'affected' &&
+    relation !== 'unaffected'
+  )
+    decision = decide('Unproven', relation, 'Investigate the comparison.');
   else if (claim.type === 'detection' && base.outcome === 'pass')
     decision = decide(
       'Contradicted',

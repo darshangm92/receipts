@@ -16,6 +16,8 @@ export function markdown(input: unknown): string {
     '',
     'Local trusted fixture · Advisory · One claim · ' + r.checks[0].status,
     '',
+    'Fixture operands checked. Record alone is not proof of execution (producer not authenticated).',
+    '',
     c.id + ' — ' + c.excerpt,
     '',
     'Case `' +

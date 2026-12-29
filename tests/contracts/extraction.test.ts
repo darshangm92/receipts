@@ -1,3 +1,4 @@
+import { extractionReference } from '../../scripts/extraction-reference.ts';
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import {
@@ -126,7 +127,7 @@ it('reconciles two source spans and uses only archived evidence for both decisio
     'Proven',
   ]);
   expect(report.markdown).toContain('boundary/ten (mismatch / pass)');
-  expect(report).toEqual(JSON.parse(read('p5/report.json')));
+  expect(report).toEqual(extractionReference());
   const again = await evaluateExtraction(
     source,
     recorded('replay', record),

@@ -1,3 +1,4 @@
+import { extractionReference } from './extraction-reference.ts';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -12,7 +13,7 @@ const replayArgs = [
   'evidence/p5/recording.json',
   'evidence/p3/boundary/receipt.json',
 ];
-const archive = JSON.parse(readFileSync('evidence/p5/report.json', 'utf8'));
+const archive = extractionReference();
 const compiled = 'dist/packages/cli/src/extraction.js';
 
 function check(label, command, args, entry, mode, probe = false) {

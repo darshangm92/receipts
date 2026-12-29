@@ -1,3 +1,4 @@
+import { tierOperands } from '../evidence/history.ts';
 import { coveragePins } from '../evidence/coverage/pins.ts';
 import { z } from 'zod';
 import {
@@ -84,7 +85,24 @@ export const Receipt = extended.refine((r) => {
   try {
     const name = r.reproduce.scenario;
     const claim = declaration(name);
-    const { decision, check } = assess(claim, r.revisions, r.observations);
+    // A coherent assertion can still be impossible on these immutable
+    // programs. Both reviewed heads agree on the selected inputs.
+    const price = tierOperands(claim.input);
+    if (
+      !price ||
+      claim.expected !== price.expected ||
+      r.observations.some(
+        (o) =>
+          o.actual !== (o.revision === 'base' ? price.base : price.expected),
+      )
+    )
+      return false;
+    const { decision, check } = assess(
+      claim,
+      r.revisions,
+      r.observations,
+      r.selection.production.base,
+    );
     const s = r.selection;
     const coverage = r.optional.coverage;
     const mutation = r.optional.mutation;

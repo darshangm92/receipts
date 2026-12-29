@@ -53,7 +53,12 @@ async function evaluateFixture(
       : undefined,
   );
   if (limits.signal?.aborted && !mutate) throw new Error('CANCELLED');
-  const { check, decision } = assess(claim, refs, observations);
+  const { check, decision } = assess(
+    claim,
+    refs,
+    observations,
+    selection.production.base,
+  );
   return Receipt.parse({
     version: 1,
     evaluator: '0.1.0',

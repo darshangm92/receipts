@@ -190,9 +190,15 @@ it('requires a known defective base for a detection claim and separates it from 
   const { claim, test, decision } = fixture();
   claim.type = 'detection';
   expect(decision()?.verdict).toBe('Proven');
+  const green = fromReceipt(
+    JSON.parse(readFileSync('evidence/p3/already-green/receipt.json', 'utf8')),
+  );
+  expect(assessClaims(green).decisions[0]?.verdict).toBe('Contradicted');
   test.base = test.head;
-  expect(decision()?.verdict).toBe('Contradicted');
-  test.defectiveBase = false;
+  // A pass at ten contradicts the pinned seed itself and cannot support either strong verdict.
+  expect(decision()?.reason).toBe('inconsistent-base');
+  test.baseDigest = '0'.repeat(64);
+  test.defectiveBase = true;
   expect(decision()?.verdict).toBe('Unproven');
   claim.type = 'fix';
   expect(decision()?.verdict).toBe('Weak');
@@ -555,4 +561,53 @@ it('keeps an independently proven example partial when its optional control conf
     reason: 'conflicting-control',
   });
   expect(assessClaims(input).overall.status).toBe('partial');
+});
+it('does not transfer historical support to altered arguments, target, profile or other cases', () => {
+  const { claim, decision, test, input } = fixture();
+  claim.type = 'detection';
+  claim.examples = [
+    { target: 'src/pricing.ts#quantityTotal', args: [11], expected: 99000 },
+  ];
+  expect(decision()).toMatchObject({ verdict: 'Unproven', evidenceIds: [] });
+  claim.examples = [
+    { target: 'src/policies.ts#combinedTotal', args: [10], expected: 90000 },
+  ];
+  expect(decision()).toMatchObject({ verdict: 'Unproven', links: [] });
+  claim.examples = [
+    { target: 'src/pricing.ts#quantityTotal', args: [10], expected: 90000 },
+  ];
+  claim.refs = ['other/case'];
+  expect(decision()).toMatchObject({ verdict: 'Unproven', links: [] });
+  claim.refs = [test.id];
+  test.baseDigest = 'f'.repeat(64);
+  expect(decision()).toMatchObject({
+    verdict: 'Unproven',
+    reason: 'unconfirmed-base',
+  });
+  delete test.baseDigest;
+  test.defectiveBase = true;
+  expect(decision()).toMatchObject({
+    verdict: 'Unproven',
+    reason: 'unconfirmed-base',
+  });
+  expect(() =>
+    assessClaims({ ...input, tests: [{ ...test, history: 'affected' }] }),
+  ).toThrow();
+});
+it('withholds detection when an unreferenced peer conflicts or an attempt is flaky', () => {
+  const { claim, decision, test, input } = fixture();
+  claim.type = 'detection';
+  input.tests.push({
+    ...test,
+    id: 'another/ten',
+    path: 'scenarios/another.test.ts',
+    base: test.head,
+  });
+  expect(decision()).toMatchObject({
+    verdict: 'Unproven',
+    reason: 'conflicting-results',
+  });
+  input.tests.pop();
+  test.head = test.head.slice(0, 1).concat(test.base.slice(0, 1));
+  expect(decision()).toMatchObject({ verdict: 'Unproven', reason: 'flaky' });
 });

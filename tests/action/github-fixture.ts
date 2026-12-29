@@ -46,7 +46,7 @@ export function archive(
   end.writeUInt32LE(local.length + name.length + data.length + tail.length, 16);
   return Buffer.concat([local, name, data, tail, central, name, end]);
 }
-export async function fixture() {
+export async function fixture(quantity = 10, expected = 90000) {
   const p: Policy = {
     repository: 'owner/repo',
     id: 22,
@@ -105,11 +105,24 @@ export async function fixture() {
     fresh = blob(production, readFileSync(production, 'utf8'));
   const test = blob(
     'fixtures/mini-cpq/scenarios/boundary.test.ts',
-    readFileSync('fixtures/mini-cpq/scenarios/boundary.ts', 'utf8'),
+    readFileSync('fixtures/mini-cpq/scenarios/boundary.ts', 'utf8')
+      .replace('Total(10)', 'Total(' + quantity + ')')
+      .replace('90000', String(expected)),
   );
-  const headTree = { truncated: false, tree: [workflow, fresh, test] };
+  for (const sha of [base, head, merge])
+    routes.set('git/commits/' + sha, {
+      sha,
+      tree: { sha },
+      parents: sha === merge ? [] : [{ sha: merge }],
+    });
+  const headTree = {
+    sha: head,
+    truncated: false,
+    tree: [workflow, fresh, test],
+  };
   for (const ref of [base, merge])
     routes.set('git/trees/' + ref + '?recursive=1', {
+      sha: ref,
       truncated: false,
       tree: [workflow, old],
     });

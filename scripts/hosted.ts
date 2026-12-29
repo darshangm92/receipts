@@ -36,6 +36,11 @@ import { hash, sha } from '../packages/core/src/contracts/records.ts';
 import { pins } from '../packages/core/src/evidence/profile.ts';
 import { record as ledgerRecord } from '../apps/dashboard/src/ledger.ts';
 import { isEntry } from './entry.ts';
+import {
+  childFailure,
+  runVerification,
+  sanitizedError,
+} from './verification.ts';
 
 const attempt = z.strictObject({
   identity: Identity,
@@ -95,29 +100,89 @@ export function approvedRepository() {
   return slug.parse(process.env.RECEIPTS_APPROVED_REPOSITORY);
 }
 
-export function readApi(repository: string): Api {
+interface HostedApi extends Api {
+  // Resolves only after verifying the first page is terminal.
+  readComments(pr: number): Promise<unknown>;
+}
+
+function github(args: string[], maxBuffer: number, timeout: number) {
+  try {
+    return execFileSync('gh', args, {
+      maxBuffer,
+      timeout,
+      windowsHide: true,
+      stdio: 'pipe',
+    });
+  } catch (error) {
+    throw sanitizedError('API_' + childFailure(error));
+  }
+}
+
+function decode(bytes: Buffer) {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    throw new Error('INVALID_RESPONSE');
+  }
+}
+
+function json(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error('INVALID_RESPONSE');
+  }
+}
+
+function terminalPage(response: string) {
+  const separator = response.includes('\r\n') ? '\r\n' : '\n';
+  const end = response.indexOf(separator + separator);
+  requireCheck(end > 0, 'COMMENT_LIST');
+  const [status, ...headers] = response.slice(0, end).split(separator);
+  requireCheck(
+    status && /^HTTP\/(?:1\.1|2(?:\.0)?) 200(?: OK)?$/.test(status),
+    'COMMENT_LIST',
+  );
+  // Page one has no previous page. Reject *any* Link rather than parse or
+  // follow untrusted targets. Reject malformed and folded fields as well.
+  for (const header of headers) {
+    requireCheck(
+      /^[A-Za-z0-9-]+:[\t\x20-\x7e]*$/.test(header) &&
+        !/^(?:link|content-range|x-next-page|x-total-pages):/i.test(header),
+      'COMMENT_LIST',
+    );
+  }
+  return json(response.slice(end + 2 * separator.length));
+}
+
+export function readApi(repository: string): HostedApi {
   requireCheck(repository === approvedRepository(), 'APPROVED_REPOSITORY');
-  function get(path: string, maxBuffer: number) {
+  function get(path: string, maxBuffer: number, headers = false) {
     requireCheck(
       /^[A-Za-z0-9_/?=&.-]+$/.test(path) && !path.split('/').includes('..'),
       'API_PATH',
     );
-    return execFileSync(
-      'gh',
+    return github(
       [
         'api',
         '--hostname',
         'github.com',
         '--method',
         'GET',
+        ...(headers ? ['--include'] : []),
         'repos/' + repository + '/' + path,
       ],
-      { maxBuffer, timeout: 30000, windowsHide: true, stdio: 'pipe' },
+      maxBuffer,
+      30000,
     );
   }
   return {
     async read(path) {
-      return JSON.parse(get(path, 4 * limit).toString('utf8'));
+      return json(decode(get(path, 4 * limit)));
+    },
+    async readComments(pr) {
+      const path = 'issues/' + integer.parse(pr) + '/comments?per_page=100';
+      return terminalPage(decode(get(path, 4 * limit, true)));
     },
     async archive(id) {
       return get(
@@ -165,6 +230,27 @@ const artifact = z.object({
 type AttemptRecord = z.infer<typeof attempt>;
 type FirstCapture = { bytes: Buffer; log: string };
 
+function matchesRun(
+  run: z.infer<typeof historicalRun>,
+  policy: Policy,
+  id: Identity,
+) {
+  const [link] = run.pull_requests;
+  const repoIdentity = { id: policy.id, full_name: policy.repository };
+  return (
+    isDeepStrictEqual(run.repository, repoIdentity) &&
+    isDeepStrictEqual(run.head_repository, repoIdentity) &&
+    run.id === id.run &&
+    run.run_attempt === id.attempt &&
+    run.workflow_id === id.workflow &&
+    run.head_sha === id.head &&
+    link.number === id.pr &&
+    link.head.sha === id.head &&
+    link.head.repo.id === policy.id &&
+    link.base.repo.id === policy.id
+  );
+}
+
 async function inspectAttempt(
   api: Api,
   policy: Policy,
@@ -177,19 +263,8 @@ async function inspectAttempt(
     await api.read('actions/runs/' + id.run + '/attempts/' + id.attempt),
   );
   const [link] = run.pull_requests;
-  const repoIdentity = { id: policy.id, full_name: policy.repository };
   requireCheck(
-    isDeepStrictEqual(run.repository, repoIdentity) &&
-      isDeepStrictEqual(run.head_repository, repoIdentity) &&
-      run.id === id.run &&
-      run.run_attempt === id.attempt &&
-      run.workflow_id === id.workflow &&
-      run.head_sha === id.head &&
-      link.number === id.pr &&
-      link.head.sha === id.head &&
-      link.base.sha === id.base &&
-      link.head.repo.id === policy.id &&
-      link.base.repo.id === policy.id,
+    matchesRun(run, policy, id) && link.base.sha === id.base,
     'RUN_PROVENANCE',
   );
   const workflow = z
@@ -268,9 +343,7 @@ async function inspectAttempt(
     bytes = receiptBytes(zip, record.zipDigest);
   }
   requireCheck(digest(bytes) === record.receiptDigest, 'RECEIPT_DIGEST');
-  const payload: unknown = JSON.parse(
-    new TextDecoder('utf-8', { fatal: true }).decode(bytes),
-  );
+  const payload = json(decode(bytes));
   const report = reassess({ pr, data, identity: id }, payload);
   const [decision] = report.decisions;
   requireCheck(
@@ -336,43 +409,52 @@ async function inspectAttempt(
 // A full first page cannot establish uniqueness. Mirror the publisher's
 // ownership boundary and reread the recorded target to catch intervening edits.
 async function currentAdvisory(
-  api: Api,
+  api: HostedApi,
   policy: Policy,
   id: Identity,
   body: string,
   recordedId?: number,
 ) {
-  async function read(path: string) {
+  async function read(request: () => Promise<unknown>) {
     try {
-      return await api.read(path);
-    } catch {
+      return await request();
+    } catch (error) {
+      if (
+        error instanceof Error &&
+        ['COMMENT_LIST', 'API_TIMEOUT', 'API_SIZE'].includes(error.message)
+      )
+        throw sanitizedError(error.message);
       // A failed transport or JSON parse can include untrusted response bytes.
-      throw new Error('ADVISORY_READ');
+      throw sanitizedError('ADVISORY_READ');
     }
   }
-  const latest = historicalRun.safeParse(await read('actions/runs/' + id.run));
+  const latest = historicalRun.safeParse(
+    await read(() => api.read('actions/runs/' + id.run)),
+  );
   requireCheck(
-    latest.success &&
-      latest.data.id === id.run &&
-      latest.data.repository.id === policy.id &&
-      latest.data.head_sha === id.head &&
-      latest.data.pull_requests[0].number === id.pr &&
-      latest.data.run_attempt === id.attempt,
+    latest.success && matchesRun(latest.data, policy, id),
     'STALE_ATTEMPT',
   );
   const listing = z
     .array(Comment)
     .max(99)
-    .safeParse(await read('issues/' + id.pr + '/comments?per_page=100'));
-  requireCheck(listing.success, 'COMMENT_LIST');
+    .safeParse(await read(() => api.readComments(id.pr)));
+  requireCheck(
+    listing.success &&
+      new Set(listing.data.map((c) => c.id)).size === listing.data.length,
+    'COMMENT_LIST',
+  );
   const url =
     'https://api.github.com/repos/' + policy.repository + '/issues/' + id.pr;
+  requireCheck(
+    listing.data.every((c) => c.issue_url === url),
+    'CURRENT_ADVISORY',
+  );
   const matches = listing.data.filter(
     (c) =>
       c.user.id === 41898282 &&
       c.user.type === 'Bot' &&
       c.user.login === 'github-actions[bot]' &&
-      c.issue_url === url &&
       c.body.startsWith(
         '<!-- receipts-advisory-v1 ' + policy.id + ' ' + id.pr + ' ',
       ),
@@ -384,7 +466,9 @@ async function currentAdvisory(
       (recordedId === undefined || comment.id === recordedId),
     'CURRENT_ADVISORY',
   );
-  const fresh = Comment.safeParse(await read('issues/comments/' + comment.id));
+  const fresh = Comment.safeParse(
+    await read(() => api.read('issues/comments/' + comment.id)),
+  );
   requireCheck(
     fresh.success && isDeepStrictEqual(fresh.data, comment),
     'CURRENT_ADVISORY',
@@ -393,7 +477,7 @@ async function currentAdvisory(
 }
 
 export async function checkAttempt(
-  api: Api,
+  api: HostedApi,
   policy: Policy,
   scenario: 'boundary' | 'already-green',
   record: AttemptRecord,
@@ -432,24 +516,21 @@ export async function verifyHosted() {
         t.identity.attempt === 1
           ? {
               bytes: archived,
-              log: execFileSync(
-                'gh',
-                [
-                  'run',
-                  'view',
-                  String(t.identity.run),
-                  '--attempt',
-                  '1',
-                  '--repo',
-                  m.policy.repository,
-                  '--log',
-                ],
-                {
-                  encoding: 'utf8',
-                  timeout: 60000,
-                  maxBuffer: 4 * limit,
-                  windowsHide: true,
-                },
+              log: decode(
+                github(
+                  [
+                    'run',
+                    'view',
+                    String(t.identity.run),
+                    '--attempt',
+                    '1',
+                    '--repo',
+                    m.policy.repository,
+                    '--log',
+                  ],
+                  4 * limit,
+                  60000,
+                ),
               ),
             }
           : undefined;
@@ -485,7 +566,7 @@ export async function verifyHosted() {
   }
 }
 export async function captureAttempt(
-  api: Api,
+  api: HostedApi,
   policy: Policy,
   scenario: 'boundary' | 'already-green',
   run: number,
@@ -516,7 +597,7 @@ export async function captureAttempt(
   requireCheck(expected === body, 'CURRENT_ADVISORY');
   return { measured, observation, bytes };
 }
-if (isEntry(import.meta)) {
+async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0) await verifyHosted();
   else {
@@ -552,3 +633,4 @@ if (isEntry(import.meta)) {
     console.log('Validated attempt saved in', folder);
   }
 }
+if (isEntry(import.meta)) await runVerification(main);

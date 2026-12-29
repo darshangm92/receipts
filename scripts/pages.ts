@@ -8,6 +8,7 @@ import { sha } from '../packages/core/src/contracts/records.ts';
 import { index, record, reviewedIndex } from '../apps/dashboard/src/ledger.ts';
 import { approvedRepository, hosted, readApi, reviewedJson } from './hosted.ts';
 import { isEntry } from './entry.ts';
+import { runVerification } from './verification.ts';
 
 export function pagesUrl(repository: string) {
   const match = /^([a-z\d](?:[a-z\d-]{0,37}[a-z\d])?)\/receipts$/i.exec(
@@ -167,4 +168,4 @@ export async function verifyPages() {
     await browser.close();
   }
 }
-if (isEntry(import.meta)) await verifyPages();
+if (isEntry(import.meta)) await runVerification(verifyPages);

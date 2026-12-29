@@ -1,8 +1,31 @@
-import { expect, it } from 'vitest';
-import { captureAttempt, checkAttempt, hosted } from '../scripts/hosted.ts';
+import { afterEach, expect, it, vi } from 'vitest';
+import {
+  captureAttempt,
+  checkAttempt,
+  hosted,
+  readApi,
+} from '../scripts/hosted.ts';
 import { pagesUrl } from '../scripts/pages.ts';
 import { publish } from '../packages/action/src/report.ts';
 import { fixture } from './action/github-fixture.ts';
+
+const cli = vi.hoisted(() =>
+  vi.fn<
+    (
+      cmd: string,
+      args: string[],
+      options: { timeout: number; maxBuffer: number; stdio: string },
+    ) => Buffer
+  >(),
+);
+vi.mock('node:child_process', async (original) => ({
+  ...(await original<typeof import('node:child_process')>()),
+  execFileSync: cli,
+}));
+afterEach(() => {
+  vi.unstubAllEnvs();
+  cli.mockReset();
+});
 
 async function prepared() {
   const f = await fixture();
@@ -13,7 +36,14 @@ async function prepared() {
     { type: 'file', sha: f.workflow.sha },
   );
   await publish(f.api, f.p, f.trigger);
-  return f;
+  return {
+    ...f,
+    api: {
+      ...f.api,
+      readComments: (pr: number) =>
+        f.api.read('issues/' + pr + '/comments?per_page=100'),
+    },
+  };
 }
 
 it('captures the current owned advisory and reassesses its downloadable fixture without writing', async () => {
@@ -122,6 +152,9 @@ it.each([
 
 it('accepts the unchanged advisory with a newer base tip and 99 listed comments', async () => {
   const f = await routine();
+  const latest = structuredClone(f.run);
+  for (const link of latest.pull_requests) link.base.sha = '4'.repeat(40);
+  f.routes.set('actions/runs/100', latest);
   f.routes.set('pulls/5', {
     ...f.pr,
     base: { ...f.pr.base, sha: '4'.repeat(40) },
@@ -239,5 +272,201 @@ it('verifies the second attempt after the original comment is updated in place',
   await expect(
     checkAttempt(f.api, f.p, 'boundary', measured),
   ).resolves.toMatchObject({ attempt: 2 });
+  expect(f.writes).toEqual([]);
+});
+
+const terminal = 'HTTP/2.0 200 OK\r\nContent-Type: application/json\r\n\r\n';
+const list = 'issues/5/comments?per_page=100';
+
+async function transport() {
+  const f = await routine();
+  vi.stubEnv('RECEIPTS_APPROVED_REPOSITORY', f.p.repository);
+  const api = readApi(f.p.repository);
+  const zip = await f.api.archive(9);
+  const prefix = 'repos/' + f.p.repository + '/';
+  const page = { headers: terminal, second: [{ ...f.comment, id: 124 }] };
+  const failure = { path: '', code: '' };
+  cli.mockImplementation((_, args) => {
+    const path = args.at(-1)?.slice(prefix.length);
+    if (!path) throw new Error('MISSING_PATH');
+    if (path === failure.path)
+      throw Object.assign(new Error('SYNTHETIC_CANARY'), {
+        code: failure.code,
+      });
+    if (path === 'actions/artifacts/9/zip') return zip;
+    if (path === list + '&page=2')
+      return Buffer.from(JSON.stringify(page.second));
+    const headers =
+      path === list && args.includes('--include') ? page.headers : '';
+    return Buffer.from(headers + JSON.stringify(f.routes.get(path)));
+  });
+  async function verify() {
+    try {
+      return await checkAttempt(api, f.p, 'boundary', f.measured);
+    } finally {
+      expect(f.writes).toEqual([]);
+      for (const [cmd, args, options] of cli.mock.calls) {
+        expect(cmd).toBe('gh');
+        expect(args.slice(0, 5)).toEqual([
+          'api',
+          '--hostname',
+          'github.com',
+          '--method',
+          'GET',
+        ]);
+        expect(args.at(-1)?.startsWith(prefix)).toBe(true);
+        expect(options).toMatchObject({
+          timeout: 30000,
+          stdio: 'pipe',
+          maxBuffer: args.at(-1)?.endsWith('/zip') ? 1049600 : 4194304,
+        });
+      }
+    }
+  }
+  return { ...f, verify, api, page, zip, failure };
+}
+
+it.each([
+  [
+    'short next page',
+    'HTTP/2 200 OK\r\nlInK: <https://api.github.com/repos/owner/repo/issues/5/comments?per_page=100&page=2>; rel="next"\r\n\r\n',
+  ],
+  ['malformed Link', 'HTTP/2 200 OK\nLink: ???\n\n'],
+  ['conflicting headers', 'HTTP/2 200 OK\nLink: \nLINK: broken\n\n'],
+  ['folded header', 'HTTP/2 200 OK\nX: x\n Link: broken\n\n'],
+  ['bad status', 'HTTP/2 206 Partial Content\n\n'],
+  ['no header collection', ''],
+])('rejects %s without following links', async (_, headers) => {
+  const f = await transport();
+  f.page.headers = headers;
+  await expect(f.verify()).rejects.toThrow(/^COMMENT_LIST$/);
+  expect(
+    cli.mock.calls.filter(([, args]) => args.at(-1)?.includes('/comments?')),
+  ).toHaveLength(1);
+  expect(cli.mock.calls.at(-1)?.[1]).toContain('--include');
+});
+
+it('accepts a terminal first page including a copied marker from another user and forbids writes', async () => {
+  const f = await transport();
+  f.comments.push({
+    ...f.comment,
+    id: 124,
+    user: { ...f.comment.user, id: 7 },
+  });
+  await expect(f.verify()).resolves.toMatchObject({ verdict: 'Proven' });
+  const calls = cli.mock.calls.length;
+  await expect(
+    f.api.write('issues/5/comments', 'POST', 'fixture'),
+  ).rejects.toThrow('READ_ONLY');
+  expect(cli).toHaveBeenCalledTimes(calls);
+});
+
+it.each(['duplicate id', 'mixed issues', 'oversized row', 'malformed row'])(
+  'rejects %s alongside a valid advisory',
+  async (change) => {
+    const f = await transport();
+    const other = { ...f.comment, id: 124, body: 'different' };
+    if (change === 'duplicate id') other.id = f.comment.id;
+    if (change === 'mixed issues') other.issue_url += '1';
+    if (change === 'oversized row') other.body = 'x'.repeat(65537);
+    f.routes.set(list, [f.comment, change === 'malformed row' ? {} : other]);
+    await expect(f.verify()).rejects.toThrow(
+      change === 'mixed issues' ? /^CURRENT_ADVISORY$/ : /^COMMENT_LIST$/,
+    );
+  },
+);
+
+it.each([
+  'workflow',
+  'repository name',
+  'head repository',
+  'PR head',
+  'PR head repo',
+  'PR base repo',
+  'PR number',
+])('rejects latest run mismatch in %s', async (change) => {
+  const f = await routine();
+  const run = structuredClone(f.run);
+  const [pr] = run.pull_requests;
+  if (!pr) throw new Error('MISSING_PR');
+  switch (change) {
+    case 'workflow':
+      run.workflow_id++;
+      break;
+    case 'repository name':
+      run.repository = { ...run.repository, full_name: 'other/repo' };
+      break;
+    case 'head repository':
+      run.head_repository = { ...run.head_repository, id: 23 };
+      break;
+    case 'PR head':
+      pr.head.sha = '4'.repeat(40);
+      break;
+    case 'PR head repo':
+      pr.head.repo = { ...pr.head.repo, id: 23 };
+      break;
+    case 'PR base repo':
+      pr.base.repo = { ...pr.base.repo, id: 23 };
+      break;
+    case 'PR number':
+      pr.number++;
+      break;
+  }
+  f.routes.set('actions/runs/100', run);
+  await expect(f.verify()).rejects.toThrow(/^STALE_ATTEMPT$/);
+});
+
+it('rejects changed current PR text even when the head is unchanged', async () => {
+  const f = await routine();
+  f.routes.set('pulls/5', { ...f.pr, body: 'changed' });
+  await expect(f.verify()).rejects.toThrow(/^PR_PROVENANCE$/);
+});
+
+it.each([
+  ['actions/runs/100/attempts/1', 'ETIMEDOUT', 'API_TIMEOUT'],
+  ['pulls/5', 'ENOBUFS', 'API_SIZE'],
+  ['actions/artifacts/9/zip', 'EIO', 'API_UNAVAILABLE'],
+  ['actions/runs/100', 'EIO', 'ADVISORY_READ'],
+  [list, 'EIO', 'ADVISORY_READ'],
+  ['issues/comments/123', 'EIO', 'ADVISORY_READ'],
+])('contains CLI failures at %s', async (path, code, expected) => {
+  const f = await transport();
+  Object.assign(f.failure, { path, code });
+  await expect(f.verify()).rejects.toMatchObject({ message: expected });
+  expect(cli.mock.calls.at(-1)?.[1].at(-1)).toBe(
+    'repos/' + f.p.repository + '/' + path,
+  );
+});
+
+it('rejects corrupted ZIP bytes before decoding', async () => {
+  const f = await transport();
+  f.zip.write('SYNTHETIC_CANARY');
+  await expect(f.verify()).rejects.toThrow(/^ARCHIVE_INTEGRITY$/);
+});
+
+it('checks an archived first attempt without consulting the current run or comments', async () => {
+  const f = await prepared();
+  const { measured, bytes } = await captureAttempt(
+    f.api,
+    f.p,
+    'boundary',
+    100,
+    1,
+  );
+  f.writes.length = 0;
+  f.routes.delete('actions/runs/100');
+  f.routes.delete(list);
+  const prefix =
+    'evaluate\tRun actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\t';
+  const log =
+    prefix +
+    'SHA256 digest of uploaded artifact zip is ' +
+    measured.zipDigest +
+    '\n' +
+    prefix +
+    'Artifact receipts-100-1.zip successfully finalized. Artifact ID 9';
+  await expect(
+    checkAttempt(f.api, f.p, 'boundary', measured, { bytes, log }),
+  ).resolves.toMatchObject({ attempt: 1 });
   expect(f.writes).toEqual([]);
 });

@@ -6,6 +6,8 @@ import {
 } from '../evidence/coverage/contract.ts';
 import type { Assessment } from '../contracts/assessment.ts';
 import { priorities } from '../rules/attribution.ts';
+import { mutationReport } from '../evidence/mutation/render.ts';
+import type { Mutation } from '../evidence/mutation/contract.ts';
 
 const provenance = [
   'local-trusted-fixture',
@@ -33,6 +35,7 @@ export function advisory(
   report: Assessment,
   source: string,
   recorded: Coverage | 'replacement' | 'not run' = 'not run',
+  mutation: Mutation | 'not run' = 'not run',
 ) {
   const { overall, decisions, checks } = report;
   return [
@@ -70,14 +73,20 @@ export function advisory(
       ? []
       : recorded === 'replacement'
         ? [
-            'Regression-only assessment. Recorded coverage is not attributed to replacement claims. Mutation not run.',
+            'Regression-only assessment. Recorded coverage is not attributed to replacement claims. ' +
+              (mutation === 'not run'
+                ? 'Mutation not run.'
+                : 'Recorded mutations are also withheld.'),
           ]
         : [
-            'Recorded coverage · advisory only. Replay did not rerun coverage. Mutation not run.',
+            'Recorded coverage · advisory only. Replay did not rerun coverage.' +
+              (mutation === 'not run' ? ' Mutation not run.' : ''),
             'Selected boundary/ten · ' + recordedSummary(recorded.measurement),
             'Broader control · ' +
               recordedSummary(recorded.comparison.measurement),
-            'Reproduce with `npm run demo -- coverage-gap`.',
+            ...(mutation === 'not run'
+              ? ['Reproduce with `npm run demo -- coverage-gap`.']
+              : mutationReport(mutation, true)),
           ]),
   ].join('\n');
 }

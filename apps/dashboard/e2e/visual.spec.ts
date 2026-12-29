@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import axe from 'axe-core';
 import { readFileSync } from 'node:fs';
 import { parseReceipt } from '../../../packages/core/src/contracts/receipt.ts';
+import { measurement } from '../../../packages/core/src/evidence/mutation/contract.ts';
 import {
   totals,
   type Measurement,
@@ -188,6 +189,128 @@ for (const [name, width, height] of [
     ).toBe(true);
     await check(page, name + '-expanded');
     expect(failures).toEqual([]);
+  });
+}
+
+for (const width of [1280, 768, 375, 320]) {
+  test(`mutation drill-down at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('./#/receipts');
+    await page.getByRole('link', { name: /surviving mutation/ }).click();
+    await expect(page.getByRole('main')).toBeFocused();
+    await expect(page.getByText('Proven', { exact: true })).toBeVisible();
+    const result = page.locator('.mutation-result');
+    await expect(result).toHaveAttribute('aria-live', 'polite');
+    await expect(result).toContainText('survived');
+    await expect(result).toContainText('90000');
+    await expect(
+      page.getByText(/partial · score 5\/8 · completion 8\/12/),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/killed 5 · survived 3 · no coverage 4/),
+    ).toBeVisible();
+    await expect(
+      page.getByText('quantity > 50', { exact: true }).first(),
+    ).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('main').getByRole('link')).toBeFocused();
+    await page.keyboard.press('Tab');
+    const toggle = page.getByRole('checkbox');
+    await expect(toggle).toBeFocused();
+    await expect(toggle).toHaveCSS('outline-style', 'solid');
+    await check(page, 'mutation-' + width);
+    await page.keyboard.press('Space');
+    await expect(result).toContainText('killed');
+    await expect(result).toContainText('450000');
+    await expect(
+      page.getByText(/score 6\/12 .*completion 12\/12/),
+    ).toBeVisible();
+    await expect(page.getByText('Proven', { exact: true })).toBeVisible();
+    await check(page, 'wholesale-' + width);
+    await page.keyboard.press('Tab');
+    await expect(page.getByText('Inspect all 12 mutations')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.mutation-item')).toHaveCount(12);
+    await expect(page.locator('.mutation-item').last()).toContainText(
+      'freight(50)',
+    );
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await expect(
+      page.getByText('npm run demo -- surviving-mutant'),
+    ).toBeVisible();
+    await check(page, 'inventory-' + width);
+    await page.reload();
+    await expect(toggle).not.toBeChecked();
+    await expect(result).toContainText('survived');
+  });
+}
+for (const state of ['unavailable', 'timeout', 'not run'] as const) {
+  test('synthetic mutation ' + state, async ({ page }) => {
+    const raw = readFileSync('evidence/s2/receipt.json', 'utf8');
+    const r = parseReceipt(raw);
+    const m = r.optional.mutation;
+    if (m === 'not run') throw new Error('MISSING_ARCHIVE');
+    if (state === 'not run') {
+      r.optional.mutation = 'not run';
+      r.reproduce.demo = 'coverage-gap';
+    } else if (state === 'unavailable')
+      m.selected = measurement(
+        'selected',
+        [
+          {
+            group: 'selected',
+            run: 'original',
+            attempt: 1,
+            failure: 'runner failure',
+          },
+        ],
+        [],
+      );
+    else
+      m.selected = measurement(
+        'selected',
+        m.selected.controls,
+        m.selected.results.map((row) => [
+          {
+            group: 'selected',
+            run: row.identity.id,
+            attempt: 1,
+            failure: 'timeout',
+          },
+        ]),
+      );
+    const txt = JSON.stringify(r);
+    parseReceipt(txt);
+    await page.route('**/assets/*.js', async (route) => {
+      const response = await route.fetch(),
+        script = await response.text();
+      const literal = '`' + raw + '`';
+      expect(script.includes(literal)).toBe(true);
+      await route.fulfill({
+        response,
+        body: script.replace(literal, () => JSON.stringify(txt)),
+      });
+    });
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto('./#/surviving-mutant');
+    if (state === 'not run') {
+      await expect(
+        page.getByRole('heading', { name: 'Mutation not run' }),
+      ).toBeVisible();
+      return;
+    }
+    await expect(page.getByText(/score N\/A · completion 0\/12/)).toBeVisible();
+    await expect(page.locator('.mutation-result')).toContainText(
+      state === 'timeout' ? 'timeout' : 'control unavailable',
+    );
+    await expect(page.locator('.mutation-result')).not.toContainText(
+      'survived',
+    );
+    await page.locator('.origin').evaluate((el) => {
+      el.textContent = 'Synthetic mutation loss';
+    });
+    await check(page, 'synthetic-mutation-' + state);
   });
 }
 

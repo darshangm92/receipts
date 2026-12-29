@@ -179,6 +179,13 @@ export function projection() {
 }
 
 export function verifyLedger(dir = folder) {
+  const mutations = readFileSync('evidence/s2/receipt.json');
+  if (
+    digest(mutations) !==
+      '4c769d8b9349fbccc9c88d49571446b31c872d4ff4bde47a3760a1550316d9be' ||
+    parseReceipt(mutations.toString('utf8')).optional.mutation === 'not run'
+  )
+    throw new Error('UNREVIEWED_MUTATION');
   // The separate local example is bundled as reviewed static text.
   const demo = readFileSync('evidence/s1/receipt.json');
   if (

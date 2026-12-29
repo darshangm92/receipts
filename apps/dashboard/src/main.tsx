@@ -4,6 +4,7 @@ import { Quote, money } from '../../../fixtures/mini-cpq/src/Quote.tsx';
 import { History, link, Verdict } from './History.tsx';
 import { Details } from './Details.tsx';
 import { CoverageDemo } from './Coverage.tsx';
+import { MutationDemo } from './Mutation.tsx';
 import { matches, labels, type Receipt } from './ledger.ts';
 import { load, LoadError } from './load.ts';
 import './style.css';
@@ -67,6 +68,7 @@ function Evidence({ data, quantity }: { data: State; quantity: number }) {
 
 function Ledger({ path, data }: { path: string; data: Receipt[] }) {
   if (path === '/coverage-gap') return <CoverageDemo />;
+  if (path === '/surviving-mutant') return <MutationDemo />;
   if (path === '/receipts') return <History records={data} />;
   const params = /^\/receipts\/([a-z0-9-]{1,48})(?:\/([a-z0-9-]{1,48}))?$/.exec(
     path,

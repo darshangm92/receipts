@@ -4,5 +4,7 @@ export const coveragePins = {
   suite: '75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23',
   measure: '8999219eb98e2a7742c2c6a396e8e0cf6ca6f6aa0864d4c25b996a5d82c8f30d',
   provider: '34776eff5fc229b6f89465733a2e3f327a7846e4b79155fcae1d7307e056a502',
-  install: '228aa66eb94c8199bab0923a2e5745f7c9cf775aca45ccb6390d0e657a43eeed',
+  archiveInstall:
+    '228aa66eb94c8199bab0923a2e5745f7c9cf775aca45ccb6390d0e657a43eeed',
+  install: 'ed1c4c93336b0accdb6e1ccc4e792ab4a178f593eb9e843162409d55fadda9f0',
 } as const;

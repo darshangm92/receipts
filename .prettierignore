@@ -17,6 +17,7 @@ package-lock.json
 evidence/evaluation/
 evidence/p[345]/
 evidence/s1/
+evidence/s2/receipt*.json
 apps/dashboard/public/ledger/*.json
 evidence/release/*/attempt-*.json
 evidence/release/*/projection.json

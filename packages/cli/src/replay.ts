@@ -48,6 +48,7 @@ if (isEntry(import.meta)) {
         report,
         'replay of ' + result.source,
         custom && recorded !== 'not run' ? 'replacement' : recorded,
+        'mutation' in result ? result.mutation : 'not run',
       ),
     );
   } catch {

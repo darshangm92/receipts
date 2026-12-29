@@ -1,5 +1,7 @@
 # Codex evidence index
 
+The local [S2 builder report](phases/s2-diff-mutation.md) connects the [mutation oracle](s2/oracle.md), [recorded campaign](s2/receipt.json), [schema](s2/receipt.schema.json), [selected test](s2/mutation-320.png) and [wholesale comparison](s2/wholesale-1280.png). S1 and S2 are pending combined review.
+
 This index records actual engineering checkpoints for the contest evidence pack.
 
 The [accepted release pack](release/codex-evidence-pack.md) covers P1–P10. The separate [S1 builder record](phases/s1-diff-coverage.md) links the measured local receipt, historical dashboard captures, evaluation log and review findings. The [S1 corrective record](phases/s1-corrections.md) covers the seven findings at `187b672` and the replacement local archive. The [final corrections](phases/s1-final-corrections.md) address the failed retest of `9d880cd` and describe how to verify the new candidate independently.

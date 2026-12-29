@@ -10,6 +10,9 @@ export const digest = (data: Buffer) =>
 export function regular(root: string, path: string) {
   if (
     path !== 'node_modules/@vitest/coverage-v8/dist/provider.js' &&
+    path !== 'node_modules/@stryker-mutator/instrumenter/package.json' &&
+    path !==
+      'node_modules/@stryker-mutator/instrumenter/dist/src/instrumenter.js' &&
     !/^(?:\.receipts\/reports\/)?[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*$/.test(
       path,
     )

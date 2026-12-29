@@ -1,0 +1,3002 @@
+{
+  "version": 1,
+  "evaluator": "0.1.0",
+  "source": "local-trusted-fixture",
+  "repository": "mini-cpq",
+  "pr": null,
+  "run": "987a11d2-7be5-4783-9ff5-7f02ea61ce3c",
+  "attempt": 1,
+  "revisions": {
+    "baseTip": "6ee615fe2eafb472b521648f2f74ebfa6afbb623",
+    "head": "de2e3edfdb6da733816d7a1dcda1e350752e652a",
+    "mergeBase": "6ee615fe2eafb472b521648f2f74ebfa6afbb623"
+  },
+  "configDigest": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8",
+  "tools": {
+    "node": "24.15.0",
+    "vitest": "4.1.12"
+  },
+  "selection": {
+    "version": 1,
+    "path": "scenarios/selected.test.ts",
+    "blob": "1ff13d972b3c617e3da79ae7caea3e0ac38e5660",
+    "testSha256": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+    "production": {
+      "base": "94de3493a3e99058d8ecccc38fa12dfb7e317839541d266701cd7c0fe02638ae",
+      "head": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625"
+    },
+    "config": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8",
+    "manifest": "5482f8e0191f1055d93d0053dd307ffe4027b45cb902fef6537d0232b175289b",
+    "lockfile": "54576dcb2496211e1e1581c856a26ea6ed2b9bc427875e40de83d26d249bcabe",
+    "verifiedRuns": 4,
+    "overlay": [
+      "scenarios/selected.test.ts"
+    ]
+  },
+  "extraction": {
+    "mode": "explicit",
+    "status": "completed",
+    "version": 1,
+    "errors": [],
+    "redactions": 0
+  },
+  "claims": [
+    {
+      "version": 1,
+      "id": "boundary-1",
+      "source": "title",
+      "excerpt": "The inclusive ten-unit tier now totals 90000 paise.",
+      "start": 0,
+      "end": 51,
+      "type": "fix",
+      "testable": true,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 10,
+      "expected": 90000,
+      "caseId": "boundary/ten",
+      "title": "boundary",
+      "path": "scenarios/selected.test.ts",
+      "requires": [
+        "regression"
+      ],
+      "extraction": "explicit"
+    }
+  ],
+  "observations": [
+    {
+      "version": 1,
+      "id": "base-1",
+      "kind": "direct-assertion",
+      "revision": "base",
+      "commit": "6ee615fe2eafb472b521648f2f74ebfa6afbb623",
+      "caseId": "boundary/ten",
+      "attempt": 1,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 10,
+      "expected": 90000,
+      "actual": 100000,
+      "outcome": "mismatch",
+      "failure": "assertion",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 10.92089999999996,
+      "artifact": "receipt.json"
+    },
+    {
+      "version": 1,
+      "id": "base-2",
+      "kind": "direct-assertion",
+      "revision": "base",
+      "commit": "6ee615fe2eafb472b521648f2f74ebfa6afbb623",
+      "caseId": "boundary/ten",
+      "attempt": 2,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 10,
+      "expected": 90000,
+      "actual": 100000,
+      "outcome": "mismatch",
+      "failure": "assertion",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 12.396799999999985,
+      "artifact": "receipt.json"
+    },
+    {
+      "version": 1,
+      "id": "head-1",
+      "kind": "direct-assertion",
+      "revision": "head",
+      "commit": "de2e3edfdb6da733816d7a1dcda1e350752e652a",
+      "caseId": "boundary/ten",
+      "attempt": 1,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 10,
+      "expected": 90000,
+      "actual": 90000,
+      "outcome": "pass",
+      "failure": "none",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 5.244800000000055,
+      "artifact": "receipt.json"
+    },
+    {
+      "version": 1,
+      "id": "head-2",
+      "kind": "direct-assertion",
+      "revision": "head",
+      "commit": "de2e3edfdb6da733816d7a1dcda1e350752e652a",
+      "caseId": "boundary/ten",
+      "attempt": 2,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 10,
+      "expected": 90000,
+      "actual": 90000,
+      "outcome": "pass",
+      "failure": "none",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 4.234699999999975,
+      "artifact": "receipt.json"
+    }
+  ],
+  "checks": [
+    {
+      "version": 1,
+      "id": "regression",
+      "claimIds": [
+        "boundary-1"
+      ],
+      "collector": "vitest-direct-v1",
+      "status": "completed",
+      "evidenceIds": [
+        "base-1",
+        "base-2",
+        "head-1",
+        "head-2"
+      ],
+      "exclusions": [],
+      "reason": "base-mismatch-head-pass"
+    }
+  ],
+  "decisions": [
+    {
+      "version": 1,
+      "claimId": "boundary-1",
+      "rule": "direct-regression",
+      "ruleVersion": "1.0.0",
+      "verdict": "Proven",
+      "evidenceIds": [
+        "base-1",
+        "base-2",
+        "head-1",
+        "head-2"
+      ],
+      "limitations": "Two attempts per side cannot exclude all flakes.",
+      "rationale": "base-mismatch-head-pass",
+      "nextAction": "Keep the boundary test."
+    }
+  ],
+  "overall": {
+    "total": 1,
+    "priority": "Proven"
+  },
+  "optional": {
+    "coverage": {
+      "version": 1,
+      "collector": "vitest-v8@4.1.12",
+      "mapVersion": 3,
+      "config": "8999219eb98e2a7742c2c6a396e8e0cf6ca6f6aa0864d4c25b996a5d82c8f30d",
+      "adapter": "34776eff5fc229b6f89465733a2e3f327a7846e4b79155fcae1d7307e056a502",
+      "installation": "ed1c4c93336b0accdb6e1ccc4e792ab4a178f593eb9e843162409d55fadda9f0",
+      "head": "de2e3edfdb6da733816d7a1dcda1e350752e652a",
+      "mergeBase": "6ee615fe2eafb472b521648f2f74ebfa6afbb623",
+      "claimId": "boundary-1",
+      "selected": [
+        {
+          "caseId": "boundary/ten",
+          "path": "scenarios/selected.test.ts",
+          "blob": "1ff13d972b3c617e3da79ae7caea3e0ac38e5660",
+          "testSha256": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7"
+        }
+      ],
+      "measurement": {
+        "status": "complete",
+        "hits": 2,
+        "eligible": 4,
+        "excluded": 5,
+        "unknown": 0,
+        "deleted": 1,
+        "branchHits": 2,
+        "branchTotal": 6,
+        "files": [
+          {
+            "path": "src/freight.ts",
+            "previous": null,
+            "deleted": 0,
+            "sourceSha256": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+            "mapping": "verified",
+            "lines": [
+              {
+                "number": 1,
+                "state": "excluded",
+                "branches": null
+              },
+              {
+                "number": 2,
+                "state": "excluded",
+                "branches": null
+              },
+              {
+                "number": 3,
+                "state": "miss",
+                "branches": [
+                  false,
+                  false
+                ]
+              },
+              {
+                "number": 4,
+                "state": "excluded",
+                "branches": null
+              }
+            ]
+          },
+          {
+            "path": "src/pricing.ts",
+            "previous": null,
+            "deleted": 1,
+            "sourceSha256": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+            "mapping": "verified",
+            "lines": [
+              {
+                "number": 6,
+                "state": "excluded",
+                "branches": null
+              },
+              {
+                "number": 7,
+                "state": "hit",
+                "branches": [
+                  true,
+                  false
+                ]
+              },
+              {
+                "number": 8,
+                "state": "hit",
+                "branches": [
+                  false,
+                  true
+                ]
+              },
+              {
+                "number": 9,
+                "state": "miss",
+                "branches": null
+              },
+              {
+                "number": 10,
+                "state": "excluded",
+                "branches": null
+              }
+            ]
+          }
+        ],
+        "group": "selected",
+        "tests": [
+          "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7"
+        ]
+      },
+      "comparison": {
+        "additionalTest": "wholesale shipping",
+        "testSha256": "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+        "measurement": {
+          "status": "complete",
+          "hits": 4,
+          "eligible": 4,
+          "excluded": 5,
+          "unknown": 0,
+          "deleted": 1,
+          "branchHits": 4,
+          "branchTotal": 6,
+          "files": [
+            {
+              "path": "src/freight.ts",
+              "previous": null,
+              "deleted": 0,
+              "sourceSha256": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+              "mapping": "verified",
+              "lines": [
+                {
+                  "number": 1,
+                  "state": "excluded",
+                  "branches": null
+                },
+                {
+                  "number": 2,
+                  "state": "excluded",
+                  "branches": null
+                },
+                {
+                  "number": 3,
+                  "state": "hit",
+                  "branches": [
+                    true,
+                    false
+                  ]
+                },
+                {
+                  "number": 4,
+                  "state": "excluded",
+                  "branches": null
+                }
+              ]
+            },
+            {
+              "path": "src/pricing.ts",
+              "previous": null,
+              "deleted": 1,
+              "sourceSha256": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "mapping": "verified",
+              "lines": [
+                {
+                  "number": 6,
+                  "state": "excluded",
+                  "branches": null
+                },
+                {
+                  "number": 7,
+                  "state": "hit",
+                  "branches": [
+                    true,
+                    false
+                  ]
+                },
+                {
+                  "number": 8,
+                  "state": "hit",
+                  "branches": [
+                    true,
+                    true
+                  ]
+                },
+                {
+                  "number": 9,
+                  "state": "hit",
+                  "branches": null
+                },
+                {
+                  "number": 10,
+                  "state": "excluded",
+                  "branches": null
+                }
+              ]
+            }
+          ],
+          "group": "broader",
+          "tests": [
+            "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+            "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23"
+          ]
+        }
+      }
+    },
+    "mutation": {
+      "version": 1,
+      "collector": "receipts-switch@1",
+      "engine": "@stryker-mutator/instrumenter@10.3.0",
+      "config": "594fa460be8686731d152928809d895d044d04455362ac3fe20ad344eb955590",
+      "generator": "c146afe92fb3d4cec66fa9994450efcfee2e3e2af36d305a4ab8fb254e4bf86f",
+      "harness": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8",
+      "installation": "ed1c4c93336b0accdb6e1ccc4e792ab4a178f593eb9e843162409d55fadda9f0",
+      "claimId": "boundary-1",
+      "maxMutants": 20,
+      "maxMs": 300000,
+      "head": "de2e3edfdb6da733816d7a1dcda1e350752e652a",
+      "mergeBase": "6ee615fe2eafb472b521648f2f74ebfa6afbb623",
+      "blob": "1ff13d972b3c617e3da79ae7caea3e0ac38e5660",
+      "selected": {
+        "manifest": {
+          "group": "selected",
+          "path": "scenarios/selected.test.ts",
+          "title": "boundary",
+          "test": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7"
+        },
+        "controls": [
+          {
+            "group": "selected",
+            "run": "original",
+            "attempt": 1,
+            "status": "passed",
+            "exit": 0,
+            "loaded": [
+              "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+              "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625"
+            ],
+            "calls": [
+              {
+                "target": "quantityTotal",
+                "input": 10,
+                "expected": 90000,
+                "actual": 90000,
+                "active": null,
+                "hits": 0,
+                "covered": {}
+              }
+            ],
+            "assertion": null
+          },
+          {
+            "group": "selected",
+            "run": "original",
+            "attempt": 2,
+            "status": "passed",
+            "exit": 0,
+            "loaded": [
+              "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+              "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625"
+            ],
+            "calls": [
+              {
+                "target": "quantityTotal",
+                "input": 10,
+                "expected": 90000,
+                "actual": 90000,
+                "active": null,
+                "hits": 0,
+                "covered": {}
+              }
+            ],
+            "assertion": null
+          },
+          {
+            "group": "selected",
+            "run": "dry",
+            "attempt": 1,
+            "status": "passed",
+            "exit": 0,
+            "loaded": [
+              "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+              "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+            ],
+            "calls": [
+              {
+                "target": "quantityTotal",
+                "input": 10,
+                "expected": 90000,
+                "actual": 90000,
+                "active": null,
+                "hits": 0,
+                "covered": {
+                  "0": 1,
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1,
+                  "5": 1,
+                  "6": 1,
+                  "7": 1
+                }
+              }
+            ],
+            "assertion": null
+          },
+          {
+            "group": "selected",
+            "run": "dry",
+            "attempt": 2,
+            "status": "passed",
+            "exit": 0,
+            "loaded": [
+              "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+              "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+            ],
+            "calls": [
+              {
+                "target": "quantityTotal",
+                "input": 10,
+                "expected": 90000,
+                "actual": 90000,
+                "active": null,
+                "hits": 0,
+                "covered": {
+                  "0": 1,
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1,
+                  "5": 1,
+                  "6": 1,
+                  "7": 1
+                }
+              }
+            ],
+            "assertion": null
+          }
+        ],
+        "results": [
+          {
+            "identity": {
+              "id": "src/pricing.ts#7:19/true",
+              "nativeId": "0",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 7,
+              "column": 19,
+              "before": "quantity >= 10",
+              "after": "true",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#7:19/true",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "0",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#7:19/true",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "0",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "survived",
+            "reason": "repeated pass"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#7:19/false",
+              "nativeId": "1",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 7,
+              "column": 19,
+              "before": "quantity >= 10",
+              "after": "false",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#7:19/false",
+                "attempt": 1,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 100000,
+                    "active": "1",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "90000",
+                  "actual": "100000"
+                }
+              },
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#7:19/false",
+                "attempt": 2,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 100000,
+                    "active": "1",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "90000",
+                  "actual": "100000"
+                }
+              }
+            ],
+            "outcome": "killed",
+            "reason": "repeated assertion"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#7:19/gt",
+              "nativeId": "2",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 7,
+              "column": 19,
+              "before": "quantity >= 10",
+              "after": "quantity > 10",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#7:19/gt",
+                "attempt": 1,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 100000,
+                    "active": "2",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "90000",
+                  "actual": "100000"
+                }
+              },
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#7:19/gt",
+                "attempt": 2,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 100000,
+                    "active": "2",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "90000",
+                  "actual": "100000"
+                }
+              }
+            ],
+            "outcome": "killed",
+            "reason": "repeated assertion"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#7:19/lt",
+              "nativeId": "3",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 7,
+              "column": 19,
+              "before": "quantity >= 10",
+              "after": "quantity < 10",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#7:19/lt",
+                "attempt": 1,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 100000,
+                    "active": "3",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "90000",
+                  "actual": "100000"
+                }
+              },
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#7:19/lt",
+                "attempt": 2,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 100000,
+                    "active": "3",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "90000",
+                  "actual": "100000"
+                }
+              }
+            ],
+            "outcome": "killed",
+            "reason": "repeated assertion"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#8:7/true",
+              "nativeId": "4",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 8,
+              "column": 7,
+              "before": "quantity >= 50",
+              "after": "true",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#8:7/true",
+                "attempt": 1,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 85000,
+                    "active": "4",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "90000",
+                  "actual": "85000"
+                }
+              },
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#8:7/true",
+                "attempt": 2,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 85000,
+                    "active": "4",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "90000",
+                  "actual": "85000"
+                }
+              }
+            ],
+            "outcome": "killed",
+            "reason": "repeated assertion"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#8:7/false",
+              "nativeId": "5",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 8,
+              "column": 7,
+              "before": "quantity >= 50",
+              "after": "false",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#8:7/false",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "5",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#8:7/false",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "5",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "survived",
+            "reason": "repeated pass"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#8:7/gt",
+              "nativeId": "6",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 8,
+              "column": 7,
+              "before": "quantity >= 50",
+              "after": "quantity > 50",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#8:7/gt",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "6",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#8:7/gt",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "6",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "survived",
+            "reason": "repeated pass"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#8:7/lt",
+              "nativeId": "7",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 8,
+              "column": 7,
+              "before": "quantity >= 50",
+              "after": "quantity < 50",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#8:7/lt",
+                "attempt": 1,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 85000,
+                    "active": "7",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "90000",
+                  "actual": "85000"
+                }
+              },
+              {
+                "group": "selected",
+                "run": "src/pricing.ts#8:7/lt",
+                "attempt": 2,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 85000,
+                    "active": "7",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "90000",
+                  "actual": "85000"
+                }
+              }
+            ],
+            "outcome": "killed",
+            "reason": "repeated assertion"
+          },
+          {
+            "identity": {
+              "id": "src/freight.ts#3:10/true",
+              "nativeId": "8",
+              "path": "src/freight.ts",
+              "source": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+              "line": 3,
+              "column": 10,
+              "before": "quantity >= 50",
+              "after": "true",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/freight.ts#3:10/true",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "8",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "selected",
+                "run": "src/freight.ts#3:10/true",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "8",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "no coverage",
+            "reason": "inactive target"
+          },
+          {
+            "identity": {
+              "id": "src/freight.ts#3:10/false",
+              "nativeId": "9",
+              "path": "src/freight.ts",
+              "source": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+              "line": 3,
+              "column": 10,
+              "before": "quantity >= 50",
+              "after": "false",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/freight.ts#3:10/false",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "9",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "selected",
+                "run": "src/freight.ts#3:10/false",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "9",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "no coverage",
+            "reason": "inactive target"
+          },
+          {
+            "identity": {
+              "id": "src/freight.ts#3:10/gt",
+              "nativeId": "10",
+              "path": "src/freight.ts",
+              "source": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+              "line": 3,
+              "column": 10,
+              "before": "quantity >= 50",
+              "after": "quantity > 50",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/freight.ts#3:10/gt",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "10",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "selected",
+                "run": "src/freight.ts#3:10/gt",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "10",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "no coverage",
+            "reason": "inactive target"
+          },
+          {
+            "identity": {
+              "id": "src/freight.ts#3:10/lt",
+              "nativeId": "11",
+              "path": "src/freight.ts",
+              "source": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+              "line": 3,
+              "column": 10,
+              "before": "quantity >= 50",
+              "after": "quantity < 50",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "selected",
+                "run": "src/freight.ts#3:10/lt",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "11",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "selected",
+                "run": "src/freight.ts#3:10/lt",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 10,
+                    "expected": 90000,
+                    "actual": 90000,
+                    "active": "11",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "no coverage",
+            "reason": "inactive target"
+          }
+        ],
+        "summary": {
+          "status": "partial",
+          "discovered": 12,
+          "eligible": 12,
+          "scored": 8,
+          "counts": {
+            "killed": 5,
+            "survived": 3,
+            "no coverage": 4,
+            "invalid": 0,
+            "timeout": 0,
+            "excluded": 0,
+            "suspected equivalent": 0,
+            "unevaluated": 0,
+            "inconclusive": 0
+          },
+          "score": "5/8",
+          "completion": "8/12"
+        }
+      },
+      "wholesale": {
+        "manifest": {
+          "group": "wholesale",
+          "path": "scenarios/wholesale.test.ts",
+          "title": "wholesale shipping",
+          "test": "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23"
+        },
+        "controls": [
+          {
+            "group": "wholesale",
+            "run": "original",
+            "attempt": 1,
+            "status": "passed",
+            "exit": 0,
+            "loaded": [
+              "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+              "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c"
+            ],
+            "calls": [
+              {
+                "target": "quantityTotal",
+                "input": 50,
+                "expected": 425000,
+                "actual": 425000,
+                "active": null,
+                "hits": 0,
+                "covered": {}
+              },
+              {
+                "target": "freight",
+                "input": 50,
+                "expected": 0,
+                "actual": 0,
+                "active": null,
+                "hits": 0,
+                "covered": {}
+              }
+            ],
+            "assertion": null
+          },
+          {
+            "group": "wholesale",
+            "run": "original",
+            "attempt": 2,
+            "status": "passed",
+            "exit": 0,
+            "loaded": [
+              "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+              "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c"
+            ],
+            "calls": [
+              {
+                "target": "quantityTotal",
+                "input": 50,
+                "expected": 425000,
+                "actual": 425000,
+                "active": null,
+                "hits": 0,
+                "covered": {}
+              },
+              {
+                "target": "freight",
+                "input": 50,
+                "expected": 0,
+                "actual": 0,
+                "active": null,
+                "hits": 0,
+                "covered": {}
+              }
+            ],
+            "assertion": null
+          },
+          {
+            "group": "wholesale",
+            "run": "dry",
+            "attempt": 1,
+            "status": "passed",
+            "exit": 0,
+            "loaded": [
+              "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+              "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+              "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+            ],
+            "calls": [
+              {
+                "target": "quantityTotal",
+                "input": 50,
+                "expected": 425000,
+                "actual": 425000,
+                "active": null,
+                "hits": 0,
+                "covered": {
+                  "0": 1,
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1,
+                  "5": 1,
+                  "6": 1,
+                  "7": 1
+                }
+              },
+              {
+                "target": "freight",
+                "input": 50,
+                "expected": 0,
+                "actual": 0,
+                "active": null,
+                "hits": 0,
+                "covered": {
+                  "0": 1,
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1,
+                  "5": 1,
+                  "6": 1,
+                  "7": 1,
+                  "8": 1,
+                  "9": 1,
+                  "10": 1,
+                  "11": 1
+                }
+              }
+            ],
+            "assertion": null
+          },
+          {
+            "group": "wholesale",
+            "run": "dry",
+            "attempt": 2,
+            "status": "passed",
+            "exit": 0,
+            "loaded": [
+              "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+              "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+              "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+            ],
+            "calls": [
+              {
+                "target": "quantityTotal",
+                "input": 50,
+                "expected": 425000,
+                "actual": 425000,
+                "active": null,
+                "hits": 0,
+                "covered": {
+                  "0": 1,
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1,
+                  "5": 1,
+                  "6": 1,
+                  "7": 1
+                }
+              },
+              {
+                "target": "freight",
+                "input": 50,
+                "expected": 0,
+                "actual": 0,
+                "active": null,
+                "hits": 0,
+                "covered": {
+                  "0": 1,
+                  "1": 1,
+                  "2": 1,
+                  "3": 1,
+                  "4": 1,
+                  "5": 1,
+                  "6": 1,
+                  "7": 1,
+                  "8": 1,
+                  "9": 1,
+                  "10": 1,
+                  "11": 1
+                }
+              }
+            ],
+            "assertion": null
+          }
+        ],
+        "results": [
+          {
+            "identity": {
+              "id": "src/pricing.ts#7:19/true",
+              "nativeId": "0",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 7,
+              "column": 19,
+              "before": "quantity >= 10",
+              "after": "true",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#7:19/true",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "0",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "0",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1,
+                      "8": 1,
+                      "9": 1,
+                      "10": 1,
+                      "11": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#7:19/true",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "0",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "0",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1,
+                      "8": 1,
+                      "9": 1,
+                      "10": 1,
+                      "11": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "survived",
+            "reason": "repeated pass"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#7:19/false",
+              "nativeId": "1",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 7,
+              "column": 19,
+              "before": "quantity >= 10",
+              "after": "false",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#7:19/false",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "1",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "1",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1,
+                      "8": 1,
+                      "9": 1,
+                      "10": 1,
+                      "11": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#7:19/false",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "1",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "1",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1,
+                      "8": 1,
+                      "9": 1,
+                      "10": 1,
+                      "11": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "survived",
+            "reason": "repeated pass"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#7:19/gt",
+              "nativeId": "2",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 7,
+              "column": 19,
+              "before": "quantity >= 10",
+              "after": "quantity > 10",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#7:19/gt",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "2",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "2",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1,
+                      "8": 1,
+                      "9": 1,
+                      "10": 1,
+                      "11": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#7:19/gt",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "2",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "2",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1,
+                      "8": 1,
+                      "9": 1,
+                      "10": 1,
+                      "11": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "survived",
+            "reason": "repeated pass"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#7:19/lt",
+              "nativeId": "3",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 7,
+              "column": 19,
+              "before": "quantity >= 10",
+              "after": "quantity < 10",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#7:19/lt",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "3",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "3",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1,
+                      "8": 1,
+                      "9": 1,
+                      "10": 1,
+                      "11": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#7:19/lt",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "3",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "3",
+                    "hits": 1,
+                    "covered": {
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1,
+                      "8": 1,
+                      "9": 1,
+                      "10": 1,
+                      "11": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "survived",
+            "reason": "repeated pass"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#8:7/true",
+              "nativeId": "4",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 8,
+              "column": 7,
+              "before": "quantity >= 50",
+              "after": "true",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#8:7/true",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "4",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "4",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "8": 1,
+                      "9": 1,
+                      "10": 1,
+                      "11": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#8:7/true",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "4",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "4",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "8": 1,
+                      "9": 1,
+                      "10": 1,
+                      "11": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "survived",
+            "reason": "repeated pass"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#8:7/false",
+              "nativeId": "5",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 8,
+              "column": 7,
+              "before": "quantity >= 50",
+              "after": "false",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#8:7/false",
+                "attempt": 1,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 450000,
+                    "active": "5",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "425000",
+                  "actual": "450000"
+                }
+              },
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#8:7/false",
+                "attempt": 2,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 450000,
+                    "active": "5",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "425000",
+                  "actual": "450000"
+                }
+              }
+            ],
+            "outcome": "killed",
+            "reason": "repeated assertion"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#8:7/gt",
+              "nativeId": "6",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 8,
+              "column": 7,
+              "before": "quantity >= 50",
+              "after": "quantity > 50",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#8:7/gt",
+                "attempt": 1,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 450000,
+                    "active": "6",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "425000",
+                  "actual": "450000"
+                }
+              },
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#8:7/gt",
+                "attempt": 2,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 450000,
+                    "active": "6",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "425000",
+                  "actual": "450000"
+                }
+              }
+            ],
+            "outcome": "killed",
+            "reason": "repeated assertion"
+          },
+          {
+            "identity": {
+              "id": "src/pricing.ts#8:7/lt",
+              "nativeId": "7",
+              "path": "src/pricing.ts",
+              "source": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "line": 8,
+              "column": 7,
+              "before": "quantity >= 50",
+              "after": "quantity < 50",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#8:7/lt",
+                "attempt": 1,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 450000,
+                    "active": "7",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "425000",
+                  "actual": "450000"
+                }
+              },
+              {
+                "group": "wholesale",
+                "run": "src/pricing.ts#8:7/lt",
+                "attempt": 2,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 450000,
+                    "active": "7",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "425000",
+                  "actual": "450000"
+                }
+              }
+            ],
+            "outcome": "killed",
+            "reason": "repeated assertion"
+          },
+          {
+            "identity": {
+              "id": "src/freight.ts#3:10/true",
+              "nativeId": "8",
+              "path": "src/freight.ts",
+              "source": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+              "line": 3,
+              "column": 10,
+              "before": "quantity >= 50",
+              "after": "true",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/freight.ts#3:10/true",
+                "attempt": 1,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "8",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "8",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              },
+              {
+                "group": "wholesale",
+                "run": "src/freight.ts#3:10/true",
+                "attempt": 2,
+                "status": "passed",
+                "exit": 0,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "8",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 0,
+                    "active": "8",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": null
+              }
+            ],
+            "outcome": "survived",
+            "reason": "repeated pass"
+          },
+          {
+            "identity": {
+              "id": "src/freight.ts#3:10/false",
+              "nativeId": "9",
+              "path": "src/freight.ts",
+              "source": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+              "line": 3,
+              "column": 10,
+              "before": "quantity >= 50",
+              "after": "false",
+              "operator": "ConditionalExpression"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/freight.ts#3:10/false",
+                "attempt": 1,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "9",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 5000,
+                    "active": "9",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "0",
+                  "actual": "5000"
+                }
+              },
+              {
+                "group": "wholesale",
+                "run": "src/freight.ts#3:10/false",
+                "attempt": 2,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "9",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 5000,
+                    "active": "9",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "0",
+                  "actual": "5000"
+                }
+              }
+            ],
+            "outcome": "killed",
+            "reason": "repeated assertion"
+          },
+          {
+            "identity": {
+              "id": "src/freight.ts#3:10/gt",
+              "nativeId": "10",
+              "path": "src/freight.ts",
+              "source": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+              "line": 3,
+              "column": 10,
+              "before": "quantity >= 50",
+              "after": "quantity > 50",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/freight.ts#3:10/gt",
+                "attempt": 1,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "10",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 5000,
+                    "active": "10",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "0",
+                  "actual": "5000"
+                }
+              },
+              {
+                "group": "wholesale",
+                "run": "src/freight.ts#3:10/gt",
+                "attempt": 2,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "10",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 5000,
+                    "active": "10",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "0",
+                  "actual": "5000"
+                }
+              }
+            ],
+            "outcome": "killed",
+            "reason": "repeated assertion"
+          },
+          {
+            "identity": {
+              "id": "src/freight.ts#3:10/lt",
+              "nativeId": "11",
+              "path": "src/freight.ts",
+              "source": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+              "line": 3,
+              "column": 10,
+              "before": "quantity >= 50",
+              "after": "quantity < 50",
+              "operator": "EqualityOperator"
+            },
+            "trials": [
+              {
+                "group": "wholesale",
+                "run": "src/freight.ts#3:10/lt",
+                "attempt": 1,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "11",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 5000,
+                    "active": "11",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "0",
+                  "actual": "5000"
+                }
+              },
+              {
+                "group": "wholesale",
+                "run": "src/freight.ts#3:10/lt",
+                "attempt": 2,
+                "status": "failed",
+                "exit": 1,
+                "loaded": [
+                  "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+                  "c8684189de2b6d635b01193e23b2d0673726795b36b68f2b32dc14168a3c6ba0",
+                  "a57fa30640a49e3675318330caf8d1b3356f4991516e60f22818b486436a3434"
+                ],
+                "calls": [
+                  {
+                    "target": "quantityTotal",
+                    "input": 50,
+                    "expected": 425000,
+                    "actual": 425000,
+                    "active": "11",
+                    "hits": 0,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  },
+                  {
+                    "target": "freight",
+                    "input": 50,
+                    "expected": 0,
+                    "actual": 5000,
+                    "active": "11",
+                    "hits": 1,
+                    "covered": {
+                      "0": 1,
+                      "1": 1,
+                      "2": 1,
+                      "3": 1,
+                      "4": 1,
+                      "5": 1,
+                      "6": 1,
+                      "7": 1
+                    }
+                  }
+                ],
+                "assertion": {
+                  "name": "AssertionError",
+                  "expected": "0",
+                  "actual": "5000"
+                }
+              }
+            ],
+            "outcome": "killed",
+            "reason": "repeated assertion"
+          }
+        ],
+        "summary": {
+          "status": "complete",
+          "discovered": 12,
+          "eligible": 12,
+          "scored": 12,
+          "counts": {
+            "killed": 6,
+            "survived": 6,
+            "no coverage": 0,
+            "invalid": 0,
+            "timeout": 0,
+            "excluded": 0,
+            "suspected equivalent": 0,
+            "unevaluated": 0,
+            "inconclusive": 0
+          },
+          "score": "6/12",
+          "completion": "12/12"
+        }
+      }
+    }
+  },
+  "reproduce": {
+    "scenario": "boundary",
+    "attemptsPerSide": 2,
+    "demo": "surviving-mutant"
+  }
+}

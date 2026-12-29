@@ -1,4 +1,5 @@
 import { Receipt } from '../contracts/receipt.ts';
+import { mutationReport } from '../evidence/mutation/render.ts';
 import { score, armScore } from '../evidence/coverage/contract.ts';
 export function markdown(input: unknown): string {
   const r = Receipt.parse(input);
@@ -6,6 +7,7 @@ export function markdown(input: unknown): string {
   const [d] = r.decisions;
   const revisions = r.revisions;
   const coverage = r.optional.coverage;
+  const mutation = r.optional.mutation;
   const measurement = coverage === 'not run' ? null : coverage.measurement;
   const control =
     coverage === 'not run' ? null : coverage.comparison.measurement;
@@ -55,9 +57,11 @@ export function markdown(input: unknown): string {
     '- Identical test blob `' + r.selection.blob + '`',
     '',
     d.limitations +
-      (measurement
-        ? ' Mutation not run.'
-        : ' Coverage and mutation were not run.'),
+      (mutation !== 'not run'
+        ? ''
+        : measurement
+          ? ' Mutation not run.'
+          : ' Coverage and mutation were not run.'),
     ...(measurement && control
       ? [
           '',
@@ -107,9 +111,13 @@ export function markdown(input: unknown): string {
         ]
       : []),
     '',
-    'Reproduce with `npm run demo -- ' +
-      (measurement ? 'coverage-gap' : c.title) +
-      '`.',
+    ...(mutation !== 'not run'
+      ? mutationReport(mutation, false)
+      : [
+          'Reproduce with `npm run demo -- ' +
+            (measurement ? 'coverage-gap' : c.title) +
+            '`.',
+        ]),
     '',
   ].join('\n');
 }

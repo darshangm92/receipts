@@ -138,6 +138,7 @@ export function replay(text: string) {
     version: 1,
     source: 'local-trusted-fixture',
     recorded: receipt.optional.coverage,
+    mutation: receipt.optional.mutation,
     input,
     assessment: assessClaims(input),
   };

@@ -41,6 +41,16 @@ Run `npm run replay -- evidence/s1/receipt.json` to inspect recorded coverage wi
 
 Replacement claims receive regression evidence only. P3 and P4 still report optional checks as not run. See the [final corrections and independent retest steps](evidence/phases/s1-final-corrections.md), [archive compatibility](evidence/phases/s1-corrections.md), [original pilot](evidence/phases/s1-diff-coverage.md) and [structural schema](evidence/s1/receipt.schema.json). Independent retesting and owner acceptance are pending.
 
+## Can a test run a line and miss a bug?
+
+Open **Receipt history → Inspect a surviving mutation** on the [local dashboard](http://127.0.0.1:5174/#/surviving-mutant). Changing `quantity >= 50` to `quantity > 50` leaves the price at ten unchanged. The selected test runs the altered comparison twice and passes twice. Toggle the separate wholesale test. At exactly fifty units it catches the missing discount, with 450000 paise charged instead of 425000.
+
+Run `npm run test:mutation` for focused checks. Either `npm run mutate:cpq` or `npm run demo -- surviving-mutant` starts a fresh campaign. Run `npm run replay -- evidence/s2/receipt.json` to inspect the [recording](evidence/s2/receipt.json) without executing tests. Replacement claims receive regression evidence only.
+
+The selected test killed five changes and missed three that it exercised, for a **5/8 score**. Four freight mutations were never reached. Completion was **8/12**. The separate fifty-unit test killed six and missed six, with 12/12 completion. Only repeated, attributable assertion failures earn kill credit. The ten-unit verdict remains Proven.
+
+This local StrykerJS pilot covers three changed comparisons in the pinned TypeScript fixture. Each campaign is limited to 20 distinct mutants and five additional minutes. The current inventory contains 12. See the [oracle](evidence/s2/oracle.md), [schema](evidence/s2/receipt.schema.json) and [verification and limitations](evidence/phases/s2-diff-mutation.md). Both features await combined review.
+
 ## GitHub Action
 
 The [Action consumer example](examples/action/README.md) describes the Node 24 evaluator, separate default-branch reporter, supported paths and required repository variables. Build with `npm run build:action`. Run `npm run test:action`, `npm run test:security` and `npm run check:bundle` for the local integration, adversarial controls and reproducibility check. The [P6 record](evidence/phases/06-action.md) identifies simulated, measured and outstanding hosted checks.
@@ -99,7 +109,7 @@ Each demo accepts exactly one fixture name. It prints Markdown and saves `receip
 
 The evaluator creates a private local fixture repository per invocation. It checks the selected test blob and protected files around each of four detached worktree runs. Each attempt has a fresh Vitest process and a 30-second limit. Commit IDs and timings vary between runs. The test and production hashes are stable. The archived JSON includes the overlay manifest and evidence IDs. Use `parseReceipt` in `packages/core/src/contracts/receipt.ts` for cross-record checks and verdict recomputation.
 
-Keep native runs limited to the two reviewed P3 fixtures and the pinned S1 demonstration. The evaluator trusts the host and installed tools. Worktrees and Node permissions do not isolate untrusted code. No GitHub execution, public reporting or model calls are part of P3.
+Keep native runs limited to the two reviewed P3 fixtures and the pinned S1 and S2 demonstrations. The evaluator trusts the host and installed tools. Worktrees and Node permissions do not isolate untrusted code. No GitHub execution, public reporting or model calls are part of P3.
 
 ## Assess claims locally
 

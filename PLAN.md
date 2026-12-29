@@ -406,6 +406,8 @@ Implementation record for the approved local pilot is in [S1 evidence](evidence/
 - **Evidence, risks and owner.** Archive raw and normalized outcomes and time measurements. Defer if attribution or budget fails. Alternative mutation tooling requires approval.
 - **Git commit.** `feat: report bounded mutation evidence for changed pricing rules`
 
+Implementation record for the local comparison pilot is in [S2 evidence](evidence/phases/s2-diff-mutation.md). The owner requested proceeding from the S1 builder SHA for combined verification. Acceptance remains pending. The three S2 commands above run locally. Use the historical P7 checkout separately for the frozen benchmark.
+
 ## 22. Model allocation and review strategy
 
 The supplied VS Code screenshot confirms the model names below and shows GPT-6.3 Astra High selected. The runtime advertises the proposed High, Medium and Low settings for these models. Verify each setting in the extension when used. This is a recommendation, not an automatic model switch or a record of usage. If unavailable, record the actual available choice and effort. Avoid switching just to accumulate model names.

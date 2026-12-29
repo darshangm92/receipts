@@ -124,7 +124,8 @@ export function CoverageDemo() {
         </p>
         <p>
           Regression rule {d.rule} v{d.ruleVersion} · {d.rationale}.{' '}
-          {d.limitations} Mutation {r.optional.mutation}.
+          {d.limitations} Mutation{' '}
+          {r.optional.mutation === 'not run' ? 'not run' : 'recorded'}.
         </p>
         <p>
           Selected {c.selected[0].path} · {c.selected[0].caseId}

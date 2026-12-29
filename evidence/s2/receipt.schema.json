@@ -1,0 +1,2533 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "evaluator": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "source": {
+      "type": "string",
+      "const": "local-trusted-fixture"
+    },
+    "repository": {
+      "type": "string",
+      "const": "mini-cpq"
+    },
+    "pr": {
+      "type": "null"
+    },
+    "run": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "attempt": {
+      "type": "number",
+      "const": 1
+    },
+    "revisions": {
+      "type": "object",
+      "properties": {
+        "baseTip": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "head": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "mergeBase": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      },
+      "required": [
+        "baseTip",
+        "head",
+        "mergeBase"
+      ],
+      "additionalProperties": false
+    },
+    "configDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "tools": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "string",
+          "pattern": "^24\\.\\d+\\.\\d+$"
+        },
+        "vitest": {
+          "type": "string",
+          "const": "4.1.12"
+        }
+      },
+      "required": [
+        "node",
+        "vitest"
+      ],
+      "additionalProperties": false
+    },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "path": {
+          "type": "string",
+          "const": "scenarios/selected.test.ts"
+        },
+        "blob": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "testSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "production": {
+          "type": "object",
+          "properties": {
+            "base": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "head": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "base",
+            "head"
+          ],
+          "additionalProperties": false
+        },
+        "config": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "manifest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "lockfile": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "verifiedRuns": {
+          "type": "number",
+          "const": 4
+        },
+        "overlay": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string",
+              "const": "scenarios/selected.test.ts"
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "version",
+        "path",
+        "blob",
+        "testSha256",
+        "production",
+        "config",
+        "manifest",
+        "lockfile",
+        "verifiedRuns",
+        "overlay"
+      ],
+      "additionalProperties": false
+    },
+    "extraction": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "const": "explicit"
+        },
+        "status": {
+          "type": "string",
+          "const": "completed"
+        },
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "errors": {
+          "type": "array",
+          "prefixItems": [],
+          "items": false,
+          "maxItems": 0
+        },
+        "redactions": {
+          "type": "number",
+          "const": 0
+        }
+      },
+      "required": [
+        "mode",
+        "status",
+        "version",
+        "errors",
+        "redactions"
+      ],
+      "additionalProperties": false
+    },
+    "claims": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,40}$"
+            },
+            "source": {
+              "type": "string",
+              "const": "title"
+            },
+            "excerpt": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9 .-]{1,120}$"
+            },
+            "start": {
+              "type": "number",
+              "const": 0
+            },
+            "end": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "fix",
+                "detection"
+              ]
+            },
+            "testable": {
+              "type": "boolean",
+              "const": true
+            },
+            "target": {
+              "type": "string",
+              "const": "src/pricing.ts#quantityTotal"
+            },
+            "input": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "expected": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "caseId": {
+              "type": "string",
+              "pattern": "^[a-z-]{1,30}\\/[a-z]{1,20}$"
+            },
+            "title": {
+              "type": "string",
+              "enum": [
+                "boundary",
+                "already-green"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "const": "scenarios/selected.test.ts"
+            },
+            "requires": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "const": "regression"
+                }
+              ],
+              "items": false,
+              "minItems": 1,
+              "maxItems": 1
+            },
+            "extraction": {
+              "type": "string",
+              "const": "explicit"
+            }
+          },
+          "required": [
+            "version",
+            "id",
+            "source",
+            "excerpt",
+            "start",
+            "end",
+            "type",
+            "testable",
+            "target",
+            "input",
+            "expected",
+            "caseId",
+            "title",
+            "path",
+            "requires",
+            "extraction"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "items": false,
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "observations": {
+      "minItems": 4,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "const": 1
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,40}$"
+          },
+          "kind": {
+            "type": "string",
+            "const": "direct-assertion"
+          },
+          "revision": {
+            "type": "string",
+            "enum": [
+              "base",
+              "head"
+            ]
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "caseId": {
+            "type": "string",
+            "pattern": "^[a-z-]{1,30}\\/[a-z]{1,20}$"
+          },
+          "attempt": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 2
+              }
+            ]
+          },
+          "target": {
+            "type": "string",
+            "const": "src/pricing.ts#quantityTotal"
+          },
+          "input": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "expected": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "actual": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "mismatch"
+            ]
+          },
+          "failure": {
+            "type": "string",
+            "enum": [
+              "none",
+              "assertion"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "const": "scenarios/selected.test.ts:5"
+          },
+          "durationMs": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30000
+          },
+          "artifact": {
+            "type": "string",
+            "const": "receipt.json"
+          }
+        },
+        "required": [
+          "version",
+          "id",
+          "kind",
+          "revision",
+          "commit",
+          "caseId",
+          "attempt",
+          "target",
+          "input",
+          "expected",
+          "actual",
+          "outcome",
+          "failure",
+          "location",
+          "durationMs",
+          "artifact"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "checks": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,40}$"
+            },
+            "claimIds": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]{1,40}$"
+                }
+              ],
+              "items": false,
+              "minItems": 1,
+              "maxItems": 1
+            },
+            "collector": {
+              "type": "string",
+              "const": "vitest-direct-v1"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "completed",
+                "unavailable",
+                "inconclusive",
+                "not applicable",
+                "not run"
+              ]
+            },
+            "evidenceIds": {
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,40}$"
+              }
+            },
+            "exclusions": {
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,40}$"
+              }
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,40}$"
+            }
+          },
+          "required": [
+            "version",
+            "id",
+            "claimIds",
+            "collector",
+            "status",
+            "evidenceIds",
+            "exclusions",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "items": false,
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "decisions": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "number",
+              "const": 1
+            },
+            "claimId": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,40}$"
+            },
+            "rule": {
+              "type": "string",
+              "const": "direct-regression"
+            },
+            "ruleVersion": {
+              "type": "string",
+              "const": "1.0.0"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "Proven",
+                "Contradicted",
+                "Weak",
+                "Unproven"
+              ]
+            },
+            "evidenceIds": {
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,40}$"
+              }
+            },
+            "limitations": {
+              "type": "string",
+              "const": "Two attempts per side cannot exclude all flakes."
+            },
+            "rationale": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,40}$"
+            },
+            "nextAction": {
+              "type": "string",
+              "enum": [
+                "Keep the boundary test.",
+                "Test the defective input.",
+                "Investigate the comparison."
+              ]
+            }
+          },
+          "required": [
+            "version",
+            "claimId",
+            "rule",
+            "ruleVersion",
+            "verdict",
+            "evidenceIds",
+            "limitations",
+            "rationale",
+            "nextAction"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "items": false,
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "overall": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "number",
+          "const": 1
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "Proven",
+            "Contradicted",
+            "Weak",
+            "Unproven"
+          ]
+        }
+      },
+      "required": [
+        "total",
+        "priority"
+      ],
+      "additionalProperties": false
+    },
+    "optional": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "string",
+              "const": "not run"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "const": 1
+                },
+                "collector": {
+                  "type": "string",
+                  "const": "vitest-v8@4.1.12"
+                },
+                "mapVersion": {
+                  "type": "number",
+                  "const": 3
+                },
+                "config": {
+                  "type": "string",
+                  "const": "8999219eb98e2a7742c2c6a396e8e0cf6ca6f6aa0864d4c25b996a5d82c8f30d"
+                },
+                "adapter": {
+                  "type": "string",
+                  "const": "34776eff5fc229b6f89465733a2e3f327a7846e4b79155fcae1d7307e056a502"
+                },
+                "installation": {
+                  "type": "string",
+                  "enum": [
+                    "228aa66eb94c8199bab0923a2e5745f7c9cf775aca45ccb6390d0e657a43eeed",
+                    "ed1c4c93336b0accdb6e1ccc4e792ab4a178f593eb9e843162409d55fadda9f0"
+                  ]
+                },
+                "head": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                },
+                "mergeBase": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                },
+                "claimId": {
+                  "type": "string",
+                  "const": "boundary-1"
+                },
+                "selected": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "caseId": {
+                          "type": "string",
+                          "const": "boundary/ten"
+                        },
+                        "path": {
+                          "type": "string",
+                          "const": "scenarios/selected.test.ts"
+                        },
+                        "blob": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{40}$"
+                        },
+                        "testSha256": {
+                          "type": "string",
+                          "const": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7"
+                        }
+                      },
+                      "required": [
+                        "caseId",
+                        "path",
+                        "blob",
+                        "testSha256"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 1,
+                  "maxItems": 1
+                },
+                "measurement": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "complete",
+                        "partial",
+                        "unavailable",
+                        "not applicable"
+                      ]
+                    },
+                    "hits": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "eligible": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "excluded": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "unknown": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "deleted": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "branchHits": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "branchTotal": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "files": {
+                      "maxItems": 32,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "maxLength": 200,
+                            "pattern": "^[\\w-][\\w.-]*(?:\\/[\\w-][\\w.-]*)*$"
+                          },
+                          "previous": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200,
+                                "pattern": "^[\\w-][\\w.-]*(?:\\/[\\w-][\\w.-]*)*$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "deleted": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "sourceSha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          },
+                          "mapping": {
+                            "type": "string",
+                            "enum": [
+                              "verified",
+                              "missing map",
+                              "invalid map",
+                              "invalid counters",
+                              "branches unavailable",
+                              "missing file",
+                              "incomplete",
+                              "not applicable",
+                              "runner failed",
+                              "timeout",
+                              "invalid report"
+                            ]
+                          },
+                          "lines": {
+                            "maxItems": 1000,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "number": {
+                                  "type": "integer",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "hit",
+                                    "miss",
+                                    "excluded",
+                                    "unknown"
+                                  ]
+                                },
+                                "branches": {
+                                  "anyOf": [
+                                    {
+                                      "maxItems": 32,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "number",
+                                "state",
+                                "branches"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "previous",
+                          "deleted",
+                          "sourceSha256",
+                          "mapping",
+                          "lines"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "group": {
+                      "type": "string",
+                      "const": "selected"
+                    },
+                    "tests": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "string",
+                          "const": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 1,
+                      "maxItems": 1
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "hits",
+                    "eligible",
+                    "excluded",
+                    "unknown",
+                    "deleted",
+                    "branchHits",
+                    "branchTotal",
+                    "files",
+                    "group",
+                    "tests"
+                  ],
+                  "additionalProperties": false
+                },
+                "comparison": {
+                  "type": "object",
+                  "properties": {
+                    "additionalTest": {
+                      "type": "string",
+                      "const": "wholesale shipping"
+                    },
+                    "testSha256": {
+                      "type": "string",
+                      "const": "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23"
+                    },
+                    "measurement": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "complete",
+                            "partial",
+                            "unavailable",
+                            "not applicable"
+                          ]
+                        },
+                        "hits": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "eligible": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "excluded": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "unknown": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "deleted": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "branchHits": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "branchTotal": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "files": {
+                          "maxItems": 32,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string",
+                                "maxLength": 200,
+                                "pattern": "^[\\w-][\\w.-]*(?:\\/[\\w-][\\w.-]*)*$"
+                              },
+                              "previous": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 200,
+                                    "pattern": "^[\\w-][\\w.-]*(?:\\/[\\w-][\\w.-]*)*$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "deleted": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "sourceSha256": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              },
+                              "mapping": {
+                                "type": "string",
+                                "enum": [
+                                  "verified",
+                                  "missing map",
+                                  "invalid map",
+                                  "invalid counters",
+                                  "branches unavailable",
+                                  "missing file",
+                                  "incomplete",
+                                  "not applicable",
+                                  "runner failed",
+                                  "timeout",
+                                  "invalid report"
+                                ]
+                              },
+                              "lines": {
+                                "maxItems": 1000,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "number": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "enum": [
+                                        "hit",
+                                        "miss",
+                                        "excluded",
+                                        "unknown"
+                                      ]
+                                    },
+                                    "branches": {
+                                      "anyOf": [
+                                        {
+                                          "maxItems": 32,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "number",
+                                    "state",
+                                    "branches"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "previous",
+                              "deleted",
+                              "sourceSha256",
+                              "mapping",
+                              "lines"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "group": {
+                          "type": "string",
+                          "const": "broader"
+                        },
+                        "tests": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "string",
+                              "const": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7"
+                            },
+                            {
+                              "type": "string",
+                              "const": "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23"
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "hits",
+                        "eligible",
+                        "excluded",
+                        "unknown",
+                        "deleted",
+                        "branchHits",
+                        "branchTotal",
+                        "files",
+                        "group",
+                        "tests"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "additionalTest",
+                    "testSha256",
+                    "measurement"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version",
+                "collector",
+                "mapVersion",
+                "config",
+                "adapter",
+                "installation",
+                "head",
+                "mergeBase",
+                "claimId",
+                "selected",
+                "measurement",
+                "comparison"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "mutation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "const": "not run"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "number",
+                  "const": 1
+                },
+                "collector": {
+                  "type": "string",
+                  "const": "receipts-switch@1"
+                },
+                "engine": {
+                  "type": "string",
+                  "const": "@stryker-mutator/instrumenter@10.3.0"
+                },
+                "config": {
+                  "type": "string",
+                  "const": "594fa460be8686731d152928809d895d044d04455362ac3fe20ad344eb955590"
+                },
+                "generator": {
+                  "type": "string",
+                  "const": "c146afe92fb3d4cec66fa9994450efcfee2e3e2af36d305a4ab8fb254e4bf86f"
+                },
+                "harness": {
+                  "type": "string",
+                  "const": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8"
+                },
+                "installation": {
+                  "type": "string",
+                  "const": "ed1c4c93336b0accdb6e1ccc4e792ab4a178f593eb9e843162409d55fadda9f0"
+                },
+                "claimId": {
+                  "type": "string",
+                  "const": "boundary-1"
+                },
+                "maxMutants": {
+                  "type": "number",
+                  "const": 20
+                },
+                "maxMs": {
+                  "type": "number",
+                  "const": 300000
+                },
+                "head": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                },
+                "mergeBase": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                },
+                "blob": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}$"
+                },
+                "selected": {
+                  "type": "object",
+                  "properties": {
+                    "manifest": {
+                      "type": "object",
+                      "properties": {
+                        "group": {
+                          "type": "string",
+                          "enum": [
+                            "selected",
+                            "wholesale"
+                          ]
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "test": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "required": [
+                        "group",
+                        "path",
+                        "title",
+                        "test"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "controls": {
+                      "minItems": 1,
+                      "maxItems": 4,
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "group": {
+                                "type": "string",
+                                "enum": [
+                                  "selected",
+                                  "wholesale"
+                                ]
+                              },
+                              "run": {
+                                "type": "string",
+                                "maxLength": 64
+                              },
+                              "attempt": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 2
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "passed",
+                                  "failed"
+                                ]
+                              },
+                              "exit": {
+                                "anyOf": [
+                                  {
+                                    "type": "number",
+                                    "const": 0
+                                  },
+                                  {
+                                    "type": "number",
+                                    "const": 1
+                                  }
+                                ]
+                              },
+                              "loaded": {
+                                "minItems": 2,
+                                "maxItems": 3,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-f0-9]{64}$"
+                                }
+                              },
+                              "calls": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "target": {
+                                      "type": "string",
+                                      "enum": [
+                                        "quantityTotal",
+                                        "freight"
+                                      ]
+                                    },
+                                    "input": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "expected": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "actual": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "active": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 2
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "hits": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "covered": {
+                                      "type": "object",
+                                      "propertyNames": {
+                                        "type": "string",
+                                        "pattern": "^\\d{1,2}$"
+                                      },
+                                      "additionalProperties": {
+                                        "type": "number",
+                                        "const": 1
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "target",
+                                    "input",
+                                    "expected",
+                                    "actual",
+                                    "active",
+                                    "hits",
+                                    "covered"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "assertion": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "const": "AssertionError"
+                                      },
+                                      "expected": {
+                                        "type": "string",
+                                        "maxLength": 16
+                                      },
+                                      "actual": {
+                                        "type": "string",
+                                        "maxLength": 16
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "expected",
+                                      "actual"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "group",
+                              "run",
+                              "attempt",
+                              "status",
+                              "exit",
+                              "loaded",
+                              "calls",
+                              "assertion"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "group": {
+                                "type": "string",
+                                "enum": [
+                                  "selected",
+                                  "wholesale"
+                                ]
+                              },
+                              "run": {
+                                "type": "string",
+                                "maxLength": 64
+                              },
+                              "attempt": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 2
+                              },
+                              "failure": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "timeout",
+                                  "runner failure",
+                                  "missing report",
+                                  "invalid report",
+                                  "inconsistent observation",
+                                  "budget",
+                                  "cancelled",
+                                  "engine unavailable"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "group",
+                              "run",
+                              "attempt",
+                              "failure"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "results": {
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "identity": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "maxLength": 64
+                              },
+                              "nativeId": {
+                                "type": "string",
+                                "pattern": "^\\d{1,2}$"
+                              },
+                              "path": {
+                                "type": "string",
+                                "enum": [
+                                  "src/pricing.ts",
+                                  "src/freight.ts"
+                                ]
+                              },
+                              "source": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              },
+                              "line": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "column": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "before": {
+                                "type": "string",
+                                "maxLength": 32
+                              },
+                              "after": {
+                                "type": "string",
+                                "maxLength": 32
+                              },
+                              "operator": {
+                                "type": "string",
+                                "enum": [
+                                  "ConditionalExpression",
+                                  "EqualityOperator"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "nativeId",
+                              "path",
+                              "source",
+                              "line",
+                              "column",
+                              "before",
+                              "after",
+                              "operator"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "trials": {
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "group": {
+                                      "type": "string",
+                                      "enum": [
+                                        "selected",
+                                        "wholesale"
+                                      ]
+                                    },
+                                    "run": {
+                                      "type": "string",
+                                      "maxLength": 64
+                                    },
+                                    "attempt": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 2
+                                    },
+                                    "status": {
+                                      "type": "string",
+                                      "enum": [
+                                        "passed",
+                                        "failed"
+                                      ]
+                                    },
+                                    "exit": {
+                                      "anyOf": [
+                                        {
+                                          "type": "number",
+                                          "const": 0
+                                        },
+                                        {
+                                          "type": "number",
+                                          "const": 1
+                                        }
+                                      ]
+                                    },
+                                    "loaded": {
+                                      "minItems": 2,
+                                      "maxItems": 3,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "pattern": "^[a-f0-9]{64}$"
+                                      }
+                                    },
+                                    "calls": {
+                                      "minItems": 1,
+                                      "maxItems": 2,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "target": {
+                                            "type": "string",
+                                            "enum": [
+                                              "quantityTotal",
+                                              "freight"
+                                            ]
+                                          },
+                                          "input": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "expected": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "actual": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "active": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string",
+                                                "maxLength": 2
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          },
+                                          "hits": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
+                                          "covered": {
+                                            "type": "object",
+                                            "propertyNames": {
+                                              "type": "string",
+                                              "pattern": "^\\d{1,2}$"
+                                            },
+                                            "additionalProperties": {
+                                              "type": "number",
+                                              "const": 1
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "target",
+                                          "input",
+                                          "expected",
+                                          "actual",
+                                          "active",
+                                          "hits",
+                                          "covered"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "assertion": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "name": {
+                                              "type": "string",
+                                              "const": "AssertionError"
+                                            },
+                                            "expected": {
+                                              "type": "string",
+                                              "maxLength": 16
+                                            },
+                                            "actual": {
+                                              "type": "string",
+                                              "maxLength": 16
+                                            }
+                                          },
+                                          "required": [
+                                            "name",
+                                            "expected",
+                                            "actual"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "group",
+                                    "run",
+                                    "attempt",
+                                    "status",
+                                    "exit",
+                                    "loaded",
+                                    "calls",
+                                    "assertion"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "group": {
+                                      "type": "string",
+                                      "enum": [
+                                        "selected",
+                                        "wholesale"
+                                      ]
+                                    },
+                                    "run": {
+                                      "type": "string",
+                                      "maxLength": 64
+                                    },
+                                    "attempt": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 2
+                                    },
+                                    "failure": {
+                                      "type": "string",
+                                      "enum": [
+                                        "invalid",
+                                        "timeout",
+                                        "runner failure",
+                                        "missing report",
+                                        "invalid report",
+                                        "inconsistent observation",
+                                        "budget",
+                                        "cancelled",
+                                        "engine unavailable"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "group",
+                                    "run",
+                                    "attempt",
+                                    "failure"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          },
+                          "outcome": {
+                            "type": "string",
+                            "enum": [
+                              "killed",
+                              "survived",
+                              "no coverage",
+                              "invalid",
+                              "timeout",
+                              "excluded",
+                              "suspected equivalent",
+                              "unevaluated",
+                              "inconclusive"
+                            ]
+                          },
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "repeated assertion",
+                              "repeated pass",
+                              "inactive target",
+                              "control unavailable",
+                              "out of scope",
+                              "review required",
+                              "disagreement",
+                              "invalid",
+                              "timeout",
+                              "runner failure",
+                              "missing report",
+                              "invalid report",
+                              "inconsistent observation",
+                              "budget",
+                              "cancelled",
+                              "engine unavailable"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "identity",
+                          "trials",
+                          "outcome",
+                          "reason"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "complete",
+                            "partial",
+                            "unavailable",
+                            "not applicable"
+                          ]
+                        },
+                        "discovered": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 20
+                        },
+                        "eligible": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 20
+                        },
+                        "scored": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 20
+                        },
+                        "counts": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "enum": [
+                              "killed",
+                              "survived",
+                              "no coverage",
+                              "invalid",
+                              "timeout",
+                              "excluded",
+                              "suspected equivalent",
+                              "unevaluated",
+                              "inconclusive"
+                            ]
+                          },
+                          "additionalProperties": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 20
+                          },
+                          "required": [
+                            "killed",
+                            "survived",
+                            "no coverage",
+                            "invalid",
+                            "timeout",
+                            "excluded",
+                            "suspected equivalent",
+                            "unevaluated",
+                            "inconclusive"
+                          ]
+                        },
+                        "score": {
+                          "type": "string",
+                          "maxLength": 12
+                        },
+                        "completion": {
+                          "type": "string",
+                          "maxLength": 12
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "discovered",
+                        "eligible",
+                        "scored",
+                        "counts",
+                        "score",
+                        "completion"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "manifest",
+                    "controls",
+                    "results",
+                    "summary"
+                  ],
+                  "additionalProperties": false
+                },
+                "wholesale": {
+                  "type": "object",
+                  "properties": {
+                    "manifest": {
+                      "type": "object",
+                      "properties": {
+                        "group": {
+                          "type": "string",
+                          "enum": [
+                            "selected",
+                            "wholesale"
+                          ]
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "test": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        }
+                      },
+                      "required": [
+                        "group",
+                        "path",
+                        "title",
+                        "test"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "controls": {
+                      "minItems": 1,
+                      "maxItems": 4,
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "group": {
+                                "type": "string",
+                                "enum": [
+                                  "selected",
+                                  "wholesale"
+                                ]
+                              },
+                              "run": {
+                                "type": "string",
+                                "maxLength": 64
+                              },
+                              "attempt": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 2
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "passed",
+                                  "failed"
+                                ]
+                              },
+                              "exit": {
+                                "anyOf": [
+                                  {
+                                    "type": "number",
+                                    "const": 0
+                                  },
+                                  {
+                                    "type": "number",
+                                    "const": 1
+                                  }
+                                ]
+                              },
+                              "loaded": {
+                                "minItems": 2,
+                                "maxItems": 3,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[a-f0-9]{64}$"
+                                }
+                              },
+                              "calls": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "target": {
+                                      "type": "string",
+                                      "enum": [
+                                        "quantityTotal",
+                                        "freight"
+                                      ]
+                                    },
+                                    "input": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "expected": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "actual": {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "active": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "maxLength": 2
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "hits": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "covered": {
+                                      "type": "object",
+                                      "propertyNames": {
+                                        "type": "string",
+                                        "pattern": "^\\d{1,2}$"
+                                      },
+                                      "additionalProperties": {
+                                        "type": "number",
+                                        "const": 1
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "target",
+                                    "input",
+                                    "expected",
+                                    "actual",
+                                    "active",
+                                    "hits",
+                                    "covered"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "assertion": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "const": "AssertionError"
+                                      },
+                                      "expected": {
+                                        "type": "string",
+                                        "maxLength": 16
+                                      },
+                                      "actual": {
+                                        "type": "string",
+                                        "maxLength": 16
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "expected",
+                                      "actual"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "group",
+                              "run",
+                              "attempt",
+                              "status",
+                              "exit",
+                              "loaded",
+                              "calls",
+                              "assertion"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "group": {
+                                "type": "string",
+                                "enum": [
+                                  "selected",
+                                  "wholesale"
+                                ]
+                              },
+                              "run": {
+                                "type": "string",
+                                "maxLength": 64
+                              },
+                              "attempt": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 2
+                              },
+                              "failure": {
+                                "type": "string",
+                                "enum": [
+                                  "invalid",
+                                  "timeout",
+                                  "runner failure",
+                                  "missing report",
+                                  "invalid report",
+                                  "inconsistent observation",
+                                  "budget",
+                                  "cancelled",
+                                  "engine unavailable"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "group",
+                              "run",
+                              "attempt",
+                              "failure"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "results": {
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "identity": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "maxLength": 64
+                              },
+                              "nativeId": {
+                                "type": "string",
+                                "pattern": "^\\d{1,2}$"
+                              },
+                              "path": {
+                                "type": "string",
+                                "enum": [
+                                  "src/pricing.ts",
+                                  "src/freight.ts"
+                                ]
+                              },
+                              "source": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                              },
+                              "line": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "column": {
+                                "type": "integer",
+                                "exclusiveMinimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "before": {
+                                "type": "string",
+                                "maxLength": 32
+                              },
+                              "after": {
+                                "type": "string",
+                                "maxLength": 32
+                              },
+                              "operator": {
+                                "type": "string",
+                                "enum": [
+                                  "ConditionalExpression",
+                                  "EqualityOperator"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "nativeId",
+                              "path",
+                              "source",
+                              "line",
+                              "column",
+                              "before",
+                              "after",
+                              "operator"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "trials": {
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "group": {
+                                      "type": "string",
+                                      "enum": [
+                                        "selected",
+                                        "wholesale"
+                                      ]
+                                    },
+                                    "run": {
+                                      "type": "string",
+                                      "maxLength": 64
+                                    },
+                                    "attempt": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 2
+                                    },
+                                    "status": {
+                                      "type": "string",
+                                      "enum": [
+                                        "passed",
+                                        "failed"
+                                      ]
+                                    },
+                                    "exit": {
+                                      "anyOf": [
+                                        {
+                                          "type": "number",
+                                          "const": 0
+                                        },
+                                        {
+                                          "type": "number",
+                                          "const": 1
+                                        }
+                                      ]
+                                    },
+                                    "loaded": {
+                                      "minItems": 2,
+                                      "maxItems": 3,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "pattern": "^[a-f0-9]{64}$"
+                                      }
+                                    },
+                                    "calls": {
+                                      "minItems": 1,
+                                      "maxItems": 2,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "target": {
+                                            "type": "string",
+                                            "enum": [
+                                              "quantityTotal",
+                                              "freight"
+                                            ]
+                                          },
+                                          "input": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "expected": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "actual": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "active": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string",
+                                                "maxLength": 2
+                                              },
+                                              {
+                                                "type": "null"
+                                              }
+                                            ]
+                                          },
+                                          "hits": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
+                                          "covered": {
+                                            "type": "object",
+                                            "propertyNames": {
+                                              "type": "string",
+                                              "pattern": "^\\d{1,2}$"
+                                            },
+                                            "additionalProperties": {
+                                              "type": "number",
+                                              "const": 1
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "target",
+                                          "input",
+                                          "expected",
+                                          "actual",
+                                          "active",
+                                          "hits",
+                                          "covered"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "assertion": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "name": {
+                                              "type": "string",
+                                              "const": "AssertionError"
+                                            },
+                                            "expected": {
+                                              "type": "string",
+                                              "maxLength": 16
+                                            },
+                                            "actual": {
+                                              "type": "string",
+                                              "maxLength": 16
+                                            }
+                                          },
+                                          "required": [
+                                            "name",
+                                            "expected",
+                                            "actual"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "group",
+                                    "run",
+                                    "attempt",
+                                    "status",
+                                    "exit",
+                                    "loaded",
+                                    "calls",
+                                    "assertion"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "group": {
+                                      "type": "string",
+                                      "enum": [
+                                        "selected",
+                                        "wholesale"
+                                      ]
+                                    },
+                                    "run": {
+                                      "type": "string",
+                                      "maxLength": 64
+                                    },
+                                    "attempt": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 2
+                                    },
+                                    "failure": {
+                                      "type": "string",
+                                      "enum": [
+                                        "invalid",
+                                        "timeout",
+                                        "runner failure",
+                                        "missing report",
+                                        "invalid report",
+                                        "inconsistent observation",
+                                        "budget",
+                                        "cancelled",
+                                        "engine unavailable"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "group",
+                                    "run",
+                                    "attempt",
+                                    "failure"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          },
+                          "outcome": {
+                            "type": "string",
+                            "enum": [
+                              "killed",
+                              "survived",
+                              "no coverage",
+                              "invalid",
+                              "timeout",
+                              "excluded",
+                              "suspected equivalent",
+                              "unevaluated",
+                              "inconclusive"
+                            ]
+                          },
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "repeated assertion",
+                              "repeated pass",
+                              "inactive target",
+                              "control unavailable",
+                              "out of scope",
+                              "review required",
+                              "disagreement",
+                              "invalid",
+                              "timeout",
+                              "runner failure",
+                              "missing report",
+                              "invalid report",
+                              "inconsistent observation",
+                              "budget",
+                              "cancelled",
+                              "engine unavailable"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "identity",
+                          "trials",
+                          "outcome",
+                          "reason"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "complete",
+                            "partial",
+                            "unavailable",
+                            "not applicable"
+                          ]
+                        },
+                        "discovered": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 20
+                        },
+                        "eligible": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 20
+                        },
+                        "scored": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 20
+                        },
+                        "counts": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "enum": [
+                              "killed",
+                              "survived",
+                              "no coverage",
+                              "invalid",
+                              "timeout",
+                              "excluded",
+                              "suspected equivalent",
+                              "unevaluated",
+                              "inconclusive"
+                            ]
+                          },
+                          "additionalProperties": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 20
+                          },
+                          "required": [
+                            "killed",
+                            "survived",
+                            "no coverage",
+                            "invalid",
+                            "timeout",
+                            "excluded",
+                            "suspected equivalent",
+                            "unevaluated",
+                            "inconclusive"
+                          ]
+                        },
+                        "score": {
+                          "type": "string",
+                          "maxLength": 12
+                        },
+                        "completion": {
+                          "type": "string",
+                          "maxLength": 12
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "discovered",
+                        "eligible",
+                        "scored",
+                        "counts",
+                        "score",
+                        "completion"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "manifest",
+                    "controls",
+                    "results",
+                    "summary"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version",
+                "collector",
+                "engine",
+                "config",
+                "generator",
+                "harness",
+                "installation",
+                "claimId",
+                "maxMutants",
+                "maxMs",
+                "head",
+                "mergeBase",
+                "blob",
+                "selected",
+                "wholesale"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "coverage",
+        "mutation"
+      ],
+      "additionalProperties": false
+    },
+    "reproduce": {
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "type": "string",
+          "enum": [
+            "boundary",
+            "already-green"
+          ]
+        },
+        "attemptsPerSide": {
+          "type": "number",
+          "const": 2
+        },
+        "demo": {
+          "type": "string",
+          "enum": [
+            "coverage-gap",
+            "surviving-mutant"
+          ]
+        }
+      },
+      "required": [
+        "scenario",
+        "attemptsPerSide"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "evaluator",
+    "source",
+    "repository",
+    "pr",
+    "run",
+    "attempt",
+    "revisions",
+    "configDigest",
+    "tools",
+    "selection",
+    "extraction",
+    "claims",
+    "observations",
+    "checks",
+    "decisions",
+    "overall",
+    "optional",
+    "reproduce"
+  ],
+  "additionalProperties": false
+}

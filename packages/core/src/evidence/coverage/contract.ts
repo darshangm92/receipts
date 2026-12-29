@@ -206,7 +206,7 @@ export const Coverage = z
     mapVersion: z.literal(3),
     config: z.literal(coveragePins.measure),
     adapter: z.literal(coveragePins.provider),
-    installation: z.literal(coveragePins.install),
+    installation: z.enum([coveragePins.archiveInstall, coveragePins.install]),
     head: sha,
     mergeBase: sha,
     claimId: z.literal('boundary-1'),

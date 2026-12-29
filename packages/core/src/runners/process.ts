@@ -8,7 +8,7 @@ export type Limits = { signal?: AbortSignal; timeoutMs?: number };
 export function execute(
   cwd: string,
   { signal, timeoutMs = 30000 }: Limits,
-  mode: 'regression' | 'coverage' = 'regression',
+  mode: 'regression' | 'coverage' | 'instrument' | 'mutation' = 'regression',
 ): Promise<number> {
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 30000)
     throw new Error('INVALID_TIMEOUT');
@@ -23,12 +23,20 @@ export function execute(
         '--permission',
         '--allow-fs-read=*',
         '--allow-fs-write=' + cwd,
-        '--allow-worker',
-        '--allow-addons',
-        resolve('node_modules/vitest/vitest.mjs'),
-        'run',
-        '--config',
-        mode === 'coverage' ? 'measure.mjs' : 'vitest.config.mjs',
+        ...(mode === 'instrument'
+          ? ['instrument.mjs']
+          : [
+              '--allow-worker',
+              '--allow-addons',
+              resolve('node_modules/vitest/vitest.mjs'),
+              'run',
+              '--config',
+              mode === 'mutation'
+                ? 'mutate.mjs'
+                : mode === 'coverage'
+                  ? 'measure.mjs'
+                  : 'vitest.config.mjs',
+            ]),
       ],
       {
         cwd,

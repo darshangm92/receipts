@@ -13,6 +13,7 @@ import {
 import { declaration, pins } from '../evidence/profile.ts';
 import { assess } from '../rules/regression.ts';
 import { Coverage } from '../evidence/coverage/contract.ts';
+import { Mutation } from '../evidence/mutation/contract.ts';
 
 const schema = z.strictObject({
   version: z.literal(1),
@@ -57,12 +58,26 @@ const blobs = {
   boundary: '1ff13d972b3c617e3da79ae7caea3e0ac38e5660',
   'already-green': 'e9fd4679b414a3bc2398b5238b81985f92c59f0c',
 };
-const extended = schema.extend({
+const archived = schema.extend({
   reproduce: schema.shape.reproduce.extend({
     demo: z.literal('coverage-gap').optional(),
   }),
   optional: schema.shape.optional.extend({
+    coverage: z.union([
+      z.literal('not run'),
+      Coverage.safeExtend({
+        installation: z.literal(coveragePins.archiveInstall),
+      }),
+    ]),
+  }),
+});
+const extended = schema.extend({
+  reproduce: schema.shape.reproduce.extend({
+    demo: z.enum(['coverage-gap', 'surviving-mutant']).optional(),
+  }),
+  optional: z.strictObject({
     coverage: z.union([z.literal('not run'), Coverage]),
+    mutation: z.union([z.literal('not run'), Mutation]),
   }),
 });
 export const Receipt = extended.refine((r) => {
@@ -72,7 +87,21 @@ export const Receipt = extended.refine((r) => {
     const { decision, check } = assess(claim, r.revisions, r.observations);
     const s = r.selection;
     const coverage = r.optional.coverage;
-    if ((coverage !== 'not run') !== (r.reproduce.demo === 'coverage-gap'))
+    const mutation = r.optional.mutation;
+    if (
+      (coverage !== 'not run') !== Boolean(r.reproduce.demo) ||
+      (mutation !== 'not run') !== (r.reproduce.demo === 'surviving-mutant')
+    )
+      return false;
+    if (
+      mutation !== 'not run' &&
+      (coverage === 'not run' ||
+        coverage.installation !== mutation.installation ||
+        mutation.head !== r.revisions.head ||
+        mutation.mergeBase !== r.revisions.mergeBase ||
+        mutation.blob !== s.blob ||
+        mutation.claimId !== claim.id)
+    )
       return false;
     if (
       coverage !== 'not run' &&
@@ -110,4 +139,5 @@ export function parseReceipt(text: string): Receipt {
 }
 // The published P3 structural contract remains independently reproducible.
 export const jsonSchema = () => z.toJSONSchema(schema);
-export const coverageSchema = () => z.toJSONSchema(Receipt);
+export const coverageSchema = () => z.toJSONSchema(archived);
+export const mutationSchema = () => z.toJSONSchema(Receipt);

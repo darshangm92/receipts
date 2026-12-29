@@ -1,5 +1,11 @@
 import { test, expect, type Page } from '@playwright/test';
 import axe from 'axe-core';
+import { readFileSync } from 'node:fs';
+import { parseReceipt } from '../../../packages/core/src/contracts/receipt.ts';
+import {
+  totals,
+  type Measurement,
+} from '../../../packages/core/src/evidence/coverage/contract.ts';
 
 async function check(page: Page, name: string) {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -17,6 +23,121 @@ async function check(page: Page, name: string) {
     ).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
   );
   expect(violations).toEqual([]);
+}
+
+// Test-only substitutions in the preview response. Never modify built or reviewed bytes.
+function degrade(
+  m: Measurement,
+  reason: 'timeout' | 'missing map' | 'branches unavailable',
+) {
+  for (const file of m.files) {
+    if (reason === 'missing map' && file.path !== 'src/freight.ts') continue;
+    file.mapping = reason;
+    for (const line of file.lines) {
+      line.branches = null;
+      if (reason !== 'branches unavailable' && line.state !== 'excluded')
+        line.state = 'unknown';
+    }
+  }
+  Object.assign(m, totals(m.files));
+}
+const unavailable = 'unavailable · 4 unknown';
+for (const [width, selected, broader, first, second] of [
+  [
+    320,
+    'timeout',
+    'branches unavailable',
+    unavailable,
+    'partial · 0 known misses · 0 unknown',
+  ],
+  [
+    375,
+    'missing map',
+    'timeout',
+    'partial · 1 known miss · 1 unknown',
+    unavailable,
+  ],
+  [768, 'timeout', 'timeout', unavailable, unavailable],
+  [
+    1280,
+    'branches unavailable',
+    'missing map',
+    'partial · 2 known misses · 0 unknown',
+    'partial · 0 known misses · 1 unknown',
+  ],
+] as const) {
+  test(`synthetic coverage loss at ${width}px`, async ({ page }) => {
+    const raw = readFileSync('evidence/s1/receipt.json', 'utf8');
+    const receipt = parseReceipt(raw);
+    const c = receipt.optional.coverage;
+    if (c === 'not run') throw new Error('MISSING_ARCHIVE');
+    degrade(c.measurement, selected);
+    degrade(c.comparison.measurement, broader);
+    const sample = JSON.stringify(receipt);
+    parseReceipt(sample);
+    await page.route('**/assets/*.js', async (route) => {
+      const response = await route.fetch();
+      const script = await response.text();
+      const literal = '`' + raw + '`';
+      expect(script.includes(literal)).toBe(true);
+      await route.fulfill({
+        response,
+        body: script.replace(literal, () => JSON.stringify(sample)),
+      });
+    });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('./#/coverage-gap');
+    const heading = page.locator('.diff-heading');
+    await expect(heading).toHaveAttribute('aria-live', 'polite');
+    await expect(heading).toHaveText('Selected test · ' + first);
+    await page.locator('.origin').evaluate((el) => {
+      el.textContent = 'Synthetic coverage loss';
+    });
+    const scores = page.locator('.comparison strong');
+    await expect(scores).toHaveCount(2);
+    for (const score of await scores.all()) {
+      await expect(score).not.toContainText(/%|0\/0/);
+      if ((await score.textContent()) === 'unavailable') {
+        expect(
+          await score.evaluate((el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getClientRects().length;
+          }),
+        ).toBe(1);
+      }
+    }
+    // Direct loads start before the header. Hash navigation focuses main.
+    for (const link of [
+      page
+        .getByRole('banner')
+        .getByRole('link', { name: 'Receipts', exact: true }),
+      page.getByRole('link', { name: 'Quote calculator' }),
+      page
+        .getByRole('navigation')
+        .getByRole('link', { name: 'Receipt history' }),
+      page.getByRole('main').getByRole('link', { name: 'Receipt history' }),
+    ]) {
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+    }
+    await page.keyboard.press('Tab');
+    const box = page.getByRole('checkbox');
+    await expect(box).toBeFocused();
+    await expect(box).toHaveCSS('outline-style', 'solid');
+    for (const [state, text] of [
+      ['broader', 'Broader control · ' + second],
+      ['selected', 'Selected test · ' + first],
+    ] as const) {
+      await page.keyboard.press('Space');
+      await expect(heading).toHaveText(text);
+      await expect(page.getByText('Proven', { exact: true })).toBeVisible();
+      await expect(
+        page.getByText(/Mapped branch arms unavailable/),
+      ).toBeVisible();
+      await check(page, `synthetic-${width}-${state}`);
+    }
+  });
 }
 
 for (const [name, width, height] of [

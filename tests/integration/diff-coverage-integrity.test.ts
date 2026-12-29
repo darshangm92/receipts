@@ -16,7 +16,7 @@ import { execute } from '../../packages/core/src/runners/process.ts';
 import { measure } from '../../packages/core/src/evidence/coverage/map.ts';
 import {
   totals,
-  type Measurement,
+  Measurement,
 } from '../../packages/core/src/evidence/coverage/contract.ts';
 import {
   parseReceipt,
@@ -347,15 +347,170 @@ it.each(['swap', 'lost line', 'lost arm', 'manifest', 'control'])(
     expect(() => markdown(r)).toThrow();
   },
 );
-it('allows equal evidence and independently unavailable groups', () => {
+it('allows equal partial evidence and independently unavailable groups', () => {
   const { r, m, b } = archive();
-  b.files = structuredClone(m.files);
-  update(b);
+  // Only L7 is observed. Its two arm flags really are identical across groups.
+  for (const group of [m, b]) {
+    absent(group, 'missing map');
+    const pricing = group.files[1];
+    if (!pricing) throw new Error('MISSING_PRICING');
+    pricing.mapping = 'incomplete';
+    for (const line of pricing.lines)
+      if ([8, 9].includes(line.number))
+        Object.assign(line, { state: 'unknown', branches: null });
+    update(group);
+  }
+  expect(m.files).toEqual(b.files);
+  expect(m).toMatchObject({ status: 'partial', hits: 1, unknown: 3 });
   Receipt.parse(r);
   for (const key of ['m', 'b'] as const) {
     const a = archive();
     absent(a[key], 'timeout');
     Receipt.parse(a.r);
+  }
+});
+function executable(m: Measurement, number: number) {
+  const line = m.files.flatMap((f) => f.lines).find((l) => l.number === number);
+  if (!line || line.state === 'excluded') throw new Error('MISSING_LINE');
+  return line;
+}
+function suppress(m: Measurement, ...numbers: number[]) {
+  for (const n of numbers) {
+    const line = executable(m, n);
+    line.state = 'miss';
+    line.branches = line.branches && [false, false];
+  }
+}
+function losePricingArms(m: Measurement) {
+  const p = m.files[1];
+  if (!p) throw new Error('MISSING_PRICING');
+  p.mapping = 'branches unavailable';
+  for (const l of p.lines) l.branches = null;
+  update(m);
+}
+type Edit = (selected: Measurement, broad: Measurement) => void;
+const timeout: Edit = (m) => absent(m, 'timeout');
+const removeElse: Edit = (_, b) => {
+  executable(b, 8).branches = [true, false];
+};
+const faults: [string, Edit, Edit?][] = [
+  ['earlyMiss', (m) => suppress(m, 7)],
+  ['selected condition', (m) => suppress(m, 8)],
+  ['selected zero', (m) => suppress(m, 7, 8)],
+  ['broader zero', (_, b) => suppress(b, 3, 7, 8, 9), timeout],
+  [
+    'bothZero',
+    (m, b) => {
+      for (const g of [m, b]) suppress(g, 3, 7, 8, 9);
+    },
+  ],
+  [
+    'lostTier',
+    (m, b) => {
+      for (const g of [m, b]) suppress(g, 7);
+    },
+  ],
+  [
+    'lostDecision',
+    (m, b) => {
+      for (const g of [m, b]) suppress(g, 8, 9);
+    },
+  ],
+  ['noFreight', (_, b) => suppress(b, 3)],
+  [
+    'noIf',
+    (_, b) => suppress(b, 8),
+    (m, b) => {
+      timeout(m, b);
+      losePricingArms(b);
+    },
+  ],
+  [
+    'missing assignment without arms',
+    (_, b) => suppress(b, 9),
+    (_, b) => losePricingArms(b),
+  ],
+  ['lostElse', removeElse, timeout],
+  ['suppressedElse', removeElse, losePricingArms],
+  [
+    'missing true arm',
+    (_, b) => {
+      executable(b, 8).branches = [false, true];
+    },
+  ],
+  [
+    'missing selected else',
+    (m) => suppress(m, 8),
+    (_, b) => absent(b, 'timeout'),
+  ],
+  [
+    'no arm on hit',
+    (m) => {
+      executable(m, 7).branches = [false, false];
+    },
+  ],
+  [
+    'wrong tier arm',
+    (m) => {
+      executable(m, 7).branches = [false, true];
+    },
+  ],
+  ['partial omission', (m) => suppress(m, 7), (m) => absent(m, 'missing map')],
+  [
+    'copied complete evidence',
+    (m, b) => {
+      b.files = structuredClone(m.files);
+    },
+  ],
+];
+it.each(faults)(
+  'RH01 rejects %s with consistent summaries',
+  (_, edit, prepare) => {
+    const { r, m, b } = archive();
+    prepare?.(m, b);
+    expect(parseReceipt(JSON.stringify(r))).toEqual(r);
+    expect(markdown(r)).toContain('Proven');
+    edit(m, b);
+    for (const group of [m, b]) {
+      update(group);
+      // A structural measurement with accurate arithmetic can still be impossible.
+      Measurement.parse({ files: group.files, ...totals(group.files) });
+    }
+    expect(() => parseReceipt(JSON.stringify(r))).toThrow(
+      'INFEASIBLE_COVERAGE',
+    );
+    expect(() => markdown(r)).toThrow('INFEASIBLE_COVERAGE');
+  },
+);
+it('RH01 CLI accepts branch loss but rejects a suppressed broader else', () => {
+  const { r, m, b } = archive();
+  losePricingArms(m);
+  const a = allocate('reports');
+  try {
+    const file = resolve(a.root, 'receipt.json');
+    const run = () => {
+      writeFileSync(file, JSON.stringify(r));
+      return spawnSync(
+        process.execPath,
+        [
+          'packages/cli/src/replay.ts',
+          relative('.', file).split(sep).join('/'),
+        ],
+        { encoding: 'utf8', timeout: 8000 },
+      );
+    };
+    const ok = run();
+    expect(ok.status).toBe(0);
+    expect(ok.stdout).toContain('branch arms 4/6');
+    removeElse(m, b);
+    update(b);
+    expect(b.branchHits).toBe(3);
+    const bad = run();
+    expect(bad.status).toBe(1);
+    expect(bad.stderr).toContain('INVALID_RECEIPT');
+    expect(bad.stdout).toBe('');
+  } finally {
+    a.cleanup();
   }
 });
 it.each([

@@ -130,7 +130,7 @@ export function armScore(m: Measurement) {
 // Compare each group against the source inventory, even if both groups
 // agree. A missing report cannot change the scope of the head diff.
 function matches(f: FileResult, h: Hunk, calls: Calls) {
-  const { shipping, entries, bulk, tier } = bounds(h, calls);
+  const counts = bounds(h, calls);
   if (
     f.path !== h.path ||
     f.previous !== null ||
@@ -140,36 +140,24 @@ function matches(f: FileResult, h: Hunk, calls: Calls) {
     f.mapping === 'not applicable'
   )
     return false;
-  const valid = f.lines.every((l, i) => {
+  return f.lines.every((l, i) => {
     const kind = h.kinds[i];
-    if (l.number !== h.first + i) return false;
+    if (!kind || l.number !== h.first + i) return false;
     if (kind === 'excluded') return l.state === 'excluded';
     if (l.state === 'excluded') return false;
-    // Only reject infeasible credit. Never infer an observed hit from a bound.
-    if (l.state === 'hit' && (!entries || (kind === 'statement' && !bulk[0])))
-      return false;
-    const arms = shipping || l.number === 8 ? bulk : tier;
-    if (l.branches?.some((hit, k) => hit && !arms[k])) return false;
-    if (
-      l.state === 'unknown' ||
-      f.mapping === 'branches unavailable' ||
-      kind === 'statement'
-    )
+    if (l.state === 'unknown') return l.branches === null;
+    // Validate each known observation against the same successful calls as
+    // raw counters, even when the other group or this file's arms are absent.
+    const visits = kind === 'assignment' ? counts.bulk[0] : counts.entries;
+    if ((l.state === 'hit') !== visits > 0) return false;
+    if (kind === 'assignment' || f.mapping === 'branches unavailable')
       return l.branches === null;
+    const arms = counts[kind];
     return (
-      l.branches?.length === 2 &&
-      l.branches.some(Boolean) === (l.state === 'hit')
+      l.branches?.length === arms.length &&
+      l.branches.every((hit, k) => hit === Boolean(arms[k]))
     );
   });
-  if (!valid) return false;
-  // The body of this if is exactly one assignment.
-  if (h.path === 'src/pricing.ts') {
-    const then = f.lines[2]?.branches?.[0],
-      body = f.lines[3]?.state;
-    if (then !== undefined && body !== 'unknown' && then !== (body === 'hit'))
-      return false;
-  }
-  return true;
 }
 function covers(selected: Measurement, broad: Measurement) {
   return (
@@ -237,5 +225,8 @@ export const Coverage = z
       measurement: broaderGroup,
     }),
   })
-  .refine((c) => covers(c.measurement, c.comparison.measurement));
+  .refine(
+    (c) => covers(c.measurement, c.comparison.measurement),
+    'INFEASIBLE_COVERAGE',
+  );
 export type Coverage = z.infer<typeof Coverage>;

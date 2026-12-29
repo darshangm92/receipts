@@ -37,7 +37,9 @@ The ten-unit regression is Proven. With an additional wholesale tier and a new f
 
 This trusted local fixture uses separate head processes, Vitest V8 4.1.12 and v3 maps. Count distinct remapped statement starts by path and line. Unknown locations make the result partial, a failed run makes it unavailable, and zero executable lines with complete information gives N/A. The collector checks generated code and ordered mappings together, then validates raw counts against the reviewed functions and calls. Each group records its ordered test hashes. If only branch data is unreliable, the receipt keeps verified lines, marks the result partial and withholds the branch score. S1 adds no Action execution or verdict rule.
 
-Run `npm run replay -- evidence/s1/receipt.json` to inspect recorded coverage without rerunning the tests. Replacement claims receive regression evidence only. P3 and P4 still report optional checks as not run. See the [corrective verification and compatibility notes](evidence/phases/s1-corrections.md), [original pilot](evidence/phases/s1-diff-coverage.md) and [extended schema](evidence/s1/receipt.schema.json). Independent retesting is pending.
+Run `npm run replay -- evidence/s1/receipt.json` to inspect recorded coverage without rerunning the tests. Each group's known lines and arms must agree with its pinned calls. For example, the ten-unit and fifty-unit tests together must take both paths through the wholesale condition, even if the separate selected run timed out. Missing data stays unknown. The dashboard announces unavailable measurements and separates known misses from unknown lines.
+
+Replacement claims receive regression evidence only. P3 and P4 still report optional checks as not run. See the [final corrections and independent retest steps](evidence/phases/s1-final-corrections.md), [archive compatibility](evidence/phases/s1-corrections.md), [original pilot](evidence/phases/s1-diff-coverage.md) and [structural schema](evidence/s1/receipt.schema.json). Independent retesting and owner acceptance are pending.
 
 ## GitHub Action
 

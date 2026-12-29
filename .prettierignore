@@ -3,8 +3,20 @@ dist/
 coverage/
 !packages/core/src/evidence/coverage/
 .receipts/
+playwright-report/
+test-results/
+.vscode/
+.idea/
+.env
+.env.*
+*.local
+*.log
+*.tsbuildinfo
 package-lock.json
-# Immutable JSON bytes checked by scripts/public-ledger.ts.
+# Preserve historical evidence and reviewed ledger bytes.
+evidence/evaluation/
+evidence/p[345]/
+evidence/s1/
 apps/dashboard/public/ledger/*.json
 evidence/release/*/attempt-*.json
 evidence/release/*/projection.json
@@ -12,5 +24,4 @@ PLAN.md
 AGENTS.md
 eval/golden-prs/holdout/
 INDEPENDENT_REVIEW.md
-docs/**/CODEX_BUILDER_PROMPT.md
-docs/README.md
+/docs/

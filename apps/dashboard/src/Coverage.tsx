@@ -6,6 +6,7 @@ import { parseReceipt } from '../../../packages/core/src/contracts/receipt.ts';
 import {
   score,
   armScore,
+  type Measurement,
 } from '../../../packages/core/src/evidence/coverage/contract.ts';
 
 const descriptions = {
@@ -14,6 +15,14 @@ const descriptions = {
   excluded: 'Excluded',
   unknown: 'Unknown',
 };
+function summary(m: Measurement) {
+  if (m.status === 'unavailable') return `unavailable · ${m.unknown} unknown`;
+  if (m.status === 'not applicable') return 'N/A';
+  const misses = m.eligible - m.hits;
+  return m.status === 'partial'
+    ? `partial · ${misses} known ${misses === 1 ? 'miss' : 'misses'} · ${m.unknown} unknown`
+    : `${misses} missed`;
+}
 export function CoverageDemo() {
   const [broad, setBroad] = useState(false);
   const r = parseReceipt(receipt);
@@ -40,12 +49,14 @@ export function CoverageDemo() {
       </p>
       <section className="panel">
         <h2>Changed executable lines</h2>
-        <div className="comparison">
+        <div className="comparison coverage-scores">
           {[primary, other].map((group, i) => (
             <div key={i}>
               <span>{i ? 'Broader control' : 'Selected test'}</span>
               <strong>
-                {score(group)} · {group.hits}/{group.eligible}
+                {score(group)}
+                {group.eligible > 0 && ` · ${group.hits}/${group.eligible}`}
+                {group.status === 'partial' && group.eligible > 0 && ' known'}
               </strong>
               <small>
                 {i ? '+ ' + c.comparison.additionalTest : c.selected[0].caseId}
@@ -66,13 +77,15 @@ export function CoverageDemo() {
           Show the broader control in the diff
         </label>
       </section>
-      <h2 className="diff-heading" aria-live="polite">
-        {broad ? 'Broader control' : 'Selected test'} · {m.eligible - m.hits}{' '}
-        missed
+      <h2 className="diff-heading" aria-live="polite" aria-atomic="true">
+        {broad ? 'Broader control' : 'Selected test'} · {summary(m)}
       </h2>
       <p>
         Mapping {m.status} · {m.unknown} unknown · {m.excluded} excluded ·{' '}
-        {m.deleted} removed. Mapped branch arms exercised {armScore(m)}.
+        {m.deleted} removed.{' '}
+        {armScore(m) === 'unavailable'
+          ? 'Mapped branch arms unavailable.'
+          : `Mapped branch arms exercised ${armScore(m)}.`}
       </p>
       {m.files.map((file) => {
         const source = (

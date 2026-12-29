@@ -1,3 +1,4 @@
+import { coveragePins } from '../evidence/coverage/pins.ts';
 import { z } from 'zod';
 import {
   Claim,
@@ -11,6 +12,7 @@ import {
 } from './records.ts';
 import { declaration, pins } from '../evidence/profile.ts';
 import { assess } from '../rules/regression.ts';
+import { Coverage } from '../evidence/coverage/contract.ts';
 
 const schema = z.strictObject({
   version: z.literal(1),
@@ -55,17 +57,38 @@ const blobs = {
   boundary: '1ff13d972b3c617e3da79ae7caea3e0ac38e5660',
   'already-green': 'e9fd4679b414a3bc2398b5238b81985f92c59f0c',
 };
-export const Receipt = schema.refine((r) => {
+const extended = schema.extend({
+  reproduce: schema.shape.reproduce.extend({
+    demo: z.literal('coverage-gap').optional(),
+  }),
+  optional: schema.shape.optional.extend({
+    coverage: z.union([z.literal('not run'), Coverage]),
+  }),
+});
+export const Receipt = extended.refine((r) => {
   try {
     const name = r.reproduce.scenario;
     const claim = declaration(name);
     const { decision, check } = assess(claim, r.revisions, r.observations);
     const s = r.selection;
+    const coverage = r.optional.coverage;
+    if ((coverage !== 'not run') !== (r.reproduce.demo === 'coverage-gap'))
+      return false;
+    if (
+      coverage !== 'not run' &&
+      (name !== 'boundary' ||
+        coverage.head !== r.revisions.head ||
+        coverage.mergeBase !== r.revisions.mergeBase ||
+        coverage.selected[0].blob !== s.blob ||
+        coverage.claimId !== claim.id)
+    )
+      return false;
     return (
       s.blob === blobs[name] &&
       s.testSha256 === pins[name] &&
       s.production.base === pins.base &&
-      s.production.head === pins.head &&
+      s.production.head ===
+        (coverage === 'not run' ? pins.head : coveragePins.gap) &&
       s.config === pins.config &&
       s.manifest === pins.manifest &&
       s.lockfile === pins.lockfile &&
@@ -85,4 +108,6 @@ export function parseReceipt(text: string): Receipt {
     throw new Error('RECEIPT_TOO_LARGE');
   return Receipt.parse(JSON.parse(text));
 }
-export const jsonSchema = () => z.toJSONSchema(Receipt);
+// The published P3 structural contract remains independently reproducible.
+export const jsonSchema = () => z.toJSONSchema(schema);
+export const coverageSchema = () => z.toJSONSchema(Receipt);

@@ -145,3 +145,9 @@ Builder PASS for independent retest at `7ab3a4f136ae8852b4339eb676f2776f06f3854d
 ### P10 accepted · 29 December 2026
 
 The owner accepted P10 and authorized integration into main after the independent [release review](evidence/release/handoff.md#p10-acceptance). The reviewed executable is `7ab3a4f136ae8852b4339eb676f2776f06f3854d`. Its separate documentation checkpoint is `3c67ecf611c3bc750edfc96b9c76ccafe5050b10`. R1–R3 and P10-M01 are closed. P10-H01 and P10-L01 remain closed within the documented distribution and historical evidence limits. Organizer requirements and final submission approval remain open.
+
+## S1 builder PASS · 29 December 2026
+
+From accepted main `a99b0ebba2f869dd27169cbd8b4dd1912c2ca9b6`, the owner authorized local S1 work and a phase commit only. [Builder evidence and review](evidence/phases/s1-diff-coverage.md) records the source-remapped V8 pilot, CLI, optional receipt and local dashboard. The ten-unit regression remains Proven with 2/4 changed executable lines and 2/6 branch arms exercised. The broader control measured 4/4 and 4/6 separately. S2 remains not run.
+
+Aggregate verification passed 522/522, coverage 28/28 and Chromium 19/19. The clean detached executable rehearsal at `4418d60baa728191fd77a9e499f7522959d3ad17` passed coverage and offline release checks. P7 run 0005 reproduced 25/25 historical verdicts separately. Isolated S1 pins restored the original Action bundle after drift. The [record](evidence/phases/s1-diff-coverage.md) includes the map and runner controls, limitations and reproduction commands. Codex GPT-6, effort and token totals unavailable. Next is independent review of the local S1 branch. No integration, hosted change, publication, submission or S2 approval.

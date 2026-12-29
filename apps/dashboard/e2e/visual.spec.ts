@@ -54,6 +54,9 @@ for (const [name, width, height] of [
       page.getByText('Contradicted', { exact: false }),
     ).toBeVisible();
     await check(page, name + '-contradicted');
+    await page.goto('./#/coverage-gap');
+    await expect(page.getByText('L9 · Missed')).toBeVisible();
+    await check(page, name + '-coverage');
     expect(failures).toEqual([]);
   });
 }

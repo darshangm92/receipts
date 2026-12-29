@@ -397,6 +397,50 @@ output strong {
 .summary {
   margin: 22px 0 12px;
 }
+.coverage-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.diff-heading {
+  margin-top: 28px;
+}
+.diff {
+  margin-bottom: 16px;
+}
+.diff h3 {
+  margin: 0;
+}
+.diff-line {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 10px;
+  color: var(--muted);
+}
+.diff .row {
+  margin-bottom: 12px;
+}
+.diff-line code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diff-line.hit {
+  color: var(--green);
+  background: #ebfaf4;
+}
+.diff-line.miss {
+  color: #81231e;
+  background: #fff0ee;
+}
+@media (max-width: 650px) {
+  .diff-line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
 .list {
   padding: 0;
 }

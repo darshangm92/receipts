@@ -1,9 +1,14 @@
 import { Receipt } from '../contracts/receipt.ts';
+import { score } from '../evidence/coverage/contract.ts';
 export function markdown(input: unknown): string {
   const r = Receipt.parse(input);
   const [c] = r.claims;
   const [d] = r.decisions;
   const revisions = r.revisions;
+  const coverage = r.optional.coverage;
+  const measurement = coverage === 'not run' ? null : coverage.measurement;
+  const control =
+    coverage === 'not run' ? null : coverage.comparison.measurement;
   return [
     '# ' + c.title + ' · ' + d.verdict,
     '',
@@ -49,9 +54,57 @@ export function markdown(input: unknown): string {
     '- Head `' + revisions.head + '`',
     '- Identical test blob `' + r.selection.blob + '`',
     '',
-    d.limitations + ' Coverage and mutation were not run.',
+    d.limitations +
+      (measurement
+        ? ' Mutation not run.'
+        : ' Coverage and mutation were not run.'),
+    ...(measurement && control
+      ? [
+          '',
+          '## Advisory changed-line coverage',
+          'Selected `' +
+            c.caseId +
+            '` · ' +
+            score(measurement) +
+            ' (' +
+            measurement.hits +
+            '/' +
+            measurement.eligible +
+            ') · ' +
+            measurement.unknown +
+            ' unknown · ' +
+            measurement.excluded +
+            ' excluded · ' +
+            measurement.deleted +
+            ' deleted.',
+          'Vitest V8 4.1.12 · source maps v3 · mapped branch arms ' +
+            measurement.branchHits +
+            '/' +
+            measurement.branchTotal +
+            '.',
+          ...measurement.files.map(
+            (f) =>
+              '- `' +
+              f.path +
+              '` (' +
+              f.mapping +
+              ') ' +
+              f.lines.map((l) => 'L' + l.number + ' ' + l.state).join(', '),
+          ),
+          '',
+          'Separate control including wholesale shipping · ' +
+            score(control) +
+            ' (' +
+            control.hits +
+            '/' +
+            control.eligible +
+            '). No control hits contribute to the selected result. Coverage cannot establish relevance or proof.',
+        ]
+      : []),
     '',
-    'Reproduce with `npm run demo -- ' + c.title + '`.',
+    'Reproduce with `npm run demo -- ' +
+      (measurement ? 'coverage-gap' : c.title) +
+      '`.',
     '',
   ].join('\n');
 }

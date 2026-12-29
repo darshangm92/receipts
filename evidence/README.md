@@ -2,6 +2,8 @@
 
 This index records actual engineering checkpoints for the contest evidence pack.
 
+The [accepted release pack](release/codex-evidence-pack.md) covers P1–P10. The separate [S1 builder record](phases/s1-diff-coverage.md) links the measured local receipt, dashboard captures, historical evaluation log and review findings.
+
 | Checkpoint             | Evidence                                                             |
 | ---------------------- | -------------------------------------------------------------------- |
 | Discovery and planning | [Approved plan](../PLAN.md), [repository instructions](../AGENTS.md) |

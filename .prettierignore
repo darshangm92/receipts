@@ -1,6 +1,7 @@
 node_modules/
 dist/
 coverage/
+!packages/core/src/evidence/coverage/
 .receipts/
 package-lock.json
 # Immutable JSON bytes checked by scripts/public-ledger.ts.

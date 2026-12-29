@@ -6,16 +6,35 @@ import { compare } from './git/repository.ts';
 import { collector } from './runners/vitest.ts';
 import type { Limits } from './runners/process.ts';
 import { assess } from './rules/regression.ts';
+import type { Coverage } from './evidence/coverage/contract.ts';
 
 export async function evaluate(
   input: unknown,
   limits: Limits = {},
 ): Promise<Receipt> {
+  return evaluateFixture(input, limits, false);
+}
+export function coverageGap(limits: Limits = {}) {
+  return evaluateFixture({ version: 1, scenario: 'boundary' }, limits, true);
+}
+async function evaluateFixture(
+  input: unknown,
+  limits: Limits,
+  gap: boolean,
+): Promise<Receipt> {
   const { scenario } = Request.parse(input);
+  let coverage: Coverage | 'not run' = 'not run';
   const claim = declaration(scenario);
   const { refs, selection, observations } = await compare(
     scenario,
     collector(claim, limits),
+    gap
+      ? async (repo, refs) => {
+          const { collectCoverage } =
+            await import('./evidence/coverage/run.ts');
+          coverage = await collectCoverage(repo, refs, limits);
+        }
+      : undefined,
   );
   if (limits.signal?.aborted) throw new Error('CANCELLED');
   const { check, decision } = assess(claim, refs, observations);
@@ -43,7 +62,11 @@ export async function evaluate(
     checks: [check],
     decisions: [decision],
     overall: { total: 1, priority: decision.verdict },
-    optional: { coverage: 'not run', mutation: 'not run' },
-    reproduce: { scenario, attemptsPerSide: 2 },
+    optional: { coverage, mutation: 'not run' },
+    reproduce: {
+      scenario,
+      attemptsPerSide: 2,
+      ...(gap ? { demo: 'coverage-gap' } : {}),
+    },
   });
 }

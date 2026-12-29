@@ -41,9 +41,13 @@ function ensure(path: string) {
 
 // Trusted local use only. Checks at each boundary cannot prevent concurrent host races.
 export function allocate(
-  area: 'scenarios' | 'comparisons' | 'probes' | 'reports',
+  area: 'scenarios' | 'comparisons' | 'probes' | 'reports' | 'measurements',
 ) {
-  if (!['scenarios', 'comparisons', 'probes', 'reports'].includes(area))
+  if (
+    !['scenarios', 'comparisons', 'probes', 'reports', 'measurements'].includes(
+      area,
+    )
+  )
     throw new Error('INVALID_AREA');
   const repo = realpathSync.native('.');
   const checkRepo = directory(repo);

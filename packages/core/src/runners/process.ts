@@ -8,6 +8,7 @@ export type Limits = { signal?: AbortSignal; timeoutMs?: number };
 export function execute(
   cwd: string,
   { signal, timeoutMs = 30000 }: Limits,
+  mode: 'regression' | 'coverage' = 'regression',
 ): Promise<number> {
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 30000)
     throw new Error('INVALID_TIMEOUT');
@@ -27,7 +28,7 @@ export function execute(
         resolve('node_modules/vitest/vitest.mjs'),
         'run',
         '--config',
-        'vitest.config.mjs',
+        mode === 'coverage' ? 'measure.mjs' : 'vitest.config.mjs',
       ],
       {
         cwd,

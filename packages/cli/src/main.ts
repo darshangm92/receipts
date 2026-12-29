@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 import { allocate } from '../../../scripts/scratch.ts';
 import { isEntry } from '../../../scripts/entry.ts';
 import { parseReceipt } from '../../core/src/contracts/receipt.ts';
-import { evaluate } from '../../core/src/evaluate.ts';
+import { evaluate, coverageGap } from '../../core/src/evaluate.ts';
 import { markdown } from '../../core/src/render/markdown.ts';
 
 if (isEntry(import.meta)) {
@@ -14,10 +14,10 @@ if (isEntry(import.meta)) {
   try {
     if (process.argv.length !== 3) throw new Error('Invalid arguments');
     const scenario = process.argv[2];
-    const receipt = await evaluate(
-      { version: 1, scenario },
-      { signal: abort.signal },
-    );
+    const receipt =
+      scenario === 'coverage-gap'
+        ? await coverageGap({ signal: abort.signal })
+        : await evaluate({ version: 1, scenario }, { signal: abort.signal });
     const json = JSON.stringify(receipt, null, 2) + '\n';
     const report = markdown(parseReceipt(json));
     const output = allocate('reports');
@@ -25,6 +25,14 @@ if (isEntry(import.meta)) {
       writeFileSync(join(output.root, 'receipt.json'), json, { flag: 'wx' });
       writeFileSync(join(output.root, 'receipt.md'), report, { flag: 'wx' });
       console.log(report + '\nArtifacts in ' + relative('.', output.root));
+      const coverage = receipt.optional.coverage;
+      if (
+        coverage !== 'not run' &&
+        [coverage.measurement, coverage.comparison.measurement].some(
+          (m) => m.status === 'unavailable' || m.status === 'partial',
+        )
+      )
+        process.exitCode = 1;
     } catch (error) {
       output.cleanup();
       throw error;

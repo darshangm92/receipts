@@ -1,3 +1,4 @@
+import { coveragePins } from '../evidence/coverage/pins.ts';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,6 +9,7 @@ export const digest = (data: Buffer) =>
   createHash('sha256').update(data).digest('hex');
 export function regular(root: string, path: string) {
   if (
+    path !== 'node_modules/@vitest/coverage-v8/dist/provider.js' &&
     !/^(?:\.receipts\/reports\/)?[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*$/.test(
       path,
     )
@@ -25,7 +27,8 @@ export function regular(root: string, path: string) {
   return readFileSync(file);
 }
 
-export function inputs(title: Scenario) {
+export function inputs(title: Scenario, gap = false) {
+  if (gap && title !== 'boundary') throw new Error('INVALID_SELECTION');
   const root = realpathSync.native('.');
   const read = (path: string, pin: string) => {
     const data = regular(root, path);
@@ -35,10 +38,7 @@ export function inputs(title: Scenario) {
   const cpq = 'fixtures/mini-cpq/';
   // The P3 comparison uses the original pinned lock bytes on both sides.
   // Separately fail closed on changes to the actual installation manifest.
-  read(
-    'package-lock.json',
-    '24c21e60e3e603441385954870edfb5ab058198e2153c2f1e0523ef75d7caaab',
-  );
+  read('package-lock.json', coveragePins.install);
   const shared = {
     'package.json': read(cpq + 'package.json', pins.manifest),
     'package-lock.json': read(
@@ -48,7 +48,9 @@ export function inputs(title: Scenario) {
     'vitest.config.mjs': read(cpq + 'scenarios/harness.mjs', pins.config),
   };
   const base = read(cpq + 'scenarios/base/pricing.ts', pins.base);
-  const head = read(cpq + 'src/pricing.ts', pins.head);
+  const head = gap
+    ? read(cpq + 'scenarios/s1/pricing.ts', coveragePins.gap)
+    : read(cpq + 'src/pricing.ts', pins.head);
   const test = read(cpq + 'scenarios/' + title + '.ts', pins[title]);
   read(
     'node_modules/vitest/package.json',
@@ -60,7 +62,19 @@ export function inputs(title: Scenario) {
   );
   return {
     base: { ...shared, 'src/pricing.ts': base },
-    head: { ...shared, 'src/pricing.ts': head, [selected]: test },
+    head: {
+      ...shared,
+      'src/pricing.ts': head,
+      [selected]: test,
+      ...(gap
+        ? {
+            'src/freight.ts': read(
+              cpq + 'scenarios/s1/freight.ts',
+              coveragePins.freight,
+            ),
+          }
+        : {}),
+    },
   };
 }
 export function verifyFiles(root: string, files: Record<string, Buffer>) {

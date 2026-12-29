@@ -1,3 +1,4 @@
+import { coveragePins } from '../evidence/coverage/pins.ts';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -108,9 +109,11 @@ export async function compare<T>(
     commit: string,
     attempt: 1 | 2,
   ) => Promise<T>,
+  measure?: (repo: string, refs: Revisions) => Promise<void>,
 ) {
-  const files = inputs(title);
-  const allocation = allocate('comparisons');
+  const gap = !!measure;
+  const files = inputs(title, gap);
+  const allocation = allocate(gap ? 'probes' : 'comparisons');
   const { root } = allocation;
   const repo = join(root, 'source');
   let verifyChildren = () => allocation.verify();
@@ -127,18 +130,23 @@ export async function compare<T>(
     );
     assertClean(repo);
     const refs = resolveRefs(repo, base, head);
-    checkDiff(
-      git(
-        repo,
-        'diff',
-        '--name-status',
-        '--find-renames',
-        '-z',
-        refs.mergeBase,
-        refs.head,
-        '--',
-      ),
+    const diff = git(
+      repo,
+      'diff',
+      '--name-status',
+      '--find-renames',
+      '-z',
+      refs.mergeBase,
+      refs.head,
+      '--',
     );
+    if (gap) {
+      if (
+        diff.toString() !==
+        'A\0' + selected + '\0A\0src/freight.ts\0M\0src/pricing.ts\0'
+      )
+        throw new Error('UNSUPPORTED_DIFF');
+    } else checkDiff(diff);
     const blob = sha.parse(
       git(repo, 'rev-parse', head + ':' + selected)
         .toString()
@@ -206,15 +214,16 @@ export async function compare<T>(
         .filter((field) => field.startsWith('worktree ')).length !== 1
     )
       throw new Error('WORKTREE_REMAINS');
+    await measure?.(repo, refs);
     assertClean(repo);
     verifyFiles(repo, files.head);
-    inputs(title);
+    inputs(title, gap);
     const selection = Selection.parse({
       version: 1,
       path: selected,
       blob,
       testSha256: pins[title],
-      production: { base: pins.base, head: pins.head },
+      production: { base: pins.base, head: gap ? coveragePins.gap : pins.head },
       config: pins.config,
       manifest: pins.manifest,
       lockfile: pins.lockfile,

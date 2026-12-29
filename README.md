@@ -29,6 +29,14 @@ npm run test:e2e
 
 Playwright serves `apps/dashboard/dist` at `/receipts/` and checks refresh-safe fragment links such as `/receipts/#/receipts/boundary/boundary-1`. The manual Pages workflow builds and deploys a selected protected-main commit. See the [local browser evidence](evidence/phases/08-dashboard.md).
 
+## Selected-test diff coverage
+
+Run `npm run test:coverage` and `npm run demo -- coverage-gap` after installation. In the local dashboard open **Receipt history → Explore the coverage gap demo** or visit [the drill-down](http://127.0.0.1:5174/#/coverage-gap). The deployed P10 dashboard is unchanged.
+
+The ten-unit regression is Proven. With an additional wholesale tier and a new freight module, the same test exercises **2/4 changed executable lines** and **2/6 branch arms**. The broader control exercises 4/4 lines. Toggle the diff to see the two misses. Only the selected test contributes to the primary result.
+
+This trusted local fixture uses separate head processes, Vitest V8 4.1.12 and v3 maps. Count distinct remapped statement starts by path and line. Unknown locations make the result partial, a failed run makes it unavailable, and zero executable lines with complete information gives N/A. Historical receipts retain “not run”. S1 adds no Action execution or verdict rule. See the [measurements, limitations and hand-labelled controls](evidence/phases/s1-diff-coverage.md) and [extended receipt schema](evidence/s1/receipt.schema.json).
+
 ## GitHub Action
 
 The [Action consumer example](examples/action/README.md) describes the Node 24 evaluator, separate default-branch reporter, supported paths and required repository variables. Build with `npm run build:action`. Run `npm run test:action`, `npm run test:security` and `npm run check:bundle` for the local integration, adversarial controls and reproducibility check. The [P6 record](evidence/phases/06-action.md) identifies simulated, measured and outstanding hosted checks.
@@ -87,7 +95,7 @@ Each demo accepts exactly one fixture name. It prints Markdown and saves `receip
 
 The evaluator creates a private local fixture repository per invocation. It checks the selected test blob and protected files around each of four detached worktree runs. Each attempt has a fresh Vitest process and a 30-second limit. Commit IDs and timings vary between runs. The test and production hashes are stable. The archived JSON includes the overlay manifest and evidence IDs. Use `parseReceipt` in `packages/core/src/contracts/receipt.ts` for cross-record checks and verdict recomputation.
 
-Keep native runs limited to the two reviewed fixtures. The evaluator trusts the host and installed tools. Worktrees and Node permissions do not isolate untrusted code. No GitHub execution, public reporting or model calls are part of P3.
+Keep native runs limited to the two reviewed P3 fixtures and the pinned S1 demonstration. The evaluator trusts the host and installed tools. Worktrees and Node permissions do not isolate untrusted code. No GitHub execution, public reporting or model calls are part of P3.
 
 ## Assess claims locally
 

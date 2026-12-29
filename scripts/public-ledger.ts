@@ -1,3 +1,4 @@
+import { coveragePins } from '../packages/core/src/evidence/coverage/pins.ts';
 import {
   readFileSync,
   readdirSync,
@@ -178,6 +179,18 @@ export function projection() {
 }
 
 export function verifyLedger(dir = folder) {
+  // The separate local example is bundled as reviewed static text.
+  const demo = readFileSync('evidence/s1/receipt.json');
+  if (
+    digest(demo) !==
+      '0f4b4b5011a2c393c0f3fba6b6f9f4677763551bcff22d00446dc56f2d2f2e26' ||
+    parseReceipt(demo.toString('utf8')).optional.coverage === 'not run' ||
+    digest(readFileSync('fixtures/mini-cpq/scenarios/s1/pricing.ts')) !==
+      coveragePins.gap ||
+    digest(readFileSync('fixtures/mini-cpq/scenarios/s1/freight.ts')) !==
+      coveragePins.freight
+  )
+    throw new Error('UNREVIEWED_COVERAGE');
   const files = projection();
   if (readdirSync(dir).length !== files.size)
     throw new Error('UNEXPECTED_PUBLIC_DATA');

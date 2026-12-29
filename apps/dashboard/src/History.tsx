@@ -39,6 +39,9 @@ export function History({ records }: { records: Receipt[] }) {
         <p role="status">No receipts have been published yet.</p>
       ) : (
         <>
+          <a className="action" href="#/coverage-gap">
+            Explore the coverage gap demo →
+          </a>
           <div className="filters">
             <label>
               Search

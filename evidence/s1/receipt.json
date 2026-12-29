@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "evaluator": "0.1.0",
+  "source": "local-trusted-fixture",
+  "repository": "mini-cpq",
+  "pr": null,
+  "run": "d1bebac7-e10d-4f46-b757-a5859c710f29",
+  "attempt": 1,
+  "revisions": {
+    "baseTip": "fe9ce4846844180ad519c6994538b14250b475c1",
+    "head": "67339ea9032883f4aeea57e65b5023be20d09072",
+    "mergeBase": "fe9ce4846844180ad519c6994538b14250b475c1"
+  },
+  "configDigest": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8",
+  "tools": {
+    "node": "24.15.0",
+    "vitest": "4.1.12"
+  },
+  "selection": {
+    "version": 1,
+    "path": "scenarios/selected.test.ts",
+    "blob": "1ff13d972b3c617e3da79ae7caea3e0ac38e5660",
+    "testSha256": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+    "production": {
+      "base": "94de3493a3e99058d8ecccc38fa12dfb7e317839541d266701cd7c0fe02638ae",
+      "head": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625"
+    },
+    "config": "a8779d684e0166234916a0d3be5c8cc0ed39d1eb75844055b898c3b8a34c50b8",
+    "manifest": "5482f8e0191f1055d93d0053dd307ffe4027b45cb902fef6537d0232b175289b",
+    "lockfile": "54576dcb2496211e1e1581c856a26ea6ed2b9bc427875e40de83d26d249bcabe",
+    "verifiedRuns": 4,
+    "overlay": ["scenarios/selected.test.ts"]
+  },
+  "extraction": {
+    "mode": "explicit",
+    "status": "completed",
+    "version": 1,
+    "errors": [],
+    "redactions": 0
+  },
+  "claims": [
+    {
+      "version": 1,
+      "id": "boundary-1",
+      "source": "title",
+      "excerpt": "The inclusive ten-unit tier now totals 90000 paise.",
+      "start": 0,
+      "end": 51,
+      "type": "fix",
+      "testable": true,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 10,
+      "expected": 90000,
+      "caseId": "boundary/ten",
+      "title": "boundary",
+      "path": "scenarios/selected.test.ts",
+      "requires": ["regression"],
+      "extraction": "explicit"
+    }
+  ],
+  "observations": [
+    {
+      "version": 1,
+      "id": "base-1",
+      "kind": "direct-assertion",
+      "revision": "base",
+      "commit": "fe9ce4846844180ad519c6994538b14250b475c1",
+      "caseId": "boundary/ten",
+      "attempt": 1,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 10,
+      "expected": 90000,
+      "actual": 100000,
+      "outcome": "mismatch",
+      "failure": "assertion",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 14.694299999999998,
+      "artifact": "receipt.json"
+    },
+    {
+      "version": 1,
+      "id": "base-2",
+      "kind": "direct-assertion",
+      "revision": "base",
+      "commit": "fe9ce4846844180ad519c6994538b14250b475c1",
+      "caseId": "boundary/ten",
+      "attempt": 2,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 10,
+      "expected": 90000,
+      "actual": 100000,
+      "outcome": "mismatch",
+      "failure": "assertion",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 13.22040000000004,
+      "artifact": "receipt.json"
+    },
+    {
+      "version": 1,
+      "id": "head-1",
+      "kind": "direct-assertion",
+      "revision": "head",
+      "commit": "67339ea9032883f4aeea57e65b5023be20d09072",
+      "caseId": "boundary/ten",
+      "attempt": 1,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 10,
+      "expected": 90000,
+      "actual": 90000,
+      "outcome": "pass",
+      "failure": "none",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 4.9430999999999585,
+      "artifact": "receipt.json"
+    },
+    {
+      "version": 1,
+      "id": "head-2",
+      "kind": "direct-assertion",
+      "revision": "head",
+      "commit": "67339ea9032883f4aeea57e65b5023be20d09072",
+      "caseId": "boundary/ten",
+      "attempt": 2,
+      "target": "src/pricing.ts#quantityTotal",
+      "input": 10,
+      "expected": 90000,
+      "actual": 90000,
+      "outcome": "pass",
+      "failure": "none",
+      "location": "scenarios/selected.test.ts:5",
+      "durationMs": 4.764400000000023,
+      "artifact": "receipt.json"
+    }
+  ],
+  "checks": [
+    {
+      "version": 1,
+      "id": "regression",
+      "claimIds": ["boundary-1"],
+      "collector": "vitest-direct-v1",
+      "status": "completed",
+      "evidenceIds": ["base-1", "base-2", "head-1", "head-2"],
+      "exclusions": [],
+      "reason": "base-mismatch-head-pass"
+    }
+  ],
+  "decisions": [
+    {
+      "version": 1,
+      "claimId": "boundary-1",
+      "rule": "direct-regression",
+      "ruleVersion": "1.0.0",
+      "verdict": "Proven",
+      "evidenceIds": ["base-1", "base-2", "head-1", "head-2"],
+      "limitations": "Two attempts per side cannot exclude all flakes.",
+      "rationale": "base-mismatch-head-pass",
+      "nextAction": "Keep the boundary test."
+    }
+  ],
+  "overall": {
+    "total": 1,
+    "priority": "Proven"
+  },
+  "optional": {
+    "coverage": {
+      "version": 1,
+      "collector": "vitest-v8@4.1.12",
+      "mapVersion": 3,
+      "config": "8999219eb98e2a7742c2c6a396e8e0cf6ca6f6aa0864d4c25b996a5d82c8f30d",
+      "adapter": "34776eff5fc229b6f89465733a2e3f327a7846e4b79155fcae1d7307e056a502",
+      "installation": "228aa66eb94c8199bab0923a2e5745f7c9cf775aca45ccb6390d0e657a43eeed",
+      "head": "67339ea9032883f4aeea57e65b5023be20d09072",
+      "mergeBase": "fe9ce4846844180ad519c6994538b14250b475c1",
+      "claimId": "boundary-1",
+      "selected": [
+        {
+          "caseId": "boundary/ten",
+          "path": "scenarios/selected.test.ts",
+          "blob": "1ff13d972b3c617e3da79ae7caea3e0ac38e5660",
+          "testSha256": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7"
+        }
+      ],
+      "measurement": {
+        "status": "complete",
+        "hits": 2,
+        "eligible": 4,
+        "excluded": 5,
+        "unknown": 0,
+        "deleted": 1,
+        "branchHits": 2,
+        "branchTotal": 6,
+        "files": [
+          {
+            "path": "src/freight.ts",
+            "previous": null,
+            "deleted": 0,
+            "sourceSha256": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+            "mapping": "verified",
+            "lines": [
+              {
+                "number": 1,
+                "state": "excluded",
+                "branches": null
+              },
+              {
+                "number": 2,
+                "state": "excluded",
+                "branches": null
+              },
+              {
+                "number": 3,
+                "state": "miss",
+                "branches": [false, false]
+              },
+              {
+                "number": 4,
+                "state": "excluded",
+                "branches": null
+              }
+            ]
+          },
+          {
+            "path": "src/pricing.ts",
+            "previous": null,
+            "deleted": 1,
+            "sourceSha256": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+            "mapping": "verified",
+            "lines": [
+              {
+                "number": 6,
+                "state": "excluded",
+                "branches": null
+              },
+              {
+                "number": 7,
+                "state": "hit",
+                "branches": [true, false]
+              },
+              {
+                "number": 8,
+                "state": "hit",
+                "branches": [false, true]
+              },
+              {
+                "number": 9,
+                "state": "miss",
+                "branches": null
+              },
+              {
+                "number": 10,
+                "state": "excluded",
+                "branches": null
+              }
+            ]
+          }
+        ]
+      },
+      "comparison": {
+        "additionalTest": "wholesale shipping",
+        "testSha256": "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23",
+        "measurement": {
+          "status": "complete",
+          "hits": 4,
+          "eligible": 4,
+          "excluded": 5,
+          "unknown": 0,
+          "deleted": 1,
+          "branchHits": 4,
+          "branchTotal": 6,
+          "files": [
+            {
+              "path": "src/freight.ts",
+              "previous": null,
+              "deleted": 0,
+              "sourceSha256": "32b0335484e6155a65e79c0d6193a21d43a0c65d28378675cf628b52a172860c",
+              "mapping": "verified",
+              "lines": [
+                {
+                  "number": 1,
+                  "state": "excluded",
+                  "branches": null
+                },
+                {
+                  "number": 2,
+                  "state": "excluded",
+                  "branches": null
+                },
+                {
+                  "number": 3,
+                  "state": "hit",
+                  "branches": [true, false]
+                },
+                {
+                  "number": 4,
+                  "state": "excluded",
+                  "branches": null
+                }
+              ]
+            },
+            {
+              "path": "src/pricing.ts",
+              "previous": null,
+              "deleted": 1,
+              "sourceSha256": "5810035d54282eb7df63160d07de9cb664f1217d4159353479833bd38c6db625",
+              "mapping": "verified",
+              "lines": [
+                {
+                  "number": 6,
+                  "state": "excluded",
+                  "branches": null
+                },
+                {
+                  "number": 7,
+                  "state": "hit",
+                  "branches": [true, false]
+                },
+                {
+                  "number": 8,
+                  "state": "hit",
+                  "branches": [true, true]
+                },
+                {
+                  "number": 9,
+                  "state": "hit",
+                  "branches": null
+                },
+                {
+                  "number": 10,
+                  "state": "excluded",
+                  "branches": null
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "mutation": "not run"
+  },
+  "reproduce": {
+    "scenario": "boundary",
+    "attemptsPerSide": 2,
+    "demo": "coverage-gap"
+  }
+}

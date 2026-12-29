@@ -1,0 +1,8 @@
+import { expect, it } from 'vitest';
+import { quantityTotal } from '../src/pricing.ts';
+import { freight } from '../src/freight.ts';
+
+it('wholesale shipping', () => {
+  expect(quantityTotal(50)).toBe(425000);
+  expect(freight(50)).toBe(0);
+});

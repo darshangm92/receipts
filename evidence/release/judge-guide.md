@@ -25,11 +25,11 @@ A detached HEAD with no changes is expected. PowerShell users can compare `(Get-
 
 ## Conditional public checkout
 
-**Currently unpublished.** At correction start, public main was P9 `72d7317a0a9183d169902055f7d69c0edaeb8066`. Pages was deployed from `e1073cd69fe6a2ccbf9236362a68a0f403cb0148`. Public main at that revision lacks the P10 verifier. Only use this alternative after the owner publishes the exact candidate and an independent signed-out full clone confirms availability. In a fresh directory, substitute the executable SHA from the external handoff.
+Use a fresh, signed-out full clone to check that the [accepted executable](handoff.md#p10-acceptance) is publicly accessible. The tip of main includes later documentation. Pin the exact executable below for reproduction. If the checkout or identity checks fail, stop and use the supplied bundle. Pages was deployed from `e1073cd69fe6a2ccbf9236362a68a0f403cb0148`.
 
 ```sh
 set -eu
-candidate='REPLACE_WITH_FULL_CANDIDATE_SHA'
+candidate='7ab3a4f136ae8852b4339eb676f2776f06f3854d'
 git clone https://github.com/darshangm92/receipts.git receipts-review
 cd receipts-review
 git checkout --detach "$candidate"

@@ -1,6 +1,14 @@
 # Release handoff
 
-## Current R1–R3 retest candidate
+## P10 acceptance
+
+The owner accepted P10 on 29 December 2026 after an independent **PASS** for `7ab3a4f136ae8852b4339eb676f2776f06f3854d`. The matching handoff checkpoint is `3c67ecf611c3bc750edfc96b9c76ccafe5050b10`. Use the [supplied bundle](judge-guide.md#supplied-bundle) or the [conditional public checkout](judge-guide.md#conditional-public-checkout) to reproduce that executable.
+
+The independent review used Codex GPT-6 with effort unavailable. A clean detached clone passed 494 tests across 27 files, including the 70 focused tests. All 46 advisory and provenance controls and 17 diagnostic controls passed. Both release modes reproduced the supplied bundle byte for byte. The authorized full check verified four hosted attempts, both current advisories and signed-out Pages at `e1073cd`. The [corrective findings](../phases/10-r123.md#corrective-worklist) are closed. The [original ZIP limitations](hosted-verification.md) and [freeze chronology limits](../phases/10-corrections.md) still apply.
+
+Acceptance covers integration into main. The existing deployment remains separate. Organizer requirements and final submission approval are still open. Earlier handoffs below describe the state at each checkpoint.
+
+## R1–R3 retest candidate
 
 Give the reviewer the [supplied bundle](judge-guide.md#supplied-bundle), adjacent `SHA256SUMS` and **this later checkpoint separately**. The executable is `7ab3a4f136ae8852b4339eb676f2776f06f3854d`. The owner copy is `.receipts/p10-r123/handoff/7ab3a4f/receipts.bundle`, 1,347,692 bytes, SHA-256 `22e780265a4da11cfdd132063aaea848e47abb72ecd31b62d77baae6a1db0d4b`. Check the external hash before cloning. The documentation checkpoint is the commit introducing [the corrective record](../phases/10-r123.md), identifiable with `git log -1 --format=%H --diff-filter=A -- evidence/phases/10-r123.md`. The older handoff inside the bundle predates these results.
 

@@ -8,7 +8,7 @@ target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
 
 ## Current development
 
-Public main at the corrective review baseline was P9 `72d7317`. The [live dashboard](https://darshangm92.github.io/receipts/) at `e1073cd` contains the two real PR comparisons. P10 is local and unpublished. Reproduce the [supplied bundle](evidence/release/judge-guide.md#supplied-bundle) using the separate handoff and checksum. The [conditional public checkout](evidence/release/judge-guide.md#conditional-public-checkout) requires publication and independent access to the exact candidate. The [Codex Evidence Pack](evidence/release/codex-evidence-pack.md) records measured results, stage mapping and organizer questions.
+The owner accepted [P10](evidence/release/handoff.md#p10-acceptance) after independent verification of `7ab3a4f`. Reproduce the [supplied bundle](evidence/release/judge-guide.md#supplied-bundle) using its separate handoff and checksum, or follow the [conditional public checkout](evidence/release/judge-guide.md#conditional-public-checkout) for the same revision. The [live dashboard](https://darshangm92.github.io/receipts/) at `e1073cd` contains the two real PR comparisons. The [Codex Evidence Pack](evidence/release/codex-evidence-pack.md) records measured results, stage mapping and organizer questions.
 
 The quote calculator links to local and hosted receipts. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
 for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and

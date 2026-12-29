@@ -346,6 +346,16 @@ it.each([
   expect(cli.mock.calls.at(-1)?.[1]).toContain('--include');
 });
 
+it('accepts gh mixed line endings while rejecting a next Link in that format', async () => {
+  const f = await transport();
+  f.page.headers =
+    'HTTP/2.0 200 OK\nContent-Type: application/json\r\nX-Test: 1\r\n\r\n';
+  await expect(f.verify()).resolves.toMatchObject({ verdict: 'Proven' });
+  f.page.headers =
+    'HTTP/2.0 200 OK\nLink: <https://example.invalid/>; rel="next"\r\n\r\n';
+  await expect(f.verify()).rejects.toThrow(/^COMMENT_LIST$/);
+});
+
 it('accepts a terminal first page including a copied marker from another user and forbids writes', async () => {
   const f = await transport();
   f.comments.push({

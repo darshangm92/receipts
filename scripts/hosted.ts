@@ -135,10 +135,10 @@ function json(text: string): unknown {
 }
 
 function terminalPage(response: string) {
-  const separator = response.includes('\r\n') ? '\r\n' : '\n';
-  const end = response.indexOf(separator + separator);
-  requireCheck(end > 0, 'COMMENT_LIST');
-  const [status, ...headers] = response.slice(0, end).split(separator);
+  // gh may use LF for the status line and CRLF for the fields.
+  const boundary = /\r?\n\r?\n/.exec(response);
+  requireCheck(boundary && boundary.index > 0, 'COMMENT_LIST');
+  const [status, ...headers] = response.slice(0, boundary.index).split(/\r?\n/);
   requireCheck(
     status && /^HTTP\/(?:1\.1|2(?:\.0)?) 200(?: OK)?$/.test(status),
     'COMMENT_LIST',
@@ -152,7 +152,7 @@ function terminalPage(response: string) {
       'COMMENT_LIST',
     );
   }
-  return json(response.slice(end + 2 * separator.length));
+  return json(response.slice(boundary.index + boundary[0].length));
 }
 
 export function readApi(repository: string): HostedApi {

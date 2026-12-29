@@ -183,7 +183,7 @@ export function verifyLedger(dir = folder) {
   const demo = readFileSync('evidence/s1/receipt.json');
   if (
     digest(demo) !==
-      '0f4b4b5011a2c393c0f3fba6b6f9f4677763551bcff22d00446dc56f2d2f2e26' ||
+      'a311900b9907a1973ca0e52e4e70bbb05ca0d7bb4b2c98c8b0ab91787787bc17' ||
     parseReceipt(demo.toString('utf8')).optional.coverage === 'not run' ||
     digest(readFileSync('fixtures/mini-cpq/scenarios/s1/pricing.ts')) !==
       coveragePins.gap ||

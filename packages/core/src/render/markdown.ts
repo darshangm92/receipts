@@ -1,5 +1,5 @@
 import { Receipt } from '../contracts/receipt.ts';
-import { score } from '../evidence/coverage/contract.ts';
+import { score, armScore } from '../evidence/coverage/contract.ts';
 export function markdown(input: unknown): string {
   const r = Receipt.parse(input);
   const [c] = r.claims;
@@ -78,9 +78,7 @@ export function markdown(input: unknown): string {
             measurement.deleted +
             ' deleted.',
           'Vitest V8 4.1.12 · source maps v3 · mapped branch arms ' +
-            measurement.branchHits +
-            '/' +
-            measurement.branchTotal +
+            armScore(measurement) +
             '.',
           ...measurement.files.map(
             (f) =>
@@ -98,7 +96,14 @@ export function markdown(input: unknown): string {
             control.hits +
             '/' +
             control.eligible +
-            '). No control hits contribute to the selected result. Coverage cannot establish relevance or proof.',
+            ') · ' +
+            control.unknown +
+            ' unknown · mapped branch arms ' +
+            armScore(control) +
+            '. No control hits contribute to the selected result. Coverage cannot establish relevance or proof.',
+          ...control.files
+            .filter((f) => f.mapping !== 'verified')
+            .map((f) => '- Control `' + f.path + '` (' + f.mapping + ')'),
         ]
       : []),
     '',

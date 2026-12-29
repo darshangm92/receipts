@@ -1,3 +1,9 @@
+import {
+  score,
+  armScore,
+  type Coverage,
+  type Measurement,
+} from '../evidence/coverage/contract.ts';
 import type { Assessment } from '../contracts/assessment.ts';
 import { priorities } from '../rules/attribution.ts';
 
@@ -7,7 +13,27 @@ const provenance = [
   'replay of local-trusted-fixture',
   'replay of stipulated',
 ];
-export function advisory(report: Assessment, source: string) {
+function recordedSummary(m: Measurement) {
+  const info =
+    m.status === 'complete'
+      ? score(m) + ' (' + m.hits + '/' + m.eligible + ')'
+      : m.hits + '/' + m.eligible + ' known lines hit';
+  const reasons = m.files
+    .filter((f) => f.mapping !== 'verified')
+    .map((f) => f.path + ' (' + f.mapping + ')');
+  return [
+    m.status,
+    info,
+    m.unknown + ' unknown',
+    'branch arms ' + armScore(m),
+    ...reasons,
+  ].join(' · ');
+}
+export function advisory(
+  report: Assessment,
+  source: string,
+  recorded: Coverage | 'replacement' | 'not run' = 'not run',
+) {
   const { overall, decisions, checks } = report;
   return [
     '# Advisory assessment · ' +
@@ -38,6 +64,20 @@ export function advisory(report: Assessment, source: string) {
       );
     }),
     '',
-    'Limited to declared examples. Two attempts cannot exclude all flakes. Coverage and mutation not run.',
+    'Limited to declared examples. Two attempts cannot exclude all flakes.' +
+      (recorded === 'not run' ? ' Coverage and mutation not run.' : ''),
+    ...(recorded === 'not run'
+      ? []
+      : recorded === 'replacement'
+        ? [
+            'Regression-only assessment. Recorded coverage is not attributed to replacement claims. Mutation not run.',
+          ]
+        : [
+            'Recorded coverage · advisory only. Replay did not rerun coverage. Mutation not run.',
+            'Selected boundary/ten · ' + recordedSummary(recorded.measurement),
+            'Broader control · ' +
+              recordedSummary(recorded.comparison.measurement),
+            'Reproduce with `npm run demo -- coverage-gap`.',
+          ]),
   ].join('\n');
 }

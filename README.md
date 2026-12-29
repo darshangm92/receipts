@@ -35,7 +35,9 @@ Run `npm run test:coverage` and `npm run demo -- coverage-gap` after installatio
 
 The ten-unit regression is Proven. With an additional wholesale tier and a new freight module, the same test exercises **2/4 changed executable lines** and **2/6 branch arms**. The broader control exercises 4/4 lines. Toggle the diff to see the two misses. Only the selected test contributes to the primary result.
 
-This trusted local fixture uses separate head processes, Vitest V8 4.1.12 and v3 maps. Count distinct remapped statement starts by path and line. Unknown locations make the result partial, a failed run makes it unavailable, and zero executable lines with complete information gives N/A. Historical receipts retain “not run”. S1 adds no Action execution or verdict rule. See the [measurements, limitations and hand-labelled controls](evidence/phases/s1-diff-coverage.md) and [extended receipt schema](evidence/s1/receipt.schema.json).
+This trusted local fixture uses separate head processes, Vitest V8 4.1.12 and v3 maps. Count distinct remapped statement starts by path and line. Unknown locations make the result partial, a failed run makes it unavailable, and zero executable lines with complete information gives N/A. The collector checks generated code and ordered mappings together, then validates raw counts against the reviewed functions and calls. Each group records its ordered test hashes. If only branch data is unreliable, the receipt keeps verified lines, marks the result partial and withholds the branch score. S1 adds no Action execution or verdict rule.
+
+Run `npm run replay -- evidence/s1/receipt.json` to inspect recorded coverage without rerunning the tests. Replacement claims receive regression evidence only. P3 and P4 still report optional checks as not run. See the [corrective verification and compatibility notes](evidence/phases/s1-corrections.md), [original pilot](evidence/phases/s1-diff-coverage.md) and [extended schema](evidence/s1/receipt.schema.json). Independent retesting is pending.
 
 ## GitHub Action
 

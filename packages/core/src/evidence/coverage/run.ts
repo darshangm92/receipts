@@ -1,3 +1,4 @@
+import { invocations } from './profile.ts';
 import { coveragePins } from './pins.ts';
 import { existsSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -38,7 +39,7 @@ export function checkGroup(raw: unknown, call: unknown, broad: boolean) {
       !tests.some((t) => t.path === extra && t.title === 'wholesale shipping'))
   )
     throw new Error('WRONG_GROUP');
-  classify(
+  const observed = classify(
     declaration('boundary'),
     0,
     {
@@ -48,6 +49,7 @@ export function checkGroup(raw: unknown, call: unknown, broad: boolean) {
     },
     call,
   );
+  return invocations(broad, observed.input);
 }
 function trusted(path: string, pin: string) {
   const bytes = regular(realpathSync.native('.'), path);
@@ -58,6 +60,16 @@ function trusted(path: string, pin: string) {
 // Fresh snapshots of reviewed bytes only. No paths, configuration, commands
 // or test code from an external repository enter this execution boundary.
 export async function runGroup(diff: Change[], broad: boolean, limits: Limits) {
+  const measurement = await executeGroup(diff, broad, limits);
+  return broad
+    ? {
+        ...measurement,
+        group: 'broader',
+        tests: [pins.boundary, coveragePins.suite],
+      }
+    : { ...measurement, group: 'selected', tests: [pins.boundary] };
+}
+async function executeGroup(diff: Change[], broad: boolean, limits: Limits) {
   const dir = 'fixtures/mini-cpq/scenarios/s1/';
   trusted(
     'node_modules/@vitest/coverage-v8/dist/provider.js',
@@ -108,7 +120,7 @@ export async function runGroup(diff: Change[], broad: boolean, limits: Limits) {
     )
       return measure(root, diff, {}, [], timeout ? 'timeout' : 'runner failed');
     try {
-      checkGroup(read('report.json'), read('call.json'), broad);
+      const calls = checkGroup(read('report.json'), read('call.json'), broad);
       const maps = existsSync(join(root, 'maps.jsonl'))
         ? regular(root, 'maps.jsonl')
             .toString('utf8')
@@ -123,6 +135,8 @@ export async function runGroup(diff: Change[], broad: boolean, limits: Limits) {
         diff,
         existsSync(join(root, report)) ? read(report) : {},
         maps,
+        undefined,
+        calls,
       );
     } catch (error) {
       // Discard the whole group on an invalid report. Never mask file,

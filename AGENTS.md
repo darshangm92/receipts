@@ -40,7 +40,7 @@
 | S1 optional | Diff coverage controls | `npm run test:coverage`, `npm run demo -- coverage-gap` |
 | S2 optional | Mutation controls | `npm run test:mutation`, `npm run mutate:cpq`, `npm run demo -- surviving-mutant` |
 
-S1 commands are implemented for the pinned local coverage-gap fixture. Keep the selected and broad processes separate. Verify map v3 sources and counters when reviewing a dependency change. The source directory `packages/core/src/evidence/coverage/` matches the root coverage-output ignore pattern. Explicitly stage only reviewed source files there. S2 remains planned and requires separate approval.
+S1 commands are implemented for the pinned local coverage-gap fixture. Keep the selected and broad processes separate. Recheck the pinned transform identities, TS hunks, ordered decision spans and invocation bounds when reviewing a fixture or dependency change. Preserve both genuine V8 redirection controls in `npm run test:coverage`. See [S1 corrections](evidence/phases/s1-corrections.md) for replay compatibility. The source directory `packages/core/src/evidence/coverage/` matches the root coverage-output ignore pattern. Explicitly stage only reviewed source files there. S2 remains planned and requires separate approval.
 
 Keep installation, live provider requests, remote writes and deployment out of routine verification scripts. `npm run eval:extraction:live` requires explicit approval of data, provider, budget and secure credentials. No live traffic in deterministic CI.
 

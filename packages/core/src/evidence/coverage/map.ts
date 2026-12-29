@@ -1,3 +1,5 @@
+import { hunks, type Hunk, type Calls } from './profile.ts';
+import { integrity } from './counters.ts';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
@@ -41,10 +43,7 @@ const row = z.strictObject({
     z.strictObject({
       loc: span,
       type: z.enum(['cond-expr', 'if', 'binary-expr']),
-      locations: z
-        .array(z.union([span, implicit]))
-        .min(2)
-        .max(32),
+      locations: z.array(z.union([span, implicit])).max(32),
       line: n,
     }),
   ),
@@ -57,6 +56,7 @@ const row = z.strictObject({
     fnNames: z.record(z.string(), n),
   }),
 });
+export type ProviderRow = z.infer<typeof row>;
 const rawMap = z.strictObject({
   version: z.literal(3),
   names: z.array(z.string()),
@@ -77,10 +77,29 @@ const capture = z.strictObject({
 });
 type Capture = z.infer<typeof capture>;
 
-function mappedLocations(input: Capture, source: string) {
+function mappedLocations(
+  input: Capture,
+  source: string,
+  hunk: Hunk | undefined,
+) {
   const m = rawMap.parse(input.map);
   if (m.sources[0] !== input.url || m.sourcesContent[0] !== source)
     throw new Error('MAP_SOURCE');
+  if (hunk) {
+    // Only the terminal Vite data-URL comment varies by load mode. Pin every
+    // executable byte and the entire ordered v3 segment stream as one unit.
+    const code = input.code.replace(
+      /\/\/# sourceMappingSource=vite-generated\n\/\/# sourceMappingURL=data:application\/json;base64,[A-Za-z0-9+/]+=*\n$/,
+      '',
+    );
+    const file = fileURLToPath(input.url).replaceAll('\\', '/');
+    if (
+      (m.file !== '/' + hunk.path && m.file !== file) ||
+      digest(Buffer.from(JSON.stringify([code, m.names, m.mappings]))) !==
+        hunk.transform
+    )
+      throw new Error('MAP_TRANSFORM');
+  }
   const lines = sourceLines(source);
   const generated = input.code.split('\n');
   const positions = new Set<string>();
@@ -181,6 +200,7 @@ function measureFile(
   report: z.infer<typeof row> | undefined,
   input: Capture | undefined,
   failed: Failure | undefined,
+  calls: Calls | undefined,
 ): FileResult {
   const { path, previous, deleted, changed, source } = change;
   const sourceSha256 = digest(Buffer.from(source));
@@ -203,12 +223,32 @@ function measureFile(
   if (changed.every(excluded)) return unresolved('not applicable');
   if (!report) return unresolved('missing file');
   if (!input?.map) return unresolved('missing map');
+  const hunk = hunks.find((h) => h.path === path);
+  if (hunk && sourceSha256 !== hunk.source) throw new Error('SOURCE_DRIFT');
   let positions: Set<string>;
   try {
-    positions = mappedLocations(input, source);
-  } catch {
-    return unresolved('invalid map');
+    positions = mappedLocations(input, source, hunk);
+  } catch (error) {
+    if (
+      error instanceof z.ZodError ||
+      (error instanceof Error &&
+        /^MAP_(SOURCE|TRANSFORM|ENCODING|GENERATED|ORIGINAL)$/.test(
+          error.message,
+        ))
+    )
+      return unresolved('invalid map');
+    throw error;
   }
+  const confidence = hunk
+    ? calls
+      ? integrity(hunk, report, calls)
+      : 'invalid counters'
+    : Object.keys(report.branchMap).length ||
+        Object.keys(report.b).length ||
+        report.meta.lastBranch
+      ? 'branches unavailable'
+      : 'verified';
+  if (confidence === 'invalid counters') return unresolved(confidence);
   const sourceText = sourceLines(source);
   function check(loc: z.infer<typeof span>) {
     const { start, end } = loc;
@@ -234,43 +274,19 @@ function measureFile(
     if (positions.has(position)) hits.set(position, Boolean(report.s[key]));
   }
   const branches = new Map<number, boolean[]>();
-  const incomplete = new Set<number>();
-  for (const [key, branch] of Object.entries(report.branchMap)) {
-    check(branch.loc);
-    const line = branch.line;
-    const counts = report.b[key];
-    if (
-      !counts ||
-      counts.length !== branch.locations.length ||
-      line !== branch.loc.start.line
-    )
-      throw new Error('INVALID_BRANCH');
-    for (const loc of branch.locations)
-      if ('line' in loc.start) check(span.parse(loc));
-    // Group arms at their decision. V8 uses an empty span for an implicit else.
-    if (
-      !positions.has(line + ':' + branch.loc.start.column) ||
-      !branch.locations.every((loc, i) =>
-        'line' in loc.start
-          ? positions.has(loc.start.line + ':' + loc.start.column)
-          : branch.type === 'if' && i === 1,
-      )
-    ) {
-      incomplete.add(line);
-      continue;
+  if (confidence === 'verified') {
+    for (const [key, branch] of Object.entries(report.branchMap)) {
+      const counts = report.b[key];
+      if (!counts) throw new Error('INVALID_BRANCH');
+      branches.set(branch.line, counts.map(Boolean));
     }
-    branches.set(line, [...(branches.get(line) ?? []), ...counts.map(Boolean)]);
   }
   const lines = changed.map((number): FileResult['lines'][number] => {
     if (excluded(number)) return { number, state: 'excluded', branches: null };
     const keys = [...(starts.get(number) ?? [])].map(
       (col) => number + ':' + col,
     );
-    if (
-      !keys.length ||
-      incomplete.has(number) ||
-      keys.some((k) => !hits.has(k))
-    )
+    if (!keys.length || keys.some((k) => !hits.has(k)))
       return { number, state: 'unknown', branches: null };
     return {
       number,
@@ -285,7 +301,7 @@ function measureFile(
     sourceSha256,
     mapping: lines.some((l) => l.state === 'unknown')
       ? 'incomplete'
-      : 'verified',
+      : confidence,
     lines,
   };
 }
@@ -296,6 +312,7 @@ export function measure(
   raw: unknown,
   maps: unknown,
   failed?: Failure,
+  calls?: Calls,
 ): Measurement {
   const filesByPath = new Map(changes.map((c) => [resolve(root, c.path), c]));
   const reports = z.record(z.string(), row).parse(raw);
@@ -305,7 +322,6 @@ export function measure(
     for (const [index, values, size] of [
       [r.statementMap, r.s, r.meta.lastStatement],
       [r.fnMap, r.f, r.meta.lastFunction],
-      [r.branchMap, r.b, r.meta.lastBranch],
     ] as const) {
       if (
         Object.keys(index).length !== size ||
@@ -319,7 +335,25 @@ export function measure(
   }
   const captures = new Map<string, Capture>();
   for (const m of z.array(capture).max(32).parse(maps)) {
-    const path = fileURLToPath(m.url);
+    let path: string;
+    try {
+      path = fileURLToPath(m.url);
+    } catch (error) {
+      if (
+        error instanceof URIError ||
+        (error instanceof TypeError &&
+          'code' in error &&
+          typeof error.code === 'string' &&
+          [
+            'ERR_INVALID_URL',
+            'ERR_INVALID_URL_SCHEME',
+            'ERR_INVALID_FILE_URL_PATH',
+            'ERR_INVALID_FILE_URL_HOST',
+          ].includes(error.code))
+      )
+        throw new Error('INVALID_MAP_PATH', { cause: error });
+      throw error;
+    }
     if (
       !filesByPath.has(path) ||
       captures.has(path) ||
@@ -330,7 +364,13 @@ export function measure(
   }
   const files = changes.map((change) => {
     const path = resolve(root, change.path);
-    return measureFile(change, reports[path], captures.get(path), failed);
+    return measureFile(
+      change,
+      reports[path],
+      captures.get(path),
+      failed,
+      calls,
+    );
   });
   return Measurement.parse({ files, ...totals(files) });
 }

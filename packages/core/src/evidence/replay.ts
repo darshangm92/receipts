@@ -1,13 +1,19 @@
+import { z } from 'zod';
 import { isDeepStrictEqual } from 'node:util';
 import { realpathSync } from 'node:fs';
+import { pins } from './profile.ts';
+import { coveragePins } from './coverage/pins.ts';
 import { Receipt } from '../contracts/receipt.ts';
 import { assessClaims, AssessmentInput } from '../contracts/assessment.ts';
 import { regular, digest } from '../git/files.ts';
 import type { Event } from '../runners/attempts.ts';
 
-// Only verified P3 receipts enter the measured adapter. Preserve original decisions.
+// Only verified fixture receipts enter the regression adapter.
 export function fromReceipt(input: unknown) {
   const r = Receipt.parse(input);
+  return regressionInput(r);
+}
+function regressionInput(r: Receipt) {
   const [claim] = r.claims;
   const bytes = regular(
     realpathSync.native('.'),
@@ -74,6 +80,31 @@ export function stipulated(raw: unknown) {
     assessment: assessClaims(input),
   };
 }
+// The sole pre-manifest S1 archive was reviewed at 187b672. Its byte pin
+// permits replay-only migration without allowing arbitrary untagged reports.
+// Revalidate every field under today's contract before rendering anything.
+function recordedReceipt(raw: unknown, text: string) {
+  if (
+    digest(Buffer.from(text)) !==
+    '0f4b4b5011a2c393c0f3fba6b6f9f4677763551bcff22d00446dc56f2d2f2e26'
+  )
+    return Receipt.parse(raw);
+  const group = z.looseObject({ measurement: z.looseObject({}) });
+  const previous = z
+    .looseObject({
+      optional: z.looseObject({
+        coverage: group.extend({ comparison: group }),
+      }),
+    })
+    .parse(raw);
+  const c = previous.optional.coverage;
+  Object.assign(c.measurement, { group: 'selected', tests: [pins.boundary] });
+  Object.assign(c.comparison.measurement, {
+    group: 'broader',
+    tests: [pins.boundary, coveragePins.suite],
+  });
+  return Receipt.parse(previous);
+}
 export function replay(text: string) {
   if (Buffer.byteLength(text) > 1048576) throw new Error('RECEIPT_TOO_LARGE');
   const raw: unknown = JSON.parse(text);
@@ -101,10 +132,12 @@ export function replay(text: string) {
     }
     throw new Error('ASSESSMENT_DRIFT');
   }
-  const input = fromReceipt(raw);
+  const receipt = recordedReceipt(raw, text);
+  const input = regressionInput(receipt);
   return {
     version: 1,
     source: 'local-trusted-fixture',
+    recorded: receipt.optional.coverage,
     input,
     assessment: assessClaims(input),
   };

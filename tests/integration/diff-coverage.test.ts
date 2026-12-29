@@ -388,3 +388,35 @@ it('validates the archived receipt, schema and linked provenance', () => {
         .success,
     ).toBe(false);
 });
+it('retains all observations and cleans both groups after invalid map URLs', async () => {
+  const real = runner.execute;
+  const roots: string[] = [];
+  const spy = vi
+    .spyOn(runner, 'execute')
+    .mockImplementation(async (cwd, limits, mode) => {
+      const exit = await real(cwd, limits, mode);
+      if (mode === 'coverage') {
+        roots.push(cwd);
+        const file = join(cwd, 'maps.jsonl');
+        const text = read(file);
+        writeFileSync(file, text.replace(/"url":"[^"]+"/, '"url":"not-a-url"'));
+      }
+      return exit;
+    });
+  try {
+    const r = await coverageGap();
+    expect(r.observations.map((o) => o.actual)).toEqual([
+      100000, 100000, 90000, 90000,
+    ]);
+    expect(r.overall.priority).toBe('Proven');
+    expect(r.optional.coverage).toMatchObject({
+      measurement: { status: 'unavailable', unknown: 4 },
+      comparison: { measurement: { status: 'unavailable' } },
+    });
+    expect(markdown(r)).toContain('invalid report');
+    expect(roots).toHaveLength(2);
+    expect(roots.every((root) => !existsSync(root))).toBe(true);
+  } finally {
+    spy.mockRestore();
+  }
+}, 150000);

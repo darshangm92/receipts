@@ -42,7 +42,14 @@ if (isEntry(import.meta)) {
       );
       report = assessClaims({ ...result.input, declarations, exclusions });
     }
-    console.log(advisory(report, 'replay of ' + result.source));
+    const recorded = 'recorded' in result ? result.recorded : 'not run';
+    console.log(
+      advisory(
+        report,
+        'replay of ' + result.source,
+        custom && recorded !== 'not run' ? 'replacement' : recorded,
+      ),
+    );
   } catch {
     console.error('Replay unavailable (INVALID_RECEIPT).');
     process.exitCode = 1;

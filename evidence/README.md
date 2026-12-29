@@ -2,7 +2,7 @@
 
 This index records actual engineering checkpoints for the contest evidence pack.
 
-The [accepted release pack](release/codex-evidence-pack.md) covers P1–P10. The separate [S1 builder record](phases/s1-diff-coverage.md) links the measured local receipt, dashboard captures, historical evaluation log and review findings.
+The [accepted release pack](release/codex-evidence-pack.md) covers P1–P10. The separate [S1 builder record](phases/s1-diff-coverage.md) links the measured local receipt, dashboard captures, historical evaluation log and review findings. The [S1 corrective record](phases/s1-corrections.md) covers the seven findings at `187b672`, the replacement local archive and pending independent retest.
 
 | Checkpoint             | Evidence                                                             |
 | ---------------------- | -------------------------------------------------------------------- |

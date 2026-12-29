@@ -3,7 +3,10 @@ import receipt from '../../../evidence/s1/receipt.json?raw';
 import pricing from '../../../fixtures/mini-cpq/scenarios/s1/pricing.ts?raw';
 import freight from '../../../fixtures/mini-cpq/scenarios/s1/freight.ts?raw';
 import { parseReceipt } from '../../../packages/core/src/contracts/receipt.ts';
-import { score } from '../../../packages/core/src/evidence/coverage/contract.ts';
+import {
+  score,
+  armScore,
+} from '../../../packages/core/src/evidence/coverage/contract.ts';
 
 const descriptions = {
   hit: 'Exercised',
@@ -69,8 +72,7 @@ export function CoverageDemo() {
       </h2>
       <p>
         Mapping {m.status} · {m.unknown} unknown · {m.excluded} excluded ·{' '}
-        {m.deleted} removed. Mapped branch arms exercised{' '}
-        {m.branchTotal ? m.branchHits + '/' + m.branchTotal : 'N/A'}.
+        {m.deleted} removed. Mapped branch arms exercised {armScore(m)}.
       </p>
       {m.files.map((file) => {
         const source = (

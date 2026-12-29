@@ -13,7 +13,7 @@
     "fixtures/*"
   ],
   "scripts": {
-    "test:coverage": "vitest run tests/integration/diff-coverage.test.ts",
+    "test:coverage": "vitest run tests/integration/diff-coverage",
     "verify:hosted": "node scripts/hosted.ts",
     "verify:pages": "npm run build:dashboard && node scripts/pages.ts",
     "dev:cpq": "vite --config apps/dashboard/vite.config.ts --mode cpq",

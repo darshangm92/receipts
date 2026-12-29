@@ -57,6 +57,15 @@ for (const [name, width, height] of [
     await page.goto('./#/coverage-gap');
     await expect(page.getByText('L9 · Missed')).toBeVisible();
     await check(page, name + '-coverage');
+    await page.getByText('Mapping and reproduction').click();
+    await expect(page.getByText('npm run demo -- coverage-gap')).toBeVisible();
+    const code = page.locator('.diff-line code');
+    expect(
+      await code.evaluateAll((nodes) =>
+        nodes.every((n) => n.scrollWidth <= n.clientWidth),
+      ),
+    ).toBe(true);
+    await check(page, name + '-expanded');
     expect(failures).toEqual([]);
   });
 }

@@ -712,6 +712,8 @@
                               "verified",
                               "missing map",
                               "invalid map",
+                              "invalid counters",
+                              "branches unavailable",
                               "missing file",
                               "incomplete",
                               "not applicable",
@@ -765,6 +767,22 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "group": {
+                      "type": "string",
+                      "const": "selected"
+                    },
+                    "tests": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "string",
+                          "const": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 1,
+                      "maxItems": 1
                     }
                   },
                   "required": [
@@ -776,7 +794,9 @@
                     "deleted",
                     "branchHits",
                     "branchTotal",
-                    "files"
+                    "files",
+                    "group",
+                    "tests"
                   ],
                   "additionalProperties": false
                 },
@@ -876,6 +896,8 @@
                                   "verified",
                                   "missing map",
                                   "invalid map",
+                                  "invalid counters",
+                                  "branches unavailable",
                                   "missing file",
                                   "incomplete",
                                   "not applicable",
@@ -934,6 +956,26 @@
                             ],
                             "additionalProperties": false
                           }
+                        },
+                        "group": {
+                          "type": "string",
+                          "const": "broader"
+                        },
+                        "tests": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "string",
+                              "const": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7"
+                            },
+                            {
+                              "type": "string",
+                              "const": "75942404660cf1f0830ea7ad63039c8ff3c6fe9e18f6ee847dad2144b6f91f23"
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
                         }
                       },
                       "required": [
@@ -945,7 +987,9 @@
                         "deleted",
                         "branchHits",
                         "branchTotal",
-                        "files"
+                        "files",
+                        "group",
+                        "tests"
                       ],
                       "additionalProperties": false
                     }

@@ -394,7 +394,7 @@ Both live paths can incur charges. No API entitlement is inferred from VS Code o
 - **Evidence, risks and owner.** Store annotated diff, source-map version and test attribution. Guard against broad suite coverage. Request approval if release timing or policy changes.
 - **Git commit.** `feat: attribute changed-line coverage to selected regression tests`
 
-Implementation record for the approved local pilot is in [S1 evidence](evidence/phases/s1-diff-coverage.md). Both S1 commands run on this branch. Run the historical evaluation separately at `030f49e7bfd39528cad0958f845a72dc584b1bfe` as documented in README.md. S2 remains separately gated.
+Implementation record for the approved local pilot is in [S1 evidence](evidence/phases/s1-diff-coverage.md). See the [corrective implementation and retest handoff](evidence/phases/s1-corrections.md). Both S1 commands run on this branch. Run the historical evaluation separately at `030f49e7bfd39528cad0958f845a72dc584b1bfe` as documented in README.md. S2 remains separately gated.
 
 ### S2 — Optional changed-line mutation pilot
 

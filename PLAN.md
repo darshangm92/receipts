@@ -10,7 +10,7 @@ The owner approved local implementation. See §21 and PROGRESS.md for implemente
 
 Show two PRs that change the same pricing condition. Both pass on head. One test catches the original boundary error and the other passes on the broken code. A reviewer can open one comment, inspect the exact assertion outcomes and reproduce the comparison locally.
 
-Ship a Node 24 GitHub Action, a local CLI, a small CPQ application, a labelled benchmark and a static receipt viewer. The first working CLI demonstration is due 30 December. Target a verified release by 16 January and owner submission by 18 January. Diff coverage and mutation analysis are independently optional after the regression release is secure.
+Ship a Node 24 GitHub Action, a local CLI, a small CPQ application, a labelled benchmark and a static receipt viewer. The first working CLI demonstration is due 30 December. The owner will submit as soon as the project and evidence are ready within the challenge window. Diff coverage and mutation analysis are independently optional after the regression release is secure.
 
 ## 2. Problem and product vision
 
@@ -30,10 +30,12 @@ A successful workflow says little about whether a PR's tests detect the claimed 
 Checked 23 December 2026. The [GfG programme FAQ](https://www.geeksforgeeks.org/build-with-codex) describes an invitation programme for working software professionals with at least one year of full-time experience. It ties certification to attendance, building with Codex and successful submission. The [official challenge](https://www.geeksforgeeks.org/build-with-codex-access-code) describes a solo project addressing a real problem, using Codex throughout eight lifecycle stages from Understand to Automate.
 
 - Supply a public GitHub repository with commit history and AGENTS.md, a Codex Evidence Pack covering stages and models, and either a live URL or a runnable release. The owner wants a live dashboard as well.
-- The published window is one month after the workshop. The owner confirmed 22 December 2026. **22 January 2027 is a calendar estimate.** Neither the cutoff time, timezone nor month-counting convention has been verified. The internal target is 18 January. The FAQ's shorter certificate window may differ.
+- The published window is one month after the workshop. The owner confirmed 22 December 2026. **22 January 2027 is a calendar estimate.** Neither the cutoff time, timezone nor month-counting convention has been verified. On 30 December the owner replaced the January planning targets with submission as soon as ready. The FAQ's shorter certificate window may differ.
 - Judging awards 30 points for lifecycle depth, 25 for use of Codex capabilities, 20 for model and effort choices, 15 for the working result and engineering craft, and 10 for originality and problem value.
 
-The [linked submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) was inaccessible during discovery. The Starter Kit was unavailable. Confirm the intermediate stage names, evidence template and limits, form fields, eligibility exclusions, permitted external services/AI, video or social requirements, deadline and certificate rules with the owner before submission. Check early in Phase 1. Do not treat unconfirmed items as rules. Keep personal invitations and redemption links private.
+**30 December update from the owner’s [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform) screenshots.** Start and submit a new individual project within one month of the workshop. Keep the project public and free of confidential employer code, customer data and credentials. Supply source, history, AGENTS.md and tests, a [Codex Evidence Pack](evidence/release/codex-evidence-pack.md) covering all eight stages, and a live URL or runnable release with clear setup instructions. The form accepts one supported evidence file up to 10 MB. Its extensions are unspecified in the screenshots. GitHub Actions, scheduled tasks, skills and Codex PR review are optional.
+
+The owner requires Codex-only development, confirms Receipts was developed entirely in Codex, and selected the [MIT License](LICENSE). The owner reports no competition-specific license. The owner alone handles the [submission checklist](evidence/release/handoff.md#owner-submission-checklist), upload and final submission.
 
 ## 5. Approved decisions and assumptions
 
@@ -41,7 +43,7 @@ Owner selections are recorded below. Detailed policies, numeric limits and accep
 
 | Answers | Decision |
 | --- | --- |
-| 1A, 2A | Internal submission target 18 January. Use the confirmed VS Code Codex extension model list and log actual settings. |
+| 1A, 2A | Owner submits as soon as ready within the challenge window. Use the confirmed VS Code Codex extension model list and log actual settings. |
 | 3C, 4A | Regression-first MVP. Node 24, npm workspaces, strict TypeScript, Vitest, Vite, React, Playwright. |
 | 5A | Optional OpenAI Structured Outputs adapter. Offline operation by default. Separate spending approval. |
 | 6A, 7A | Isolated worktrees with test-only overlay. Explicit references plus deterministic relevance checks. |
@@ -440,7 +442,7 @@ Use lower effort for routine edits and reserve high effort for ambiguous logic, 
 - [ ] Publish and verify Pages after approval. Prepare runnable release and record exact revision and checksums.
 - [ ] Publish evaluation results, exclusions, sample sizes, known limitations, unverified AI status and optional check status.
 - [ ] Review Codex Evidence Pack against rubric. Include verified stage mapping, actual models and effort, prompts, defects, reviews, demo instructions and screenshots.
-- [ ] Remove secrets and personal material. Check all public links without privileged access. Obtain owner approval for final release and contest submission. Record submission confirmation only after it exists.
+- [ ] Remove secrets and personal material. Check all public links without privileged access. Obtain owner approval for the final release. Leave the form, upload and submission to the owner. Record submission confirmation only after it exists.
 
 ### Local full-review correction record
 

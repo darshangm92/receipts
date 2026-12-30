@@ -51,7 +51,7 @@ npm run demo -- already-green
 npm run verify:release -- --local
 ```
 
-The demos print Proven and Contradicted respectively and save validated JSON and Markdown in ignored scratch. The source bundle contains the exact candidate and all reachable Git history required by the frozen-label checks. Dependency archives come from the lockfile. The prebuilt Action is included at `packages/action/dist/action.mjs`. The release check rebuilds it byte for byte and verifies the Zod license notice. The dashboard includes third-party notices. No project-wide open-source license has been selected.
+The demos print Proven and Contradicted respectively and save validated JSON and Markdown in ignored scratch. The source bundle contains the exact candidate and all reachable Git history required by the frozen-label checks. Dependency archives come from the lockfile. The prebuilt Action is included at `packages/action/dist/action.mjs`. The release check rebuilds it byte for byte and verifies the Zod license notice. The dashboard includes third-party notices. The current source includes the [MIT License](../../LICENSE). The historical P10 and A1 bundles predate that decision. Check the notices in the revision you use.
 
 The local rehearsal repeats both demos and writes a new bundle and checksum under ignored scratch. The external checksum authenticates the supplied file when obtained from the trusted checkpoint.
 

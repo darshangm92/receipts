@@ -1,10 +1,24 @@
 # Release handoff
 
+## Owner submission checklist
+
+On 30 December 2026 the owner chose to submit personally as soon as the project and evidence are ready. The owner attended on 22 December 2026. The form requires both starting and submitting within one month. The first repository commit is dated 23 December. The screenshots give no exact cutoff hour or timezone. The owner confirmed Codex-only development and selected [MIT](../../LICENSE), reporting no competition-specific license. The license applies to the current project source. Keep third-party notices with distributed code.
+
+The following fields come from the owner's single-page form screenshots. Keep personal fields, raw conversations and the screenshots out of Git.
+
+1. The owner confirms the Google response email and supplies their name, Codex registration email and workshop attendance date privately.
+2. Enter the project title and [public repository](https://github.com/darshangm92/receipts). Check public access to source, commit history, AGENTS.md and tests. Verify that the project is new, individual and free of confidential employer code, customer data and credentials.
+3. Prepare one supported [Codex Evidence Pack](codex-evidence-pack.md) file of at most 10 MB. The form asks for the full chat and response history, timing, models, reasoning effort, token usage and capabilities. Reconcile the summary with available project records privately. Redact sensitive material and disclose any missing records or telemetry. Verify the accepted file type before upload. The repository summary alone does not provide a complete transcript.
+4. Supply a live project URL or runnable release link and clear [setup instructions](judge-guide.md). Verify the exact public revision and accessible evidence. The historical [dashboard](https://darshangm92.github.io/receipts/) predates the accepted corrections.
+5. The owner reviews the single file and links, uploads the file, submits the form and keeps the emailed response copy. No automatic submission or account action is authorized.
+
+The local A1 commit `788903e158cbd6329c6b61cfe3e10773ed1388c0` and earlier packages predate this license. A distribution containing these updates needs its own revision and checksum. The following checkpoints preserve the evidence available at each date.
+
 ## Local corrective candidate
 
 Use [the corrective report](../phases/full-review-corrections.md) for the new executable and offline rehearsal. The prior P10, hosted and Pages records below describe earlier revisions. The independent retest passed on `1934cef` and the owner accepted local engineering including S1 and S2. Withhold external promotion pending separate approval. Fresh authorized hosted runs must exercise the corrected evaluator and matching trusted reporter, recorded artifacts, rerun identity, comment update, isolation and dashboard promotion before a new release.
 
-P9 used evaluator `0c685272067616582d6e94cd63a9a1cf506b490a`. Pages was verified at `e1073cd69fe6a2ccbf9236362a68a0f403cb0148`. Neither record verifies the accepted corrections. Confirm distribution rights, project licensing and current contest requirements before publication or submission.
+P9 used evaluator `0c685272067616582d6e94cd63a9a1cf506b490a`. Pages was verified at `e1073cd69fe6a2ccbf9236362a68a0f403cb0148`. Neither record verifies the accepted corrections. Review distribution rights and the owner checklist above before public promotion.
 
 ## P10 acceptance
 
@@ -45,7 +59,7 @@ The following record describes the original candidate and decisions at `959c01cc
 | Pages         | `e1073cd69fe6a2ccbf9236362a68a0f403cb0148` | [Successful deployment](https://github.com/darshangm92/receipts/actions/runs/52202980836) · [Live dashboard](https://darshangm92.github.io/receipts/) | Publicly reachable and checked signed out.                                                                    |
 | P10 candidate | `1b7b36dea0086c6fe3a1d8487471816f3df6690b` | [Judge guide and release notes](judge-guide.md) · [Codex Evidence Pack](codex-evidence-pack.md)                                                       | Confirm organizer details and complete independent release review. Owner controls publication and submission. |
 
-The executable handoff is a full-history Git bundle. Its SHA-256 is `66f7fb9b53183f4f9aaeb81a89f7ed9f5730920b1d99dfea07410c27684015c0`, with 1,199,499 bytes and 240 tracked paths at the candidate. The owner workspace contains `.receipts/release-handoff/1b7b36d/receipts.bundle` and its adjacent `SHA256SUMS`. The checksum was verified again after copying. A separate clone from the delivered bytes checked out the exact candidate. The package includes the Action, its Zod notice, dashboard license notices, fixtures, lockfile and judge instructions. The root has no project-wide license grant. No new registry-backed advisory audit was performed.
+The executable handoff is a full-history Git bundle. Its SHA-256 is `66f7fb9b53183f4f9aaeb81a89f7ed9f5730920b1d99dfea07410c27684015c0`, with 1,199,499 bytes and 240 tracked paths at the candidate. The owner workspace contains `.receipts/release-handoff/1b7b36d/receipts.bundle` and its adjacent `SHA256SUMS`. The checksum was verified again after copying. A separate clone from the delivered bytes checked out the exact candidate. The package includes the Action, its Zod notice, dashboard license notices, fixtures, lockfile and judge instructions. That historical bundle had no project-wide license grant. No new registry-backed advisory audit was performed.
 
 The candidate differs from deployed Pages in the release verifier, npm script, Zod notice, release and judge documents, progress records and deployment metadata. Dashboard sources, index, linked evidence and runtime dependencies match the deployed revision. The CLI reproduced Proven and Contradicted with four observations each. The guarded extraction accounting check and frozen P7 metrics remain at the revisions above.
 
@@ -59,7 +73,7 @@ Builder self-review used Codex GPT-6, effort unavailable. Implemented, locally v
 
 The bundle-clone local release rehearsal also exited 0. Both CLI results matched again and its rebuilt 1,199,499-byte bundle had the same SHA-256 as the delivered artifact.
 
-## Organizer and owner gates
+## Historical P10 organizer and owner gates
 
 The [challenge](https://www.geeksforgeeks.org/build-with-codex-access-code) and [programme FAQ](https://www.geeksforgeeks.org/build-with-codex) confirm the public deliverables and general eligibility. The owner’s workshop confirmation supports the workshop date. The form returned HTTP 401 signed out, and the in-app browser host was unavailable. Automatic approval review rejected opening a link from the private Starter Kit email because it would disclose personalized tracking parameters. An organizer-provided public or sanitized kit can close the six intermediate stage names, evidence template and form fields. The exact contest deadline, timezone, relationship to the certificate cutoff and any additional restrictions still need confirmation. The 22 January 2027 date is an estimate.
 

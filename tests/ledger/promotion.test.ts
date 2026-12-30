@@ -1,7 +1,7 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import {
-  archive,
   inventory,
   verifyArchive,
   inputs,
@@ -170,23 +170,34 @@ it('checks MIME and exact length', async () => {
 });
 const root = 'apps/dashboard/public';
 const files = inventory(root);
-const tar = archive(root, files);
-it('accepts only the complete canonical tar', () => {
-  verifyArchive(tar, archive(root, files));
+const tar = execFileSync('tar', ['-C', root, '-cf', '-', '.']);
+function checksum(b: Buffer) {
+  b.fill(32, 148, 156);
+  const sum = b.subarray(0, 512).reduce((a, n) => a + n, 0);
+  b.write(sum.toString(8).padStart(6, '0') + '\0 ', 148);
+  return b;
+}
+it('accepts only a complete reviewed tar', () => {
+  verifyArchive(tar, files);
   for (const changed of [
     tar.subarray(512),
     Buffer.concat([tar, tar]),
-    archive(root, files.slice(1)),
-    archive(root, [...files, ...files]),
+    Buffer.concat([tar.subarray(0, 512), tar]),
+    tar.subarray(0, 513),
+    Buffer.alloc(1024),
   ])
-    expect(() => verifyArchive(changed, tar)).toThrow();
+    expect(() => verifyArchive(changed, files)).toThrow();
+  expect(() => verifyArchive(tar, files.slice(1))).toThrow();
+  expect(() => verifyArchive(tar, [...files, ...files])).toThrow();
 });
 it.each(['1', '2', '3', '4', '5', '6', 'x', 'g', 'L', 'K'])(
   'rejects archive entry type %s',
   (type) => {
     const b = Buffer.from(tar);
+    // Give directory entries an unreviewed name, even with a valid checksum.
+    b.write('./extra/');
     b.write(type, 156);
-    expect(() => verifyArchive(b, tar)).toThrow();
+    expect(() => verifyArchive(checksum(b), files)).toThrow();
   },
 );
 it.each([
@@ -198,8 +209,26 @@ it.each([
 ])('rejects unsafe member %s', (path) => {
   const b = Buffer.from(tar);
   b.write(path);
-  expect(() => verifyArchive(b, tar)).toThrow();
-  expect(() => archive(root, [{ path, size: 1, sha256: '' }])).toThrow(
+  expect(() => verifyArchive(checksum(b), files)).toThrow();
+  expect(() => verifyArchive(tar, [{ path, size: 1, sha256: '' }])).toThrow(
     'UNSAFE_PATH',
   );
+});
+it.each([157, 345, 148])('rejects ambiguous header field at %i', (i) => {
+  const b = Buffer.from(tar);
+  b[i] = 88;
+  expect(() => verifyArchive(i === 148 ? b : checksum(b), files)).toThrow();
+});
+it('rejects a modified payload, nonzero padding and appended data', () => {
+  const at = tar.indexOf(readFileSync(root + '/ledger/index.json'));
+  expect(at).toBeGreaterThan(0);
+  for (const offset of [
+    at,
+    at + readFileSync(root + '/ledger/index.json').length,
+    tar.length - 1,
+  ]) {
+    const b = Buffer.from(tar);
+    b[offset] = 1;
+    expect(() => verifyArchive(b, files)).toThrow();
+  }
 });

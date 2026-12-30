@@ -23,6 +23,8 @@ jobs:
           node-version: 24.15.0
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build:dashboard
+      - run: node scripts/pages-assets.ts --dist
+      - run: tar -C apps/dashboard/dist -cf "$RUNNER_TEMP/artifact.tar" .
       - run: node scripts/pages-assets.ts "$RUNNER_TEMP/artifact.tar"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

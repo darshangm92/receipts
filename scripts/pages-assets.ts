@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { lstatSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { digest, requireCheck } from '../packages/action/src/archive.ts';
@@ -90,47 +90,95 @@ export function reviewedAssets() {
   return files;
 }
 
-// One canonical POSIX ustar representation. No directories, links, extension
-// records or variable metadata. A byte comparison includes headers and padding.
-export function archive(root: string, files: ReturnType<typeof inventory>) {
-  const chunks: Buffer[] = [];
-  for (const { path, size, sha256 } of files) {
-    requireCheck(safe.test(path) && path.length < 100, 'UNSAFE_PATH');
-    const bytes = readFileSync(join(root, path));
-    requireCheck(
-      size === bytes.length && digest(bytes) === sha256,
-      'FILE_DRIFT',
-    );
-    const header = Buffer.alloc(512);
-    header.write(path);
-    header.write('0000644', 100);
-    header.write('0000000', 108);
-    header.write('0000000', 116);
-    header.write(size.toString(8).padStart(11, '0'), 124);
-    header.write('00000000000', 136);
-    header.fill(32, 148, 156);
-    header.write('0', 156);
-    header.write('ustar\0' + '00', 257);
-    header.write(
-      header
-        .reduce((a, b) => a + b, 0)
-        .toString(8)
-        .padStart(6, '0') + '\0 ',
-      148,
-    );
-    chunks.push(header, bytes, Buffer.alloc((512 - (size % 512)) % 512));
-  }
-  return Buffer.concat([...chunks, Buffer.alloc(1024)]);
+// Validate the archive as inert blocks. Accept only the short, ordinary
+// headers emitted by tar -C dist -cf ... . and the reviewed directory set.
+const zero = (bytes: Buffer) => bytes.every((byte) => byte === 0);
+function octal(bytes: Buffer) {
+  const text = bytes.toString('latin1');
+  requireCheck(/^[0-7]+[\0 ]{1,2}$/.test(text), 'TAR_NUMBER');
+  return Number.parseInt(text, 8);
 }
-
-export function verifyArchive(actual: Buffer, expected: Buffer) {
-  requireCheck(actual.equals(expected), 'ARCHIVE_DRIFT');
+export function verifyArchive(
+  actual: Buffer,
+  files: ReturnType<typeof inventory>,
+) {
+  const pending = new Map(files.map((f) => ['./' + f.path, f]));
+  const dirs = new Set([
+    './',
+    ...files
+      .filter((f) => f.path.includes('/'))
+      .map((f) => './' + f.path.split('/')[0] + '/'),
+  ]);
+  requireCheck(
+    pending.size === files.length &&
+      files.every((f) => safe.test(f.path) && f.path.length < 98),
+    'UNSAFE_PATH',
+  );
+  requireCheck(
+    actual.length % 512 === 0 && actual.length <= 4_000_000,
+    'TAR_LENGTH',
+  );
+  let pos = 0;
+  while (pos < actual.length) {
+    const h = actual.subarray(pos, pos + 512);
+    if (zero(h)) break;
+    const magic = h.toString('latin1', 257, 265);
+    requireCheck(
+      (magic === 'ustar  \0' || magic === 'ustar\x0000') &&
+        zero(h.subarray(157, 257)) &&
+        zero(h.subarray(345)),
+      'TAR_HEADER',
+    );
+    const check = h.reduce(
+      (sum, b, i) => sum + (i >= 148 && i < 156 ? 32 : b),
+      0,
+    );
+    requireCheck(octal(h.subarray(148, 156)) === check, 'TAR_CHECKSUM');
+    const end = h.indexOf(0);
+    requireCheck(
+      end > 0 && end < 100 && zero(h.subarray(end, 100)),
+      'TAR_NAME',
+    );
+    const name = h.toString('latin1', 0, end);
+    const size = octal(h.subarray(124, 136));
+    pos += 512;
+    if (h[156] === 53) {
+      requireCheck(size === 0 && dirs.delete(name), 'TAR_DIRECTORY');
+      continue;
+    }
+    const file = pending.get(name);
+    requireCheck(h[156] === 48 && file && file.size === size, 'TAR_FILE');
+    pending.delete(name);
+    const next = pos + Math.ceil(size / 512) * 512;
+    requireCheck(
+      next <= actual.length &&
+        digest(actual.subarray(pos, pos + size)) === file.sha256 &&
+        zero(actual.subarray(pos + size, next)),
+      'TAR_PAYLOAD',
+    );
+    pos = next;
+  }
+  requireCheck(
+    !dirs.size &&
+      !pending.size &&
+      actual.length - pos >= 1024 &&
+      zero(actual.subarray(pos)),
+    'TAR_INCOMPLETE',
+  );
 }
 if (isEntry(import.meta)) {
-  const expected = archive(dist, reviewedAssets());
+  const files = reviewedAssets();
   const target = process.argv[2];
-  requireCheck(target && target.endsWith('/artifact.tar'), 'ARCHIVE_TARGET');
-  writeFileSync(target, expected, { flag: 'wx' });
-  verifyArchive(readFileSync(target), archive(dist, reviewedAssets()));
-  console.log('Reviewed dist and archive verified', digest(expected));
+  if (target === '--dist') console.log('Reviewed dist verified', files.length);
+  else {
+    requireCheck(target && target.endsWith('/artifact.tar'), 'ARCHIVE_TARGET');
+    const stat = lstatSync(target);
+    requireCheck(
+      stat.isFile() && stat.nlink === 1 && stat.size <= 4_000_000,
+      'ARCHIVE_SIZE',
+    );
+    const bytes = readFileSync(target);
+    verifyArchive(bytes, files);
+    console.log('Reviewed dist and archive verified', digest(bytes));
+  }
 }

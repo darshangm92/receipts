@@ -2,7 +2,9 @@
 
 ## Local corrective candidate
 
-Use [the corrective report](../phases/full-review-corrections.md) for the new executable and offline rehearsal. The prior P10, hosted and Pages records below describe earlier revisions. Withhold promotion pending independent retest and owner approval. Fresh authorized hosted runs must exercise the corrected evaluator and matching trusted reporter, recorded artifacts, rerun identity, comment update, isolation and dashboard promotion before a new release.
+Use [the corrective report](../phases/full-review-corrections.md) for the new executable and offline rehearsal. The prior P10, hosted and Pages records below describe earlier revisions. The independent retest passed on `1934cef` and the owner accepted local engineering including S1 and S2. Withhold external promotion pending separate approval. Fresh authorized hosted runs must exercise the corrected evaluator and matching trusted reporter, recorded artifacts, rerun identity, comment update, isolation and dashboard promotion before a new release.
+
+P9 used evaluator `0c685272067616582d6e94cd63a9a1cf506b490a`. Pages was verified at `e1073cd69fe6a2ccbf9236362a68a0f403cb0148`. Neither record verifies the accepted corrections. Confirm distribution rights, project licensing and current contest requirements before publication or submission.
 
 ## P10 acceptance
 

@@ -8,9 +8,9 @@ target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
 
 ## Current development
 
-The [local corrective candidate](evidence/phases/full-review-corrections.md) addresses four independent review findings. Independent retest, owner acceptance and fresh hosted verification are pending. The P10 bundle and Pages deployment below predate these corrections.
+The [local corrective candidate](evidence/phases/full-review-corrections.md) addresses four independent review findings. Independent retesting passed for `1934cef` and the owner accepted the local corrections, S1 and S2. Fresh hosted verification remains pending. The P10 bundle and Pages deployment below predate these corrections.
 
-The owner accepted [P10](evidence/release/handoff.md#p10-acceptance) after independent verification of `7ab3a4f`. Reproduce the [supplied bundle](evidence/release/judge-guide.md#supplied-bundle) using its separate handoff and checksum, or follow the [conditional public checkout](evidence/release/judge-guide.md#conditional-public-checkout) for the same revision. The [live dashboard](https://darshangm92.github.io/receipts/) at `e1073cd` contains the two real PR comparisons. The [Codex Evidence Pack](evidence/release/codex-evidence-pack.md) records measured results, stage mapping and organizer questions.
+The owner accepted [P10](evidence/release/handoff.md#p10-acceptance) after independent verification of `7ab3a4f`. Reproduce the [supplied bundle](evidence/release/judge-guide.md#supplied-bundle) using its separate handoff and checksum, or follow the [conditional public checkout](evidence/release/judge-guide.md#conditional-public-checkout) for the same revision. The [historical dashboard](https://darshangm92.github.io/receipts/) verified at `e1073cd` contained the two real PR comparisons. The [Codex Evidence Pack](evidence/release/codex-evidence-pack.md) records measured results, stage mapping and organizer questions.
 
 The quote calculator links to local and hosted receipts. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
 for the approved roadmap, [AGENTS.md](AGENTS.md) for repository instructions and
@@ -41,7 +41,7 @@ This trusted local fixture uses separate head processes, Vitest V8 4.1.12 and v3
 
 Run `npm run replay -- evidence/s1/receipt.json` to inspect recorded coverage without rerunning the tests. Each group's known lines and arms must agree with its pinned calls. For example, the ten-unit and fifty-unit tests together must take both paths through the wholesale condition, even if the separate selected run timed out. Missing data stays unknown. The dashboard announces unavailable measurements and separates known misses from unknown lines.
 
-Replacement claims receive regression evidence only. P3 and P4 still report optional checks as not run. See the [final corrections and independent retest steps](evidence/phases/s1-final-corrections.md), [archive compatibility](evidence/phases/s1-corrections.md), [original pilot](evidence/phases/s1-diff-coverage.md) and [structural schema](evidence/s1/receipt.schema.json). Independent retesting and owner acceptance are pending.
+Replacement claims receive regression evidence only. P3 and P4 still report optional checks as not run. See the [final corrections and independent retest steps](evidence/phases/s1-final-corrections.md), [archive compatibility](evidence/phases/s1-corrections.md), [original pilot](evidence/phases/s1-diff-coverage.md) and [structural schema](evidence/s1/receipt.schema.json). The owner accepted this local pilot after the combined corrective retest.
 
 ## Can a test run a line and miss a bug?
 
@@ -51,7 +51,7 @@ Run `npm run test:mutation` for focused checks. Either `npm run mutate:cpq` or `
 
 The selected test killed five changes and missed three that it exercised, for a **5/8 score**. Four freight mutations were never reached. Completion was **8/12**. The separate fifty-unit test killed six and missed six, with 12/12 completion. Only repeated, attributable assertion failures earn kill credit. The ten-unit verdict remains Proven.
 
-This local StrykerJS pilot covers three changed comparisons in the pinned TypeScript fixture. Each campaign is limited to 20 distinct mutants and five additional minutes. The current inventory contains 12. See the [oracle](evidence/s2/oracle.md), [schema](evidence/s2/receipt.schema.json) and [verification and limitations](evidence/phases/s2-diff-mutation.md). Both features await combined review.
+This local StrykerJS pilot covers three changed comparisons in the pinned TypeScript fixture. Each campaign is limited to 20 distinct mutants and five additional minutes. The current inventory contains 12. See the [oracle](evidence/s2/oracle.md), [schema](evidence/s2/receipt.schema.json) and [verification and limitations](evidence/phases/s2-diff-mutation.md). The owner accepted this local pilot after the combined corrective retest.
 
 ## GitHub Action
 

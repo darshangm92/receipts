@@ -23,9 +23,11 @@ The current builder is Codex GPT-6. Its effort setting is unavailable. The P2 co
 
 The accepted P7 revision is `030f49e7bfd39528cad0958f845a72dc584b1bfe`. There were 24 scenarios and 25 claims, with zero excluded evaluations. Two scenarios used actual Git comparisons and eight Vitest attempts. Sixteen development and six reserved scenarios used stipulated premises. Six claims were correctly unmapped. Seven of 25 decisions were inconclusive. The initial run had zero incorrect Proven among six such predictions and zero incorrect Contradicted among three. Corrective results were measured after exposure. No reserved evaluation was repeated for this release. The second-target control is outside those denominators. [Benchmark evidence](../phases/07-benchmark.md)
 
-The two P9 PRs contributed four hosted evaluation attempts and 16 assertion observations. Those counts are separate from the benchmark. Live provider extraction, real provider quality and billing remain unmeasured. The guard tests used an injected transport and fictional rates. S1 diff coverage and S2 mutation were deferred. Both remain explicitly marked as not run.
+The two P9 PRs contributed four hosted evaluation attempts and 16 assertion observations. Those counts are separate from the benchmark. Live provider extraction, real provider quality and billing remain unmeasured. The guard tests used an injected transport and fictional rates. The P9 comparisons did not run coverage or mutation. The owner later accepted the local [coverage](../phases/s1-final-corrections.md) and [mutation](../phases/s2-diff-mutation.md) pilots after the combined corrective retest. These measurements are separate from hosted results.
 
 ## Contest handoff
+
+This section records the P10 handoff.
 
 The independent P10 re-review passed at `7ab3a4f` and the owner [accepted P10](handoff.md#p10-acceptance) on 29 December 2026. Reproduce the [supplied bundle](judge-guide.md#supplied-bundle) with the separate checkpoint and checksum, or use the [conditional public checkout](judge-guide.md#conditional-public-checkout). The dashboard remains at `e1073cd`. Contest submission requires separate approval.
 

@@ -394,7 +394,7 @@ Both live paths can incur charges. No API entitlement is inferred from VS Code o
 - **Evidence, risks and owner.** Store annotated diff, source-map version and test attribution. Guard against broad suite coverage. Request approval if release timing or policy changes.
 - **Git commit.** `feat: attribute changed-line coverage to selected regression tests`
 
-Implementation record for the approved local pilot is in [S1 evidence](evidence/phases/s1-diff-coverage.md). See the [corrective implementation](evidence/phases/s1-corrections.md) and [final corrections and independent retest handoff](evidence/phases/s1-final-corrections.md). Both S1 commands run on this branch. Run the historical evaluation separately at `030f49e7bfd39528cad0958f845a72dc584b1bfe` as documented in README.md. S2 remains separately gated.
+Implementation record for the approved local pilot is in [S1 evidence](evidence/phases/s1-diff-coverage.md). See the [corrective implementation](evidence/phases/s1-corrections.md) and [final corrections and independent retest handoff](evidence/phases/s1-final-corrections.md). Both S1 commands run on this branch. Run the historical evaluation separately at `030f49e7bfd39528cad0958f845a72dc584b1bfe` as documented in README.md. The owner accepted both local pilots at the corrective checkpoint in PROGRESS.md.
 
 ### S2 — Optional changed-line mutation pilot
 
@@ -406,7 +406,7 @@ Implementation record for the approved local pilot is in [S1 evidence](evidence/
 - **Evidence, risks and owner.** Archive raw and normalized outcomes and time measurements. Defer if attribution or budget fails. Alternative mutation tooling requires approval.
 - **Git commit.** `feat: report bounded mutation evidence for changed pricing rules`
 
-Implementation record for the local comparison pilot is in [S2 evidence](evidence/phases/s2-diff-mutation.md). The owner requested proceeding from the S1 builder SHA for combined verification. Acceptance remains pending. The three S2 commands above run locally. Use the historical P7 checkout separately for the frozen benchmark.
+Implementation record for the local comparison pilot is in [S2 evidence](evidence/phases/s2-diff-mutation.md). The owner requested proceeding from the S1 builder SHA for combined verification. Combined independent corrective retesting passed and the owner accepted local engineering. Hosted promotion remains separately gated. The three S2 commands above run locally. Use the historical P7 checkout separately for the frozen benchmark.
 
 ## 22. Model allocation and review strategy
 

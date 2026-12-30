@@ -1,8 +1,8 @@
 # Codex evidence index
 
-The [full-review corrective report](phases/full-review-corrections.md) covers the inherited H1, H2, M1 and M2 findings, corrected executable, verified scope and next independent gate. Public deployment and historical results remain separate.
+The [full-review corrective report](phases/full-review-corrections.md) covers the inherited H1, H2, M1 and M2 findings, corrected executable, verified scope and builder handoff. Public deployment and historical results remain separate.
 
-The local [S2 builder report](phases/s2-diff-mutation.md) connects the [mutation oracle](s2/oracle.md), [recorded campaign](s2/receipt.json), [schema](s2/receipt.schema.json), [selected test](s2/mutation-320.png) and [wholesale comparison](s2/wholesale-1280.png). The independent review recommended PASS for both feature deltas. Integrated acceptance remains open.
+The local [S2 builder report](phases/s2-diff-mutation.md) connects the [mutation oracle](s2/oracle.md), [recorded campaign](s2/receipt.json), [schema](s2/receipt.schema.json), [selected test](s2/mutation-320.png) and [wholesale comparison](s2/wholesale-1280.png). The independent review recommended PASS for both feature deltas. The combined corrective retest passed and the owner accepted both local pilots.
 
 This index records actual engineering checkpoints for the contest evidence pack.
 

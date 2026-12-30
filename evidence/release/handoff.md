@@ -1,8 +1,8 @@
 # Release handoff
 
-**Gate D failed.** [Deployment evidence and recovery](corrected-01/PAGES.md) distinguish the corrected repository dashboard from the still-historical public site. A second dispatch requires explicit authorization.
+**Gate D recovery.** [Public verification](corrected-01/RECOVERY.md) passed for [deployment 8962065284](corrected-01/pages.json). The [original failure](corrected-01/PAGES.md) remains documented. Release preparation, publication and submission each require owner approval.
 
-**Corrected hosted checkpoint.** [Two new demonstration PRs](corrected-01/RESULTS.md) produced four successful evaluation attempts and four successful advisory runs on trusted revision `c526d70854772c35173553c2b4064462b1719d0c`. Both comments updated in place. Ten units was Proven. Eleven units was Contradicted under detection 1.1.0. Local and Linux verification passed 793 tests across 35 files. The [historical dashboard](https://darshangm92.github.io/receipts/) has not been promoted. See the Gate D result above. No release or submission.
+**Corrected hosted checkpoint.** [Two new demonstration PRs](corrected-01/RESULTS.md) produced four successful evaluation attempts and four successful advisory runs on trusted revision `c526d70854772c35173553c2b4064462b1719d0c`. Both comments updated in place. Ten units was Proven. Eleven units was Contradicted under detection 1.1.0. Local and Linux verification passed 793 tests across 35 files. The dashboard has since been promoted. No release or submission.
 
 ## Owner submission checklist
 
@@ -13,7 +13,7 @@ The following fields come from the owner's single-page form screenshots. Keep pe
 1. The owner confirms the Google response email and supplies their name, Codex registration email and workshop attendance date privately.
 2. Enter the project title and [public repository](https://github.com/darshangm92/receipts). Check public access to source, commit history, AGENTS.md and tests. Verify that the project is new, individual and free of confidential employer code, customer data and credentials.
 3. Prepare one supported [Codex Evidence Pack](codex-evidence-pack.md) file of at most 10 MB. The form asks for the full chat and response history, timing, models, reasoning effort, token usage and capabilities. Reconcile the summary with available project records privately. Redact sensitive material and disclose any missing records or telemetry. Verify the accepted file type before upload. The repository summary alone does not provide a complete transcript.
-4. Supply a live project URL or runnable release link and clear [setup instructions](judge-guide.md). Verify the exact public revision and accessible evidence. The historical [dashboard](https://darshangm92.github.io/receipts/) predates the accepted corrections.
+4. Supply a live project URL or runnable release link and clear [setup instructions](judge-guide.md). Verify the exact public revision and accessible evidence. The [dashboard](https://darshangm92.github.io/receipts/) serves the corrected examples from `b50e94f`.
 5. The owner reviews the single file and links, uploads the file, submits the form and keeps the emailed response copy. No automatic submission or account action is authorized.
 
 The local A1 commit `788903e158cbd6329c6b61cfe3e10773ed1388c0` and earlier packages predate this license. A distribution containing these updates needs its own revision and checksum. The following checkpoints preserve the evidence available at each date.

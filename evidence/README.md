@@ -1,6 +1,6 @@
 # Codex evidence index
 
-[Dashboard promotion and deployment failure](release/corrected-01/PAGES.md) covers the [corrected hosted results](release/corrected-01/RESULTS.md), reviewed public inventory and signed-out checks of the historical site.
+[Gate D recovery](release/corrected-01/RECOVERY.md) covers the successful public deployment, signed-out checks and [asset manifest](release/corrected-01/assets.json). The [original failure](release/corrected-01/PAGES.md) and [corrected hosted results](release/corrected-01/RESULTS.md) remain separate records.
 
 The [full-review corrective report](phases/full-review-corrections.md) covers the inherited H1, H2, M1 and M2 findings, corrected executable, verified scope and builder handoff. Public deployment and historical results remain separate.
 

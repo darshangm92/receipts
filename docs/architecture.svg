@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"
+     role="img" aria-labelledby="title description" lang="en">
+  <title id="title">Receipts system architecture</title>
+  <desc id="description">The local CLI and GitHub Action compare identical Vitest cases on the
+    merge base and PR head. At ten units the base returns 100,000 paise and the head returns
+    the expected 90,000 twice. Deterministic rules assess each claim. The CLI writes local
+    reports. A separate default-branch reporter validates the GitHub artifact and recomputes
+    verdicts before updating an advisory comment. Reviewed records feed a static dashboard.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172e44; font-size: 15px }
+      .title { font-size: 34px; font-weight: 700; fill: white }
+      .subtitle { font-size: 17px; fill: #d9e6f2 }
+      .section { font-size: 13px; font-weight: 700; letter-spacing: 1.6px; fill: #496076 }
+      .heading { font-size: 20px; font-weight: 700 }
+      .subheading { font-size: 17px; font-weight: 700 }
+      .body { fill: #3e556b }
+      .code { font-family: Consolas, "Liberation Mono", monospace; font-size: 14px }
+      .small { font-size: 14px }
+      .label { font-size: 12px; font-weight: 700; letter-spacing: 1.2px }
+      .local { fill: #215cb5 }
+      .hosted { fill: #6444a5 }
+      .core { fill: #00685f }
+      .card { fill: white; stroke: #c8d6e1; stroke-width: 1.4 }
+      .rule { stroke: #d9e3eb; stroke-width: 1.2 }
+      .icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+      .flow { fill: none; stroke: #536e85; stroke-width: 2; stroke-linejoin: round; marker-end: url(#arrow) }
+      .compare { fill: none; stroke: #15776e; stroke-width: 2; stroke-linejoin: round; marker-end: url(#teal-arrow) }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#536e85"/>
+    </marker>
+    <marker id="teal-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#15776e"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="800" fill="#f5f8fb"/>
+  <g id="header">
+    <rect width="1200" height="104" fill="#102b42"/>
+    <g class="icon" color="#66e1c5" transform="translate(38 27)">
+      <path d="M0 0H38V50L31 45 25 50 19 45 13 50 7 45 0 50Z" stroke-width="2.6"/>
+      <path d="M10 15l6 6L28 9M10 30h18M10 36h12" stroke-width="2.6"/>
+    </g>
+    <text x="97" y="48" class="title">Receipts</text>
+    <path d="M255 24v27" stroke="#547085" stroke-width="1.5"/>
+    <text x="276" y="44" class="section" style="fill:#9cead9">SYSTEM ARCHITECTURE</text>
+    <text x="98" y="77" class="subtitle">Does the same test catch the defect before the fix and pass afterward?</text>
+
+    <!-- The base tip identifies the branch. The comparison starts at the merge base. -->
+    <g id="pinned-revisions">
+      <path d="M797 32H1057" stroke="#91adc5" stroke-width="2.5"/>
+      <path d="M850 32C917 32 913 74 980 74H1057" fill="none" stroke="#66e1c5" stroke-width="2.5"/>
+      <g fill="#102b42" stroke-width="3">
+        <circle cx="850" cy="32" r="6" stroke="#fff"/>
+        <circle cx="1057" cy="32" r="6" stroke="#91adc5"/>
+        <circle cx="1057" cy="74" r="6" stroke="#66e1c5"/>
+      </g>
+      <g font-weight="600">
+        <text x="850" y="64" class="small" text-anchor="middle" style="fill:white">Merge base</text>
+        <text x="1076" y="37" class="small" style="fill:#d9e6f2">Base tip</text>
+        <text x="1076" y="79" class="small" style="fill:#83edd5">PR head</text>
+      </g>
+    </g>
+  </g>
+
+  <text x="36" y="140" class="section">01  /  ENTRY POINTS</text>
+  <text x="352" y="140" class="section">02  /  REGRESSION CHECK</text>
+  <text x="894" y="140" class="section">03  /  REPORTING</text>
+
+  <!-- Both entry points use the same comparison protocol. -->
+  <g id="entry-points">
+    <rect x="36" y="158" width="270" height="184" rx="12" class="card"/>
+    <g class="icon" color="#215cb5" transform="translate(57 179)">
+      <rect width="24" height="20" rx="3"/>
+      <path d="m5 6 4 4-4 4m8 0h6"/>
+    </g>
+    <text x="93" y="197" class="heading">Local CLI</text>
+    <text x="56" y="222" class="code local">packages/cli</text>
+    <path d="M56 238H286" class="rule"/>
+    <text x="56" y="264" class="body">Run trusted pricing scenarios</text>
+    <text x="56" y="286" class="body">in detached Git worktrees.</text>
+    <text x="56" y="319" class="code local">fixtures/mini-cpq</text>
+
+    <rect x="36" y="362" width="270" height="258" rx="12" class="card"/>
+    <g class="icon" color="#6444a5" transform="translate(56 382)">
+      <circle cx="4" cy="4" r="3"/><circle cx="4" cy="21" r="3"/><circle cx="21" cy="21" r="3"/>
+      <path d="M4 7V18M21 18V10Q21 4 15 4H12m4-4-4 4 4 4"/>
+    </g>
+    <text x="93" y="402" class="heading">GitHub Action</text>
+    <text x="56" y="427" class="code hosted">packages/action</text>
+    <path d="M56 443H286" class="rule"/>
+    <text x="56" y="469" class="subheading">Read-only evaluator</text>
+    <text x="56" y="493" class="body">Accept eligible PRs from the</text>
+    <text x="56" y="514" class="body">same repository only.</text>
+    <rect x="50" y="532" width="242" height="74" rx="7" fill="#f4f1fb"/>
+    <g class="icon" color="#6444a5" transform="translate(63 544)">
+      <rect x="0" y="6" width="13" height="10" rx="2"/>
+      <path d="M3 6V4a3.5 3.5 0 0 1 7 0v2"/>
+    </g>
+    <text x="86" y="558" class="hosted" font-weight="700">Fresh Docker containers</text>
+    <text x="62" y="587" class="small body">No network or credentials</text>
+  </g>
+
+  <g id="comparison">
+    <rect x="352" y="158" width="496" height="462" rx="12" fill="#e7f5f2" stroke="#9ecfc6" stroke-width="1.5"/>
+    <text x="374" y="194" class="heading">Select changed tests</text>
+    <text x="826" y="193" class="code core" text-anchor="end">packages/core</text>
+    <text x="374" y="221" class="body">Pin all three SHAs and validate explicit claims.</text>
+    <text x="374" y="243" class="body">Run the same PR tests twice on each revision.</text>
+    <path d="M600 254V265H482V282" class="compare"/>
+    <path d="M600 265H718V282" class="compare"/>
+    <circle cx="600" cy="265" r="3.5" fill="#15776e"/>
+
+    <g text-anchor="middle">
+      <rect x="372" y="284" width="220" height="110" rx="8" fill="white" stroke="#abcfc9"/>
+      <text x="482" y="311" class="subheading">Merge base</text>
+      <text x="482" y="337" class="body">Original production code</text>
+      <text x="482" y="357" class="body">+ test-only overlay</text>
+      <text x="482" y="381" class="label core">2 VITEST RUNS</text>
+      <rect x="608" y="284" width="220" height="110" rx="8" fill="white" stroke="#abcfc9"/>
+      <text x="718" y="311" class="subheading">PR head</text>
+      <text x="718" y="337" class="body">Revised production code</text>
+      <text x="718" y="357" class="body">+ the same tests</text>
+      <text x="718" y="381" class="label core">2 VITEST RUNS</text>
+    </g>
+    <path d="M482 394V409H718V394" fill="none" stroke="#15776e" stroke-width="2"/>
+    <circle cx="600" cy="409" r="3.5" fill="#15776e"/>
+    <path d="M600 409V429" class="compare"/>
+
+    <rect x="372" y="431" width="456" height="169" rx="8" fill="white" stroke="#abcfc9"/>
+    <text x="392" y="460" class="heading">Deterministic rules</text>
+    <text x="392" y="486" class="body">Link each claim to case IDs and observed results.</text>
+    <text x="392" y="508" class="body">Separate assertion failures from crashes and flakes.</text>
+    <path d="M392 524H808" class="rule"/>
+    <text x="392" y="547" class="label core">10 UNITS  /  EXPECTED TOTAL OF 90,000 PAISE</text>
+    <text x="392" y="578" class="small" font-weight="600">Base  100,000</text>
+    <path d="M497 573h26" class="compare"/>
+    <text x="536" y="578" class="small" font-weight="600">Head  90,000</text>
+    <path d="M641 573h26" class="compare"/>
+    <rect x="681" y="558" width="127" height="30" rx="15" fill="#00685f"/>
+    <path d="m700 573 4 4 8-9" class="icon" color="white"/>
+    <text x="723" y="578" font-weight="700" style="fill:white">Proven</text>
+  </g>
+
+  <g id="reports">
+    <rect x="894" y="158" width="270" height="184" rx="12" class="card"/>
+    <g class="icon" color="#215cb5" transform="translate(915 177)">
+      <path d="M2 0H14L21 7V24H2ZM14 0V7H21M7 12H16M7 17H16"/>
+    </g>
+    <text x="950" y="197" class="heading">Local receipt</text>
+    <text x="914" y="224" class="code local">receipt.json + receipt.md</text>
+    <text x="914" y="248" class="body">Replay the saved evidence.</text>
+    <path d="M914 265H1144" class="rule"/>
+    <text x="914" y="288" class="label local">OPTIONAL LOCAL PILOTS</text>
+    <text x="914" y="310" class="small body">V8 coverage and StrykerJS</text>
+    <text x="914" y="329" class="small body">mutations leave verdicts intact.</text>
+
+    <rect x="894" y="362" width="270" height="258" rx="12" class="card"/>
+    <g class="icon" color="#6444a5" transform="translate(914 382)">
+      <path d="M1 1H24V7H1ZM3 7V22H22V7M10 12H15"/>
+    </g>
+    <text x="950" y="402" class="heading">GitHub artifact</text>
+    <text x="914" y="428" class="body">Observations, SHAs and hashes</text>
+    <path d="M895 451H1163" stroke="#9379c5" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <rect x="938" y="440" width="182" height="22" fill="white"/>
+    <text x="1029" y="455" class="label hosted" text-anchor="middle">TRUST BOUNDARY</text>
+    <text x="914" y="487" class="subheading">Default-branch reporter</text>
+    <text x="914" y="512" class="body">Verify the run, PR and artifact.</text>
+    <text x="914" y="534" class="body">Recompute each verdict</text>
+    <text x="914" y="556" class="body">without running PR code.</text>
+    <rect x="908" y="570" width="242" height="36" rx="7" fill="#f4f1fb"/>
+    <path d="M921 580H939V592H929L924 597V592H921Z" class="icon" color="#6444a5"/>
+    <text x="949" y="593" class="small hosted" font-weight="700">One advisory PR comment</text>
+  </g>
+
+  <g id="routing">
+    <path d="M306 468H329V224" stroke="#536e85" stroke-width="2" fill="none"/>
+    <path d="M306 224H350" class="flow"/>
+    <circle cx="329" cy="224" r="3.5" fill="#536e85"/>
+    <path d="M828 485H871V224H892" class="flow"/>
+    <path d="M871 410H892" class="flow"/>
+    <circle cx="871" cy="410" r="3.5" fill="#536e85"/>
+  </g>
+
+  <!-- Promotion is a separate manual process, outside the evaluation workflows. -->
+  <g id="dashboard">
+    <text x="36" y="658" class="section">04  /  REVIEWED RECEIPT HISTORY</text>
+    <path d="M338 653H1164" class="rule"/>
+    <rect x="36" y="678" width="1128" height="94" rx="12" class="card"/>
+    <g class="icon" color="#00685f" transform="translate(58 709)">
+      <path d="M1 0H23V13M1 0V29H13M7 7H17M7 13H13M7 19H10"/>
+      <circle cx="22" cy="23" r="9"/><path d="m18 23 3 3 5-6"/>
+    </g>
+    <text x="104" y="717" class="subheading">Manual review</text>
+    <text x="104" y="743" class="small body">Select local and hosted records.</text>
+    <path d="M346 725H394" class="flow"/>
+    <g class="icon" color="#00685f" transform="translate(424 710)">
+      <path d="M0 7 16 0 32 7 16 14ZM0 15 16 22 32 15M0 23 16 30 32 23"/>
+    </g>
+    <text x="470" y="717" class="subheading">Sanitized JSON ledger</text>
+    <text x="470" y="743" class="small body">Validate records and verify digests.</text>
+    <path d="M731 725H779" class="flow"/>
+    <g class="icon" color="#00685f" transform="translate(808 711)">
+      <rect width="32" height="27" rx="3"/>
+      <path d="M0 8H32M6 14H10M16 14H26M6 20H10M16 20H26"/>
+    </g>
+    <text x="854" y="717" class="subheading">Static dashboard</text>
+    <text x="854" y="743" class="code core">apps/dashboard</text>
+    <text x="987" y="743" class="small body">on GitHub Pages</text>
+  </g>
+</svg>

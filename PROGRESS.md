@@ -1,5 +1,7 @@
 # Progress
 
+**Architecture guide · 31 December 2026.** The [README walkthrough](README.md#how-receipts-checks-a-claim) pairs the owner’s [architecture diagram](docs/architecture.svg) with the ten-unit regression. This documentation follows [v0.1.0](https://github.com/darshangm92/receipts/releases/tag/v0.1.0) at `d829903`. The diagram is available on main and is outside the release bundle.
+
 **Gate D recovery, 30 December 2026.** [Deployment 8962065284](evidence/release/corrected-01/RECOVERY.md) succeeded at `b50e94fd0ec575b2e1ecafcc25658e4e0cb3d5b4` after [Linux CI](https://github.com/darshangm92/receipts/actions/runs/52769699609) passed 834 tests across 36 files. All 15 assets matched the approved inventory, actual archive and anonymous public responses. Signed-out Chromium passed at 1280 and 375 pixels. The [first deployment](evidence/release/corrected-01/PAGES.md) failed for an undetermined reason. The owner authorized one additional dispatch, now used. Release engineering and submission remain separate. Codex GPT-6, effort and token totals unavailable.
 
 **Corrected hosted checkpoint.** [Two new demonstration PRs](evidence/release/corrected-01/RESULTS.md) produced four successful evaluation attempts and four successful advisory runs on trusted revision `c526d70854772c35173553c2b4064462b1719d0c`. Both comments updated in place. Ten units was Proven. Eleven units was Contradicted under detection 1.1.0. Local and Linux verification passed 793 tests across 35 files. The dashboard has since been promoted. No release or submission.

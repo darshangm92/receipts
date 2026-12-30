@@ -6,6 +6,14 @@ Receipts is a regression-first GitHub Action project that evaluates whether
 pull request claims are supported by reproducible test evidence. The initial
 target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
 
+## How Receipts checks a claim
+
+The CLI and GitHub Action run the same test twice on the merge base and twice on the PR head. In the [ten-unit example](https://github.com/darshangm92/receipts/pull/3#issuecomment-8217377308), the test expects 90,000 paise. Both runs return 100,000 before the fix and 90,000 afterward.
+
+![Receipts architecture. The CLI saves local reports. On GitHub, an isolated evaluator sends observations to a separate reporter that recomputes the verdict before commenting. Only reviewed receipts reach the dashboard.](docs/architecture.svg)
+
+[View the full-size diagram](docs/architecture.svg) · [Explore the receipt](https://darshangm92.github.io/receipts/#/receipts/hosted-boundary/claim-1)
+
 ## Current development
 
 The [local corrective candidate](evidence/phases/full-review-corrections.md) addresses four independent review findings. Independent retesting passed for `1934cef` and the owner accepted the local corrections, S1 and S2. [Corrected hosted results](evidence/release/corrected-01/RESULTS.md) cover PRs #3 and #4, including paired reruns. The [public dashboard](https://darshangm92.github.io/receipts/) shows both corrected receipts. Try ten units for a Proven fix and eleven for a Contradicted detection claim. The coverage and mutation pilots use local fixtures.

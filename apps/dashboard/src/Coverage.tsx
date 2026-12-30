@@ -42,6 +42,9 @@ export function CoverageDemo() {
         <span className={'badge ' + d.verdict}>{d.verdict}</span>
       </div>
       <h1>What did the ten-unit test exercise?</h1>
+      <p className="note">
+        Local pilot · Advisory only. Measured separately from PRs #3 and #4.
+      </p>
       <p className="lead">
         {r.claims[0].excerpt} The test fails twice on base and passes twice on
         head. That establishes the price at ten units. Wholesale pricing and

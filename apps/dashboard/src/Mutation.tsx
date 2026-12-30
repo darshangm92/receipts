@@ -60,6 +60,9 @@ export function MutationDemo() {
         </span>
       </div>
       <h1>Would the test catch a changed threshold?</h1>
+      <p className="note">
+        Local pilot · Advisory only. Measured separately from PRs #3 and #4.
+      </p>
       <p className="lead">
         {receipt.claims[0].excerpt} The selected test, boundary/ten, proves this
         example. Mutation evidence is advisory and cannot change the verdict.
@@ -125,7 +128,8 @@ export function MutationDemo() {
       <p>
         Score counts kills among kills and survivors. Completion counts scored
         mutations among all eligible mutations. A switch the test never reached
-        earns no credit. The two tests are measured separately.
+        earns no credit. “No coverage” means unreached. Unevaluated or excluded
+        cases earn no credit. The two tests are measured separately.
       </p>
       <details className="panel">
         <summary>Inspect all {group.summary.discovered} mutations</summary>

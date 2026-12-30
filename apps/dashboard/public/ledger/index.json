@@ -22,14 +22,14 @@
     {
       "id": "hosted-boundary",
       "source": "hosted",
-      "digest": "639d3ffc172252960699f412dedf7c8c40d933ab3713068ea5ea40a70922f9f8",
-      "path": "hosted-boundary-639d3ffc172252960699f412dedf7c8c40d933ab3713068ea5ea40a70922f9f8.json"
+      "digest": "774c19a2d616ffe7a6d1ec785aa0402e0a96c9313147147ff7b16e70ff2d13e6",
+      "path": "hosted-boundary-774c19a2d616ffe7a6d1ec785aa0402e0a96c9313147147ff7b16e70ff2d13e6.json"
     },
     {
       "id": "hosted-already-green",
       "source": "hosted",
-      "digest": "56ea177d8624ab08c90c2de758ab30e3556f9b836e40bf32e56bceda5278c292",
-      "path": "hosted-already-green-56ea177d8624ab08c90c2de758ab30e3556f9b836e40bf32e56bceda5278c292.json"
+      "digest": "663cffdfb4de9e2669c4018c573295048126852fe2dc345227860f193fb78ad6",
+      "path": "hosted-already-green-663cffdfb4de9e2669c4018c573295048126852fe2dc345227860f193fb78ad6.json"
     }
   ]
 }

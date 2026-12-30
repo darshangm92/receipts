@@ -3,6 +3,8 @@ import { labels, type Receipt, type Claim } from './ledger.ts';
 import { link, Verdict } from './History.tsx';
 
 const reasons: Record<string, string> = {
+  'intended-assertion':
+    'At ten units the base misses the discount twice. The same test passes twice on the head. This establishes the fix for this example only.',
   'base-mismatch-head-pass':
     'Both base attempts charged too much at the threshold. Both head attempts matched the expected total.',
   'base-already-green':
@@ -125,9 +127,36 @@ function Trace({ receipt: r, claim: c }: { receipt: Receipt; claim: Claim }) {
           </>
         ) : (
           <>
+            <dt>Pull request</dt>
+            <dd>
+              <a
+                href={
+                  'https://github.com/darshangm92/receipts/pull/' +
+                  r.pr +
+                  '#issuecomment-' +
+                  (r.pr === 3 ? 8217377308 : 8217521036)
+                }
+              >
+                PR #{r.pr} advisory
+              </a>
+            </dd>
             <dt>Workflow</dt>
             <dd>
               PR #{r.pr} · Run {r.run} · Attempt {r.attempt}
+            </dd>
+            <dt>Original upload</dt>
+            <dd>
+              <a
+                href={
+                  'https://github.com/darshangm92/receipts/actions/runs/' +
+                  r.run +
+                  '/artifacts/' +
+                  (r.pr === 3 ? 18230844346 : 18230024558)
+                }
+              >
+                Actions artifact
+              </a>{' '}
+              · May expire or require sign-in. The receipt below is public.
             </dd>
             <dt>Artifact SHA-256</dt>
             <dd>{r.artifactDigest}</dd>
@@ -219,6 +248,12 @@ export function Details({
       </div>
       {c ? (
         <>
+          {r.source === 'hosted' && (
+            <p className="note">
+              PR #{r.pr} · Workflow attempt {r.attempt} · {c.rule} v
+              {c.ruleVersion}
+            </p>
+          )}
           <h1>{c.excerpt}</h1>
           <div className="explanation">
             <Verdict claim={c} />
@@ -240,6 +275,12 @@ export function Details({
             <p className="note">
               {r.limitations} No GitHub PR or workflow is associated with this
               fixture.
+            </p>
+          )}
+          {r.source === 'hosted' && (
+            <p>
+              Each column shows two executions of the same assertion. Coverage
+              and mutation were not run on this PR.
             </p>
           )}
           <Trace receipt={r} claim={c} />

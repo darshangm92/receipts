@@ -13,6 +13,8 @@
     "scripts/check-dashboard.ts",
     "scripts/hosted.ts",
     "scripts/corrected.ts",
+    "scripts/journeys.ts",
+    "scripts/pages-assets.ts",
     "scripts/pages.ts"
   ]
 }

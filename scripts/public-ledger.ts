@@ -2,6 +2,7 @@ import { coveragePins } from '../packages/core/src/evidence/coverage/pins.ts';
 import {
   readFileSync,
   readdirSync,
+  lstatSync,
   writeFileSync,
   mkdirSync,
   existsSync,
@@ -17,7 +18,48 @@ import {
   type Receipt,
 } from '../apps/dashboard/src/ledger.ts';
 import { isEntry } from './entry.ts';
+import { corrected } from './hosted.ts';
+import { correctedRoot } from './corrected.ts';
 
+// Approved Gate C bytes bind both attempts, reporters and original projections.
+const pins = {
+  'already-green/attempt-1.json':
+    '9c426ec9eab732917dab456a31bfea240aea54d0133c66c6a8c1992ced557037',
+  'already-green/attempt-2.json':
+    '4a47b106f0cbd5a93a210523f70a10e1937201ba7c19e7aaa70d1279e0e9f996',
+  'already-green/projection.json':
+    '663cffdfb4de9e2669c4018c573295048126852fe2dc345227860f193fb78ad6',
+  'boundary/attempt-1.json':
+    '3a86bdc82ef5bdc80130bca1b0bb88ae09de7f45d34d56ca82e8d189176f65b4',
+  'boundary/attempt-2.json':
+    '0a80dc96ca165ade93f7649525dcbfe42b71de375fb73831d99d0b6016c7e61e',
+  'boundary/projection.json':
+    '774c19a2d616ffe7a6d1ec785aa0402e0a96c9313147147ff7b16e70ff2d13e6',
+  'hosted.json':
+    '3e60237747df5f34bdaffbf649705b7bed1fdfaadc78492205455ea1e75570e7',
+  'policy.json':
+    '9af47c62596563115ae2702518bf8398644fb6e7726c59459f95ca98f7c69eee',
+};
+export function reviewedEvidence(file: keyof typeof pins, bytes: Buffer) {
+  if (digest(bytes) !== pins[file]) throw new Error('CORRECTED_EVIDENCE_DRIFT');
+  return bytes;
+}
+function approved(file: keyof typeof pins) {
+  return reviewedEvidence(file, readFileSync(correctedRoot + file));
+}
+export function correctedRecord() {
+  const { record } = corrected.parse(
+    JSON.parse(approved('hosted.json').toString()),
+  );
+  if (
+    !isDeepStrictEqual(
+      record.policy,
+      JSON.parse(approved('policy.json').toString()),
+    )
+  )
+    throw new Error('POLICY_DRIFT');
+  return record;
+}
 const reviewed = {
   boundary: '19537771102ee60760aac1469d21f4d2c9adfe1e051472384666380f0cc13676',
   'already-green':
@@ -141,23 +183,33 @@ export function projection() {
     measured('boundary'),
     measured('already-green'),
     synthetic(),
-    ...(['boundary', 'already-green'] as const).map((scenario) => {
-      const dir = 'evidence/release/' + scenario + '/';
-      const row = record.parse(
-        JSON.parse(readFileSync(dir + 'projection.json', 'utf8')),
-      );
-      if (
-        row.source !== 'hosted' ||
-        row.id !== 'hosted-' + scenario ||
-        row.attempt !== 2
-      )
-        throw new Error('HOSTED_PROJECTION');
-      const receipt = readFileSync(dir + 'attempt-2.json');
-      if (digest(receipt) !== row.originalDigest)
-        throw new Error('HOSTED_RECEIPT_DRIFT');
-      files.set(row.originalDigest + '.receipt.json', receipt);
-      return row;
-    }),
+    ...correctedRecord().demos.map(
+      ({ scenario, attempts: [first, second] }) => {
+        if (
+          digest(approved(`${scenario}/attempt-1.json`)) !== first.receiptDigest
+        )
+          throw new Error('FIRST_RECEIPT_DRIFT');
+        const row = record.parse(
+          JSON.parse(approved(`${scenario}/projection.json`).toString()),
+        );
+        if (
+          row.source !== 'hosted' ||
+          row.id !== 'hosted-' + scenario ||
+          row.pr !== second.identity.pr ||
+          row.run !== second.identity.run ||
+          row.revisions.head !== second.identity.head ||
+          row.artifactDigest !== second.zipDigest ||
+          row.originalDigest !== second.receiptDigest ||
+          row.attempt !== 2
+        )
+          throw new Error('HOSTED_PROJECTION');
+        const receipt = approved(`${scenario}/attempt-2.json`);
+        if (digest(receipt) !== row.originalDigest)
+          throw new Error('HOSTED_RECEIPT_DRIFT');
+        files.set(row.originalDigest + '.receipt.json', receipt);
+        return row;
+      },
+    ),
   ].map((receipt) => {
     if (receipt.source === 'local') {
       const bytes = readFileSync(
@@ -199,7 +251,13 @@ export function verifyLedger(dir = folder) {
   )
     throw new Error('UNREVIEWED_COVERAGE');
   const files = projection();
-  if (readdirSync(dir).length !== files.size)
+  if (
+    !lstatSync(dir).isDirectory() ||
+    readdirSync(dir).length !== files.size ||
+    readdirSync(dir, { withFileTypes: true }).some(
+      (f) => !f.isFile() || !files.has(f.name),
+    )
+  )
     throw new Error('UNEXPECTED_PUBLIC_DATA');
   for (const [name, bytes] of files)
     if (!readFileSync(dir + '/' + name).equals(bytes))

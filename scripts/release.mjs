@@ -132,7 +132,8 @@ await runVerification(() => {
   if (!args.length) {
     assert.ok(
       existsSync('evidence/release/corrected-01/hosted.json') &&
-        existsSync('evidence/release/pages.json'),
+        existsSync('evidence/release/corrected-01/pages.json') &&
+        existsSync('evidence/release/corrected-01/assets.json'),
       'Reviewed hosted and deployment records required',
     );
     node('scripts/hosted.ts');

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "hosted-boundary",
+  "originalDigest": "0a80dc96ca165ade93f7649525dcbfe42b71de375fb73831d99d0b6016c7e61e",
+  "claims": [
+    {
+      "id": "claim-1",
+      "excerpt": "Fix the price for 10 units to 90000 paise in test boundary/boundary.",
+      "rule": "fix",
+      "ruleVersion": "1.0.0",
+      "verdict": "Proven",
+      "reason": "intended-assertion",
+      "nextAction": "Keep the bounded example.",
+      "status": "completed",
+      "caseId": "boundary/boundary",
+      "target": "src/pricing.ts#quantityTotal",
+      "quantity": 10,
+      "expected": 90000,
+      "location": "scenarios/boundary.test.ts:5",
+      "evidenceIds": [
+        "boundary/boundary/base-1",
+        "boundary/boundary/base-2",
+        "boundary/boundary/head-1",
+        "boundary/boundary/head-2"
+      ],
+      "observations": [
+        {
+          "id": "boundary/boundary/base-1",
+          "side": "base",
+          "attempt": 1,
+          "actual": 100000,
+          "outcome": "mismatch"
+        },
+        {
+          "id": "boundary/boundary/base-2",
+          "side": "base",
+          "attempt": 2,
+          "actual": 100000,
+          "outcome": "mismatch"
+        },
+        {
+          "id": "boundary/boundary/head-1",
+          "side": "head",
+          "attempt": 1,
+          "actual": 90000,
+          "outcome": "pass"
+        },
+        {
+          "id": "boundary/boundary/head-2",
+          "side": "head",
+          "attempt": 2,
+          "actual": 90000,
+          "outcome": "pass"
+        }
+      ]
+    }
+  ],
+  "coverage": "not run",
+  "mutation": "not run",
+  "source": "hosted",
+  "run": 52727258066,
+  "attempt": 2,
+  "pr": 3,
+  "revisions": {
+    "baseTip": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+    "head": "7aac19f332e16c4ae9ea5078e9a1bbfd37bd6e42",
+    "mergeBase": "8e51b482c8612ac851e7c43b7691a2721fc32a71"
+  },
+  "artifactDigest": "85d3be4e4fae81f79346d10a0072ce70d0b205149597b01d3a7927a9d8928032"
+}

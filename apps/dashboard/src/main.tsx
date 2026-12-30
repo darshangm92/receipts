@@ -24,7 +24,8 @@ function Evidence({ data, quantity }: { data: State; quantity: number }) {
     <>
       <h2>Regression evidence</h2>
       <p>
-        Changing the quote looks up saved observations. It doesn’t run tests.
+        Compare the same test before and after the change. Changing the quote
+        looks up saved observations. It doesn’t run tests.
       </p>
       {rows.map(({ receipt, claim }) => (
         <div className="match" key={receipt.id + '/' + claim.id}>
@@ -34,7 +35,12 @@ function Evidence({ data, quantity }: { data: State; quantity: number }) {
             </span>
             <Verdict claim={claim} />
           </div>
-          <p>{claim.excerpt}</p>
+          <p>
+            {receipt.source === 'hosted' && (
+              <strong>PR #{receipt.pr} · </strong>
+            )}
+            {claim.excerpt}
+          </p>
           <div className="comparison">
             {(['base', 'head'] as const).map((side) => {
               const values = new Set(

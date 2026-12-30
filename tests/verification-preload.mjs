@@ -22,7 +22,17 @@ const prefix = 'evidence/release/corrected-01/';
 const promotion = syntheticPromotion();
 const exists = fs.existsSync,
   stat = fs.lstatSync;
-fs.existsSync = (path) => path === prefix + 'hosted.json' || exists(path);
+// The release probes exercise the hosted child before any deployment exists.
+fs.existsSync = (path) => {
+  if (path === prefix + 'pages.json') {
+    if (mode === 'missing-pages') {
+      fs.writeFileSync(proof, mode, { flag: 'wx' });
+      return false;
+    }
+    return true;
+  }
+  return path === prefix + 'hosted.json' || exists(path);
+};
 fs.lstatSync = (path, ...args) =>
   stat(String(path).replace(prefix, 'evidence/release/'), ...args);
 const revisions = {

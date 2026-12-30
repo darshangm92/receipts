@@ -9,6 +9,7 @@ it.each([
   ['hosted.ts', 'cli', 'API_UNAVAILABLE'],
   ['hosted.ts', 'schema', 'INVALID_RESPONSE'],
   ['hosted.ts', 'log', 'API_UNAVAILABLE'],
+  ['release.mjs', 'missing-pages', 'VERIFICATION_FAILED'],
   ['release.mjs', 'json', 'INVALID_RESPONSE'],
   ['release.mjs', 'cli', 'API_UNAVAILABLE'],
   ['release.mjs', 'child', 'RELEASE_CHILD_FAILED'],

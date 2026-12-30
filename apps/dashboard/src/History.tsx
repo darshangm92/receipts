@@ -32,13 +32,15 @@ export function History({ records }: { records: Receipt[] }) {
     <>
       <h1>Receipt history</h1>
       <p className="lead">
-        Advisory verdicts for individual claims. Local demonstrations use
-        recorded Vitest results. Synthetic examples use stipulated outcomes.
+        Compare PR #3 at ten units with PR #4 at eleven. Only the ten-unit
+        assertion catches the old defect. Local demonstrations use recorded
+        Vitest results. Synthetic examples use stipulated outcomes.
       </p>
       {!records.length ? (
         <p role="status">No receipts have been published yet.</p>
       ) : (
         <>
+          <h2>Local pilots</h2>
           <div className="demo-links">
             <a className="action" href="#/coverage-gap">
               Explore the coverage gap demo →
@@ -111,6 +113,7 @@ export function History({ records }: { records: Receipt[] }) {
                         <div>
                           <a href={link(r, c)}>{c.excerpt}</a>
                           <small>
+                            {r.source === 'hosted' && <>PR #{r.pr} · </>}
                             {c.caseId} · {c.quantity} units · Expected{' '}
                             {money(c.expected)}
                           </small>

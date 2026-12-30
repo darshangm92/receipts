@@ -28,7 +28,7 @@ export const verdicts = Decision.shape.verdict;
 // Bind every index to the reviewed build, even if both a record and
 // its digest are replaced on the static host.
 export const reviewedIndex =
-  '65564f4f1c673aae2858803ba6b48f298c9f9cc9b8a683a3e394a4bacc061c44';
+  '6d46aba6ed51e5826fe7de0598eade9a4954e14ed6081073bfc4bf15159ce24e';
 const entry = z
   .strictObject({
     id,

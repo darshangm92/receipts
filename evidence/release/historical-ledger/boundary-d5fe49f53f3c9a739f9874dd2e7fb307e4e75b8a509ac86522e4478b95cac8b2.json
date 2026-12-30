@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "boundary",
+  "originalDigest": "19537771102ee60760aac1469d21f4d2c9adfe1e051472384666380f0cc13676",
+  "claims": [
+    {
+      "id": "boundary-1",
+      "excerpt": "The inclusive ten-unit tier now totals 90000 paise.",
+      "rule": "direct-regression",
+      "ruleVersion": "1.0.0",
+      "verdict": "Proven",
+      "reason": "base-mismatch-head-pass",
+      "nextAction": "Keep the boundary test.",
+      "status": "completed",
+      "caseId": "boundary/ten",
+      "target": "src/pricing.ts#quantityTotal",
+      "quantity": 10,
+      "expected": 90000,
+      "location": "scenarios/selected.test.ts:5",
+      "evidenceIds": [
+        "base-1",
+        "base-2",
+        "head-1",
+        "head-2"
+      ],
+      "observations": [
+        {
+          "id": "base-1",
+          "side": "base",
+          "attempt": 1,
+          "actual": 100000,
+          "outcome": "mismatch"
+        },
+        {
+          "id": "base-2",
+          "side": "base",
+          "attempt": 2,
+          "actual": 100000,
+          "outcome": "mismatch"
+        },
+        {
+          "id": "head-1",
+          "side": "head",
+          "attempt": 1,
+          "actual": 90000,
+          "outcome": "pass"
+        },
+        {
+          "id": "head-2",
+          "side": "head",
+          "attempt": 2,
+          "actual": 90000,
+          "outcome": "pass"
+        }
+      ]
+    }
+  ],
+  "coverage": "not run",
+  "mutation": "not run",
+  "source": "local",
+  "run": "639aa34d-b43a-48a8-9c11-2481ba15f835",
+  "attempt": 1,
+  "revisions": {
+    "baseTip": "1d4ff192c5d53356ac8a8aaa8e32370eb8b87148",
+    "head": "6422318369a6533ac661fa42846e4ffdead2a6e5",
+    "mergeBase": "1d4ff192c5d53356ac8a8aaa8e32370eb8b87148"
+  },
+  "testDigest": "018ac182b2fb6c16eb95e6a218dec0cd6a15a3252dc911cd03b85491523400c7",
+  "scenario": "boundary",
+  "limitations": "Two attempts per side cannot exclude all flakes."
+}

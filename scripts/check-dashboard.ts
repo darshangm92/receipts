@@ -9,7 +9,10 @@ const files = readdirSync(output, {
 }).filter((e) => e.isFile());
 const assets = files.filter((f) => f.parentPath.endsWith('assets'));
 if (
-  files.length !== 15 ||
+  files.length !== readdirSync(output + 'ledger').length + assets.length + 3 ||
+  !['index.html', 'favicon.svg', 'third-party.txt'].every((name) =>
+    files.some((f) => f.name === name),
+  ) ||
   assets.length !== 2 ||
   !assets.every((f) => /^index-[\w-]+\.(js|css)$/.test(f.name))
 )

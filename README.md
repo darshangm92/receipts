@@ -8,7 +8,7 @@ target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
 
 ## Current development
 
-The [local corrective candidate](evidence/phases/full-review-corrections.md) addresses four independent review findings. Independent retesting passed for `1934cef` and the owner accepted the local corrections, S1 and S2. Fresh hosted verification remains pending. The P10 bundle and Pages deployment below predate these corrections.
+The [local corrective candidate](evidence/phases/full-review-corrections.md) addresses four independent review findings. Independent retesting passed for `1934cef` and the owner accepted the local corrections, S1 and S2. [Corrected hosted results](evidence/release/corrected-01/RESULTS.md) cover PRs #3 and #4, including paired reruns. The P10 bundle and Pages deployment below predate these corrections.
 
 The owner accepted [P10](evidence/release/handoff.md#p10-acceptance) after independent verification of `7ab3a4f`. Reproduce the [supplied bundle](evidence/release/judge-guide.md#supplied-bundle) using its separate handoff and checksum, or follow the [conditional public checkout](evidence/release/judge-guide.md#conditional-public-checkout) for the same revision. The [historical dashboard](https://darshangm92.github.io/receipts/) verified at `e1073cd` contained the two real PR comparisons. The [Codex Evidence Pack](evidence/release/codex-evidence-pack.md) records measured results, stage mapping and organizer questions.
 

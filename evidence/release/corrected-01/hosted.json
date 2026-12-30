@@ -1,0 +1,136 @@
+{
+  "version": 2,
+  "record": {
+    "version": 1,
+    "policy": {
+      "repository": "darshangm92/receipts",
+      "id": 1513962160,
+      "branch": "receipts-demo-base",
+      "reportBranch": "main",
+      "evaluator": "c526d70854772c35173553c2b4064462b1719d0c",
+      "image": "152aceace5c03e2597988763165ee33e3fd3633636db0fc983cd2e126b02cfde"
+    },
+    "demos": [
+      {
+        "scenario": "boundary",
+        "attempts": [
+          {
+            "identity": {
+              "version": 1,
+              "repository": 1513962160,
+              "pr": 3,
+              "run": 52727258066,
+              "attempt": 1,
+              "workflow": 470570708,
+              "base": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+              "head": "7aac19f332e16c4ae9ea5078e9a1bbfd37bd6e42",
+              "mergeBase": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+              "source": "72fa7c8f0049e107033a606a983783c3eb876c3907425366d4f596ccdc729a81",
+              "evaluator": "c526d70854772c35173553c2b4064462b1719d0c",
+              "image": "152aceace5c03e2597988763165ee33e3fd3633636db0fc983cd2e126b02cfde"
+            },
+            "artifact": 18231546042,
+            "zipDigest": "b3d16f8d53e796f7e869ac89b5f933329a454b17044d0a33cf8628434e91617c",
+            "receiptDigest": "3a86bdc82ef5bdc80130bca1b0bb88ae09de7f45d34d56ca82e8d189176f65b4",
+            "comment": 8217377308
+          },
+          {
+            "identity": {
+              "version": 1,
+              "repository": 1513962160,
+              "pr": 3,
+              "run": 52727258066,
+              "attempt": 2,
+              "workflow": 470570708,
+              "base": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+              "head": "7aac19f332e16c4ae9ea5078e9a1bbfd37bd6e42",
+              "mergeBase": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+              "source": "72fa7c8f0049e107033a606a983783c3eb876c3907425366d4f596ccdc729a81",
+              "evaluator": "c526d70854772c35173553c2b4064462b1719d0c",
+              "image": "152aceace5c03e2597988763165ee33e3fd3633636db0fc983cd2e126b02cfde"
+            },
+            "artifact": 18230844346,
+            "zipDigest": "85d3be4e4fae81f79346d10a0072ce70d0b205149597b01d3a7927a9d8928032",
+            "receiptDigest": "0a80dc96ca165ade93f7649525dcbfe42b71de375fb73831d99d0b6016c7e61e",
+            "comment": 8217377308
+          }
+        ]
+      },
+      {
+        "scenario": "already-green",
+        "attempts": [
+          {
+            "identity": {
+              "version": 1,
+              "repository": 1513962160,
+              "pr": 4,
+              "run": 52728183580,
+              "attempt": 1,
+              "workflow": 470570708,
+              "base": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+              "head": "097bf86acc5a6089d28b687e8ca8a8209600297c",
+              "mergeBase": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+              "source": "bc00d412ed076fb1a9ae5f21f4c52ebd8bd047b7e148d0b6b2808d290bc36260",
+              "evaluator": "c526d70854772c35173553c2b4064462b1719d0c",
+              "image": "152aceace5c03e2597988763165ee33e3fd3633636db0fc983cd2e126b02cfde"
+            },
+            "artifact": 18232100686,
+            "zipDigest": "214de9a431a4555cb67b0d0e4cdd276e3f53fb50b30494650cc90ff7827b0aab",
+            "receiptDigest": "9c426ec9eab732917dab456a31bfea240aea54d0133c66c6a8c1992ced557037",
+            "comment": 8217521036
+          },
+          {
+            "identity": {
+              "version": 1,
+              "repository": 1513962160,
+              "pr": 4,
+              "run": 52728183580,
+              "attempt": 2,
+              "workflow": 470570708,
+              "base": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+              "head": "097bf86acc5a6089d28b687e8ca8a8209600297c",
+              "mergeBase": "8e51b482c8612ac851e7c43b7691a2721fc32a71",
+              "source": "bc00d412ed076fb1a9ae5f21f4c52ebd8bd047b7e148d0b6b2808d290bc36260",
+              "evaluator": "c526d70854772c35173553c2b4064462b1719d0c",
+              "image": "152aceace5c03e2597988763165ee33e3fd3633636db0fc983cd2e126b02cfde"
+            },
+            "artifact": 18230024558,
+            "zipDigest": "30b10d2504fd29ced2db459dcdbd73869e4377a38236266e0dcdb47c16aeb865",
+            "receiptDigest": "4a47b106f0cbd5a93a210523f70a10e1937201ba7c19e7aaa70d1279e0e9f996",
+            "comment": 8217521036
+          }
+        ]
+      }
+    ]
+  },
+  "publications": [
+    {
+      "evaluation": 52727258066,
+      "attempt": 1,
+      "reporter": 52727345953,
+      "checkout": "c526d70854772c35173553c2b4064462b1719d0c",
+      "commentUpdated": "2026-12-30T10:06:28Z"
+    },
+    {
+      "evaluation": 52727258066,
+      "attempt": 2,
+      "reporter": 52727779388,
+      "checkout": "c526d70854772c35173553c2b4064462b1719d0c",
+      "commentUpdated": "2026-12-30T10:09:12Z"
+    },
+    {
+      "evaluation": 52728183580,
+      "attempt": 1,
+      "reporter": 52728276283,
+      "checkout": "c526d70854772c35173553c2b4064462b1719d0c",
+      "commentUpdated": "2026-12-30T10:12:16Z"
+    },
+    {
+      "evaluation": 52728183580,
+      "attempt": 2,
+      "reporter": 52728645495,
+      "checkout": "c526d70854772c35173553c2b4064462b1719d0c",
+      "commentUpdated": "2026-12-30T10:14:28Z"
+    }
+  ]
+}

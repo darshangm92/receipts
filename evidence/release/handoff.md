@@ -1,5 +1,7 @@
 # Release handoff
 
+**Corrected hosted checkpoint.** [Two new demonstration PRs](corrected-01/RESULTS.md) produced four successful evaluation attempts and four successful advisory runs on trusted revision `c526d70854772c35173553c2b4064462b1719d0c`. Both comments updated in place. Ten units was Proven. Eleven units was Contradicted under detection 1.1.0. Local and Linux verification passed 793 tests across 35 files. The [historical dashboard](https://darshangm92.github.io/receipts/) has not been promoted. Gate D requires separate approval. No release or submission.
+
 ## Owner submission checklist
 
 On 30 December 2026 the owner chose to submit personally as soon as the project and evidence are ready. The owner attended on 22 December 2026. The form requires both starting and submitting within one month. The first repository commit is dated 23 December. The screenshots give no exact cutoff hour or timezone. The owner confirmed Codex-only development and selected [MIT](../../LICENSE), reporting no competition-specific license. The license applies to the current project source. Keep third-party notices with distributed code.
@@ -16,7 +18,7 @@ The local A1 commit `788903e158cbd6329c6b61cfe3e10773ed1388c0` and earlier packa
 
 ## Local corrective candidate
 
-Use [the corrective report](../phases/full-review-corrections.md) for the new executable and offline rehearsal. The prior P10, hosted and Pages records below describe earlier revisions. The independent retest passed on `1934cef` and the owner accepted local engineering including S1 and S2. Withhold external promotion pending separate approval. Fresh authorized hosted runs must exercise the corrected evaluator and matching trusted reporter, recorded artifacts, rerun identity, comment update, isolation and dashboard promotion before a new release.
+Use [the corrective report](../phases/full-review-corrections.md) for the new executable and offline rehearsal. The prior P10, hosted and Pages records below describe earlier revisions. The independent retest passed on `1934cef` and the owner accepted local engineering including S1 and S2. The corrected hosted examples now have a separate [verification record](corrected-01/RESULTS.md). Dashboard promotion and release remain pending.
 
 P9 used evaluator `0c685272067616582d6e94cd63a9a1cf506b490a`. Pages was verified at `e1073cd69fe6a2ccbf9236362a68a0f403cb0148`. Neither record verifies the accepted corrections. Review distribution rights and the owner checklist above before public promotion.
 

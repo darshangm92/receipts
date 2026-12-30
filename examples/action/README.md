@@ -8,4 +8,8 @@ The supported target has `fixtures/mini-cpq/src/{pricing,policies}.ts` and one c
 
 The evaluator prepares reviewed dependencies on the host, reads bounded Git blobs through the API, and feeds one case and one side's production files to each fresh container on stdin. The archive contains observations, immutable references and digests. The reporter independently reconstructs each case and its claims from GitHub before applying the rules. To reproduce on GitHub, rerun the evaluation while the PR text and revisions still match. The advisory links the exact source, attempt and observation download.
 
+The comparison response proposes a merge base. The evaluator, validator and publisher each check it against repository-scoped Git commit parents and tree IDs. Each ancestry resolution allows 64 commit reads, 16 parents per commit and 60 seconds including the comparison. An unresolved, ambiguous, malformed or over-budget graph stops the operation. Existing contents-read permission suffices. A final PR read checks source and both tips before publication. Keep the evaluator and trusted reporting code on the same reviewed release.
+
+Historical detection uses the reviewed pricing source, typed input and price, and stable observed operands. A mismatch on an unrelated input cannot establish detection. See the [corrective report](../../evidence/phases/full-review-corrections.md) for the supported seed and operational limits.
+
 Local checks use injected GitHub responses. The [hosted evidence](../../evidence/release/hosted-verification.md) records the real evaluator, runner image and advisory reruns.

@@ -442,6 +442,10 @@ Use lower effort for routine edits and reserve high effort for ambiguous logic, 
 - [ ] Review Codex Evidence Pack against rubric. Include verified stage mapping, actual models and effort, prompts, defects, reviews, demo instructions and screenshots.
 - [ ] Remove secrets and personal material. Check all public links without privileged access. Obtain owner approval for final release and contest submission. Record submission confirmation only after it exists.
 
+### Local full-review correction record
+
+The [builder report](evidence/phases/full-review-corrections.md) records implementation of sections 11-15 for the corrected candidate. The hosted path checks immutable parent data before using a comparison base. Detection 1.1.0 requires an independent historical price oracle, distinct from an ordinary fix. The pinned fixture reader checks operand feasibility separately from record authenticity. The existing structural schemas remain compatible. Navigation checks wait for the named receipt. No changes to the frozen labels, historical benchmark, permissions or external authorization.
+
 ## 24. Overall definition of done
 
 | State | Required evidence |

@@ -1,5 +1,9 @@
 # Release handoff
 
+## Local corrective candidate
+
+Use [the corrective report](../phases/full-review-corrections.md) for the new executable and offline rehearsal. The prior P10, hosted and Pages records below describe earlier revisions. Withhold promotion pending independent retest and owner approval. Fresh authorized hosted runs must exercise the corrected evaluator and matching trusted reporter, recorded artifacts, rerun identity, comment update, isolation and dashboard promotion before a new release.
+
 ## P10 acceptance
 
 The owner accepted P10 on 29 December 2026 after an independent **PASS** for `7ab3a4f136ae8852b4339eb676f2776f06f3854d`. The matching handoff checkpoint is `3c67ecf611c3bc750edfc96b9c76ccafe5050b10`. Use the [supplied bundle](judge-guide.md#supplied-bundle) or the [conditional public checkout](judge-guide.md#conditional-public-checkout) to reproduce that executable.

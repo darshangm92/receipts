@@ -2,6 +2,10 @@
 
 **Mission.** Check whether specific PR claims have reproducible test evidence. Prioritize trustworthy regression comparisons, understandable limitations and safe GitHub automation. The owner has final approval. Read PLAN.md §§5–8 and the active phase in §§21–22 before work.
 
+## Corrective verification
+
+Read [the corrective report](evidence/phases/full-review-corrections.md) before retesting. Detection 1.1.0 derives the historical relationship from reviewed operands and the pinned pricing source. Keep the proposed assertion, head, legacy flags and artifact outside that oracle. Recheck commit parent completeness, candidate dominance, tree identity and the final live PR read across evaluator and reporter. Keep the 64-commit, 16-parent and 60-second bounds and fail closed on unresolved graphs. Preserve strict replay feasibility and distinguish recorded, stipulated and fresh execution. Verify the two destination-scoped transitions with `npm run test:e2e -- ledger.spec.ts --grep "quote to" --repeat-each=20` after the dashboard build. Use the separate approved P7 checkout only for historical benchmarking. Prior hosted checks do not cover the corrected executable.
+
 ## Start and recover
 
 - Stage 0B contains only PLAN.md and AGENTS.md. Wait for **APPROVE PLAN — START PHASE 1** before initializing Git, installing dependencies, coding or creating other files.
@@ -44,7 +48,7 @@ S1 commands are implemented for the pinned local coverage-gap fixture. Keep the 
 
 The source directory `packages/core/src/evidence/coverage/` matches the root coverage-output ignore pattern. Both npm formatting commands explicitly use `.prettierignore`. Keep generated data out of that scope and explicitly stage only reviewed source files.
 
-The owner requested combined S1 and S2 review. S2 commands are implemented on the separate local branch. See the [mutation report](evidence/phases/s2-diff-mutation.md). Keep StrykerJS generation in the trusted child, compare ordered candidates and generated switch digests, and isolate the selected and additional wholesale tests. Preserve two original and two dry controls per group. Recheck [the oracle](evidence/s2/oracle.md) before changing the pinned profile. Keep the full campaign out of aggregate verification. Both features await independent review and owner acceptance.
+The owner requested combined S1 and S2 review. S2 commands are implemented on the separate local branch. See the [mutation report](evidence/phases/s2-diff-mutation.md). Keep StrykerJS generation in the trusted child, compare ordered candidates and generated switch digests, and isolate the selected and additional wholesale tests. Preserve two original and two dry controls per group. Recheck [the oracle](evidence/s2/oracle.md) before changing the pinned profile. Keep the full campaign out of aggregate verification. The independent feature reviews recommended PASS. Integrated corrective retest and owner acceptance remain pending.
 
 Keep installation, live provider requests, remote writes and deployment out of routine verification scripts. `npm run eval:extraction:live` requires explicit approval of data, provider, budget and secure credentials. No live traffic in deterministic CI.
 

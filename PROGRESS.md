@@ -1,6 +1,8 @@
 # Progress
 
-**Current checkpoint.** P10 engineering verification passed. The [release handoff](evidence/release/handoff.md) lists the exact candidate, public deployment, checksum, independent reviews and outstanding owner decisions.
+**Current checkpoint.** Local full-review corrective executable `1934cef4479553f813ec1b8b5c00d83c42c2713b` on `fix/full-review-evidence-integrity` descends directly from S2 `c0afffffa84e61cd6a79c2ae582566f18d529cdf`. The [corrective report](evidence/phases/full-review-corrections.md) covers independent historical attribution, unique merge-base verification, replay feasibility and destination-scoped browser checks. Builder checks passed 784 aggregate, 40 navigation repetitions and 32 Chromium tests. S1 and S2 measurements matched their normalized archives. Historical P7 reproduced separately. Codex GPT-6, exact variant, effort and token counts unavailable. Next is independent corrective retest and owner approval. Integration, fresh hosted checks, deployment, publication and submission remain separate gates.
+
+**Historical P10 checkpoint.** P10 engineering verification passed. The [release handoff](evidence/release/handoff.md) lists the exact candidate, public deployment, checksum, independent reviews and outstanding owner decisions.
 
 **Historical P6/P7 checkpoint.** The owner accepted P6 and approved [joint P6/P7 local sign-off](evidence/phases/06-corrections.md#independent-corrective-review-and-owner-sign-off). P6-M01 is resolved. The [accepted P7 benchmark](evidence/phases/07-corrections.md) remains intact. P8 is not authorized.
 

@@ -8,6 +8,8 @@ target is TypeScript and Vitest with a CPQ-inspired pricing demonstration.
 
 ## Current development
 
+The [local corrective candidate](evidence/phases/full-review-corrections.md) addresses four independent review findings. Independent retest, owner acceptance and fresh hosted verification are pending. The P10 bundle and Pages deployment below predate these corrections.
+
 The owner accepted [P10](evidence/release/handoff.md#p10-acceptance) after independent verification of `7ab3a4f`. Reproduce the [supplied bundle](evidence/release/judge-guide.md#supplied-bundle) using its separate handoff and checksum, or follow the [conditional public checkout](evidence/release/judge-guide.md#conditional-public-checkout) for the same revision. The [live dashboard](https://darshangm92.github.io/receipts/) at `e1073cd` contains the two real PR comparisons. The [Codex Evidence Pack](evidence/release/codex-evidence-pack.md) records measured results, stage mapping and organizer questions.
 
 The quote calculator links to local and hosted receipts. The ten-unit test catches the old defect. The eleven-unit test passes even with the defect. See [PLAN.md](PLAN.md)
@@ -54,6 +56,8 @@ This local StrykerJS pilot covers three changed comparisons in the pinned TypeSc
 ## GitHub Action
 
 The [Action consumer example](examples/action/README.md) describes the Node 24 evaluator, separate default-branch reporter, supported paths and required repository variables. Build with `npm run build:action`. Run `npm run test:action`, `npm run test:security` and `npm run check:bundle` for the local integration, adversarial controls and reproducibility check. The [P6 record](evidence/phases/06-action.md) identifies simulated, measured and outstanding hosted checks.
+
+The evaluator and reporter now prove a unique merge base from bounded Git commit metadata and bind trees to those commits. An incomplete or ambiguous comparison stops evaluation. Detection v1.1.0 checks the exact direct assertion against the reviewed exclusive-tier seed and inclusive price. Only ten units changes from 100000 to 90000 paise. An eleven-unit test expecting 99000 passes on the seed and contradicts the claimed detection. Expecting 110000 at eleven or 1 at ten leaves detection Unproven even if a proposed change makes it pass.
 
 ## Frozen benchmark
 
@@ -125,7 +129,7 @@ npm run verify
 
 The development command verifies the P2 freeze, runs the two pinned comparisons again and evaluates 16 stipulated scenarios. Each run saves a development report and one receipt per scenario under a fresh `.receipts/reports/run-*` directory. The score includes verdicts, failure classes and case links. A mismatch exits nonzero. Routine verification runs the tests and checks the freeze. Run the development evaluation separately.
 
-Use `replay` to validate and recompute an advisory without executing the submitted text. Use `assess` to apply new [explicit declarations](evidence/p4/claims.json) to a validated receipt. The example establishes the ten-unit fix and leaves detection by the absent eleven-unit test Unproven. Both commands accept repository-relative paths under `evidence/` or `.receipts/reports/` with forward slashes and filenames `receipt.json` and `claims.json`. Keep private inputs in ignored scratch space. Output retains the provenance of the observations.
+Use `replay` to validate and recompute an advisory without executing the submitted text. Use `assess` to apply new [explicit declarations](evidence/p4/claims.json) to a validated receipt. The example establishes the ten-unit fix and leaves detection by the absent eleven-unit test Unproven. Both commands accept repository-relative paths under `evidence/` or `.receipts/reports/` with forward slashes and filenames `receipt.json` and `claims.json`. Keep private inputs in ignored scratch space. A replay checks the recorded source profile, exact operand feasibility and evidence links. The recorded producer and disposable revision IDs remain unauthenticated. Use a fresh demo to observe execution. Stipulated data stays synthetic. Replacement declarations receive a new regression assessment with recorded optional measurements withheld.
 
 The [explicit schema](packages/core/src/claims/explicit.ts) binds each atomic declaration to exact title or body offsets (zero-based UTF-16, end exclusive). Provide candidate case IDs and bounded examples with the exported target, arguments and expected return. Separate optional controls can contribute partial support for a fix. Split independent statements. Mark incomplete extraction with `complete: false`. Authors supply these annotations. The parser cannot verify their meaning against free-form prose.
 

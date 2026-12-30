@@ -77,3 +77,5 @@ Keep installation, live provider requests, remote writes and deployment out of r
 - Commit each passing phase with a meaningful `type: description` message. Never create a misleading completion commit. Verify `git rev-parse HEAD` and final status. Record the hash in the phase report and subsequent durable checkpoint. Report status, implementation, verification counts and evidence, findings, Git details, owner action and next phase. Distinguish local, hosted, deployed and submission-ready states.
 
 P9 read-only commands are implemented and passed. Their local injected controls and actual hosted outcomes are tracked in evidence/release/hosted-verification.md. P10 implements `npm run verify:release` for clean release candidates. Add `-- --local` for the offline rehearsal. See the judge guide in evidence/release/. Keep live checks separate from npm run verify.
+
+Gate C uses [corrected hosted verification](evidence/release/corrected-01/README.md). `npm run verify:hosted` requires the separate corrected policy and both complete pairs. Historical P9 verification and the current Pages ledger remain tied to their original records.

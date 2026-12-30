@@ -462,3 +462,5 @@ The [builder report](evidence/phases/full-review-corrections.md) records impleme
 Current local status is recorded in PROGRESS.md. Approval authorizes Phase 1 and the subsequent local workflow within agreed scope. Spending, sign-in, remote changes, deployment, irreversible operations and submission retain their separate approval boundaries.
 
 P9 hosted and Pages verification passed at the revisions in evidence/release/hosted-verification.md. P10 implements the full clean-candidate release command and a local-only rehearsal. The judge guide in evidence/release/ documents inputs, outputs and the distinction between engineering verification and owner submission.
+
+Gate C uses [corrected hosted verification](evidence/release/corrected-01/README.md). `npm run verify:hosted` requires the separate corrected policy and both complete pairs. Historical P9 verification and the current Pages ledger remain tied to their original records.

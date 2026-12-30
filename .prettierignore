@@ -26,3 +26,5 @@ AGENTS.md
 eval/golden-prs/holdout/
 INDEPENDENT_REVIEW.md
 /docs/
+evidence/release/corrected-01/*/attempt-*.json
+evidence/release/corrected-01/*/projection.json

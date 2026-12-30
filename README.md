@@ -157,8 +157,10 @@ For reported zero output tokens, the adapter and shared provider boundary reject
 
 ## Verify the hosted demonstrations
 
-Run `npm run verify:hosted` and `npm run verify:pages` with the approved repository, reviewed attempt and deployment records, and read-only credentials. Missing evidence fails the checks. Rerun capture and signed-out checks are described in the [hosted verification record](evidence/release/hosted-verification.md).
+Run `npm run verify:hosted` and `npm run verify:pages` with the approved repository, reviewed attempt and deployment records, and read-only credentials. Missing evidence fails the checks. Historical capture and signed-out checks are described in the [hosted verification record](evidence/release/hosted-verification.md).
 
 ## License
 
 Receipts is available under the [MIT License](LICENSE). Bundled third-party code retains its own notices. See [Zod](packages/action/ZOD-LICENSE.txt) and the [dashboard dependencies](apps/dashboard/public/third-party.txt).
+
+Gate C uses [corrected hosted verification](evidence/release/corrected-01/README.md). `npm run verify:hosted` requires the separate corrected policy and both complete pairs. Historical P9 verification and the current Pages ledger remain tied to their original records.

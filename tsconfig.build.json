@@ -12,6 +12,7 @@
     "scripts/public-ledger.ts",
     "scripts/check-dashboard.ts",
     "scripts/hosted.ts",
+    "scripts/corrected.ts",
     "scripts/pages.ts"
   ]
 }

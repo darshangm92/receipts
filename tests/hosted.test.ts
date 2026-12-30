@@ -1,3 +1,12 @@
+import { corrected, verifyUpload } from '../scripts/hosted.ts';
+import {
+  verifyReporter,
+  verifyRevision,
+  correctedPolicy,
+} from '../scripts/corrected.ts';
+import { syntheticPromotion } from './synthetic-promotion.mjs';
+import { digest } from '../packages/action/src/archive.ts';
+
 import { afterEach, expect, it, vi } from 'vitest';
 import {
   captureAttempt,
@@ -479,4 +488,106 @@ it('checks an archived first attempt without consulting the current run or comme
     checkAttempt(f.api, f.p, 'boundary', measured, { bytes, log }),
   ).resolves.toMatchObject({ attempt: 1 });
   expect(f.writes).toEqual([]);
+});
+
+it('keeps the original ZIP bytes and checks attempt-specific upload proof', async () => {
+  const f = await prepared();
+  const { measured, zip } = await captureAttempt(
+    f.api,
+    f.p,
+    'boundary',
+    100,
+    1,
+  );
+  expect(digest(zip)).toBe(measured.zipDigest);
+  const prefix =
+    'evaluate\tRun actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\t';
+  const log =
+    prefix +
+    'SHA256 digest of uploaded artifact zip is ' +
+    measured.zipDigest +
+    '\n' +
+    prefix +
+    'Artifact receipts-100-1.zip successfully finalized. Artifact ID 9';
+  verifyUpload(log, measured);
+  expect(() => verifyUpload(log.replace('100-1', '100-2'), measured)).toThrow(
+    'ORIGINAL_UPLOAD',
+  );
+  expect(() => verifyUpload(log.replace('ID 9', 'ID 90'), measured)).toThrow(
+    'ORIGINAL_UPLOAD',
+  );
+});
+it('requires a separate promotion with four distinct reporter events', () => {
+  const m = corrected.parse(syntheticPromotion());
+  expect(corrected.safeParse(m.record).success).toBe(false);
+  expect(corrected.safeParse({ ...m, path: 'foo' }).success).toBe(false);
+  expect(
+    corrected.safeParse({ ...m, publications: m.publications.slice(1) })
+      .success,
+  ).toBe(false);
+  expect(
+    correctedPolicy.safeParse({
+      ...m.record.policy,
+      evaluator: '0c685272067616582d6e94cd63a9a1cf506b490a',
+    }).success,
+  ).toBe(false);
+});
+it.each([
+  'checkout',
+  'reporter',
+  'evaluation',
+  'attempt',
+  'commentUpdated',
+] as const)('rejects wrong publication %s', (field) => {
+  const m = corrected.parse(syntheticPromotion());
+  const [a, b] = m.publications;
+  if (!a || !b) throw Error('fixture');
+  const change = {
+    ...b,
+    [field]:
+      field === 'checkout'
+        ? 'b'.repeat(40)
+        : field === 'evaluation'
+          ? 1
+          : a[field],
+  };
+  expect(
+    corrected.safeParse({
+      ...m,
+      publications: [a, change, ...m.publications.slice(2)],
+    }).success,
+  ).toBe(false);
+});
+it('requires the reporter checkout and an update during its own job', async () => {
+  const f = await prepared();
+  const [binding] = corrected.parse(syntheticPromotion()).publications;
+  if (!binding) throw Error('fixture');
+  f.routes.set('actions/runs/' + binding.reporter, {
+    id: binding.reporter,
+    workflow_id: 470570710,
+    path: '.github/workflows/receipts-report.yml',
+    event: 'workflow_run',
+    run_attempt: 1,
+    repository: { id: 1513962160, full_name: 'darshangm92/receipts' },
+    head_sha: binding.checkout,
+    head_branch: 'main',
+    status: 'completed',
+    conclusion: 'success',
+    run_started_at: binding.commentUpdated,
+    updated_at: binding.commentUpdated,
+  });
+  await verifyReporter(f.api, binding);
+  await expect(
+    verifyReporter(f.api, { ...binding, checkout: 'b'.repeat(40) }),
+  ).rejects.toThrow();
+  await expect(
+    verifyReporter(f.api, {
+      ...binding,
+      commentUpdated: '2026-01-01T00:00:02Z',
+    }),
+  ).rejects.toThrow('CURRENT_ADVISORY');
+});
+it('rejects a revision of unrelated parentage', async () => {
+  const f = await prepared();
+  await expect(verifyRevision(f.api, '1'.repeat(40))).rejects.toThrow();
 });

@@ -1,5 +1,7 @@
 # Progress
 
+**Gate C preparation.** The accepted MIT revision is `9388ae1f5b3fd10c52dee810266c80b2dae57ef5`. The [corrected verifier](evidence/release/corrected-01/README.md) requires fresh hosted evidence. Public activation and attempts remain unverified at this checkpoint.
+
 **Current checkpoint · 30 December 2026.** The owner chose the [MIT License](LICENSE) and confirmed all development used Codex. The owner will complete the form and submit as soon as ready within the one-month window. The [evidence pack](evidence/release/codex-evidence-pack.md) maps the eight stages shown in the supplied screenshots. The [handoff](evidence/release/handoff.md#owner-submission-checklist) records the required fields and evidence limits without personal data. External promotion remains separately gated.
 
 Gate A integrated `788903e158cbd6329c6b61cfe3e10773ed1388c0` locally. Its 784 tests, 32 browser checks and 299-file reconstruction passed. That bundle predates the license. Gate B found remote main at `a99b0eb` and the historical Pages site at `e1073cd`. All 15 deployed assets matched historical builds. Fresh interactive navigation was unavailable. The owner supplied the form screenshots after signed-out access returned HTTP 401. No submission has been recorded.

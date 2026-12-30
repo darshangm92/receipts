@@ -1,3 +1,11 @@
+import {
+  correctedRoot,
+  correctedPolicy,
+  publication,
+  seed,
+  verifyReporter,
+  verifyRevision,
+} from './corrected.ts';
 import { readFileSync, lstatSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -251,6 +259,36 @@ function matchesRun(
   );
 }
 
+export function verifyUpload(
+  log: string,
+  record: Omit<AttemptRecord, 'comment'>,
+) {
+  const name =
+    'receipts-' + record.identity.run + '-' + record.identity.attempt;
+  const upload = log
+    .split(/\r?\n/)
+    .filter((line) =>
+      line.startsWith(
+        'evaluate\tRun actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\t',
+      ),
+    );
+  requireCheck(
+    upload.some((line) =>
+      line.endsWith(
+        'SHA256 digest of uploaded artifact zip is ' + record.zipDigest,
+      ),
+    ) &&
+      upload.some((line) =>
+        line.endsWith(
+          'Artifact ' +
+            name +
+            '.zip successfully finalized. Artifact ID ' +
+            record.artifact,
+        ),
+      ),
+    'ORIGINAL_UPLOAD',
+  );
+}
 async function inspectAttempt(
   api: Api,
   policy: Policy,
@@ -281,6 +319,21 @@ async function inspectAttempt(
       current.number === id.pr &&
       sameRepo(current, policy.id, policy.repository, policy.branch) &&
       current.head.sha === id.head &&
+      (policy.id !== 1513962160 ||
+        (id.pr > 2 &&
+          id.base === seed &&
+          id.mergeBase === seed &&
+          id.workflow === 470570708 &&
+          current.title ===
+            (scenario === 'boundary'
+              ? 'Fix the price for 10 units to 90000 paise in test boundary/boundary.'
+              : 'Test already-green/already-green detects the old defect for quantityTotal(11) with expected 99000.') &&
+          current.base.sha === seed &&
+          !current.body &&
+          current.head.ref ===
+            (scenario === 'boundary'
+              ? 'demo/corrected-01-ten'
+              : 'demo/corrected-01-eleven'))) &&
       sourceHash(current) === id.source,
     'PR_PROVENANCE',
   );
@@ -293,6 +346,9 @@ async function inspectAttempt(
       data.tests.length === 1 &&
       data.tests[0] &&
       digest(data.tests[0].after) === pins[scenario] &&
+      digest(data.files.head['src/pricing.ts'] ?? '') === pins.head &&
+      data.files.head['src/policies.ts'] ===
+        data.files.base['src/policies.ts'] &&
       digest(data.files.base['src/pricing.ts'] ?? '') === pins.base,
     'DEMO_FIXTURE',
   );
@@ -300,29 +356,7 @@ async function inspectAttempt(
   let bytes: Buffer;
   if (firstCapture) {
     requireCheck(id.attempt === 1, 'FIRST_CAPTURE_ONLY');
-    const upload = firstCapture.log
-      .split(/\r?\n/)
-      .filter((line) =>
-        line.startsWith(
-          'evaluate\tRun actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\t',
-        ),
-      );
-    requireCheck(
-      upload.some((line) =>
-        line.endsWith(
-          'SHA256 digest of uploaded artifact zip is ' + record.zipDigest,
-        ),
-      ) &&
-        upload.some((line) =>
-          line.endsWith(
-            'Artifact ' +
-              name +
-              '.zip successfully finalized. Artifact ID ' +
-              record.artifact,
-          ),
-        ),
-      'ORIGINAL_UPLOAD',
-    );
+    verifyUpload(firstCapture.log, record);
     bytes = firstCapture.bytes;
   } else {
     const a = artifact.parse(
@@ -350,7 +384,22 @@ async function inspectAttempt(
     report.decisions.length === 1 &&
       decision?.verdict ===
         (scenario === 'boundary' ? 'Proven' : 'Contradicted') &&
-      decision.links.includes(data.tests[0].id),
+      decision.links.includes(data.tests[0].id) &&
+      decision.rule === (scenario === 'boundary' ? 'fix' : 'detection') &&
+      decision.ruleVersion === (scenario === 'boundary' ? '1.0.0' : '1.1.0') &&
+      decision.evidenceIds.length === 4 &&
+      report.evidence.length === 4 &&
+      report.evidence.every(
+        (e) =>
+          decision.evidenceIds.includes(e.id) &&
+          e.event.kind === 'assertion' &&
+          e.event.actual ===
+            (scenario === 'already-green'
+              ? 99000
+              : e.side === 'base'
+                ? 100000
+                : 90000),
+      ),
     'DEMO_VERDICT',
   );
   return {
@@ -496,71 +545,101 @@ export async function checkAttempt(
   return observation;
 }
 
-export async function verifyHosted() {
-  const m = hosted.parse(reviewedJson('evidence/release/hosted.json'));
-  requireCheck(
-    m.policy.repository === approvedRepository(),
-    'APPROVED_REPOSITORY',
+export const corrected = z
+  .strictObject({
+    version: z.literal(2),
+    record: hosted,
+    publications: z.array(publication).length(4),
+  })
+  .refine(({ record, publications }) => {
+    const attempts = record.demos.flatMap((d) => d.attempts);
+    return (
+      correctedPolicy.safeParse(record.policy).success &&
+      new Set(publications.map((p) => p.reporter)).size === 4 &&
+      attempts.every(({ identity: id }, i) => {
+        const p = publications[i],
+          prev = publications[i - 1];
+        return (
+          id.pr > 2 &&
+          id.workflow === 470570708 &&
+          id.base === seed &&
+          id.mergeBase === seed &&
+          p?.evaluation === id.run &&
+          p.attempt === id.attempt &&
+          p.checkout === id.evaluator &&
+          (id.attempt === 1 ||
+            (prev &&
+              Date.parse(p.commentUpdated) > Date.parse(prev.commentUpdated)))
+        );
+      })
+    );
+  }, 'CORRECTED_BINDINGS');
+
+function policyRecord() {
+  const p = correctedPolicy.parse(reviewedJson(correctedRoot + 'policy.json'));
+  requireCheck(p.repository === approvedRepository(), 'APPROVED_REPOSITORY');
+  return p;
+}
+
+function evaluationLog(run: number, n: number, repository: string) {
+  return decode(
+    github(
+      [
+        'run',
+        'view',
+        String(run),
+        '--attempt',
+        String(n),
+        '--repo',
+        repository,
+        '--log',
+      ],
+      4 * limit,
+      60000,
+    ),
   );
-  const api = readApi(m.policy.repository);
+}
+
+export async function verifyHosted() {
+  const policy = policyRecord();
+  const { record: m, publications } = corrected.parse(
+    reviewedJson(correctedRoot + 'hosted.json'),
+  );
+  requireCheck(isDeepStrictEqual(policy, m.policy), 'RUN_PROVENANCE');
+  const api = readApi(policy.repository);
+  await verifyRevision(api, policy.evaluator);
   for (const d of m.demos) {
     for (const t of d.attempts) {
-      const archived = readFileSync(
-        'evidence/release/' +
-          d.scenario +
-          '/attempt-' +
-          t.identity.attempt +
-          '.json',
+      const { run, attempt: n } = t.identity;
+      const binding = publications.find(
+        (p) => p.evaluation === run && p.attempt === n,
       );
-      const firstCapture =
-        t.identity.attempt === 1
-          ? {
-              bytes: archived,
-              log: decode(
-                github(
-                  [
-                    'run',
-                    'view',
-                    String(t.identity.run),
-                    '--attempt',
-                    '1',
-                    '--repo',
-                    m.policy.repository,
-                    '--log',
-                  ],
-                  4 * limit,
-                  60000,
-                ),
-              ),
-            }
-          : undefined;
+      requireCheck(binding, 'RUN_PROVENANCE');
+      const dir = correctedRoot + d.scenario + '/';
+      const archived = readFileSync(dir + 'attempt-' + n + '.json');
+      const log = evaluationLog(run, n, policy.repository);
       const { projection, ...summary } = await checkAttempt(
         api,
-        m.policy,
+        policy,
         d.scenario,
         t,
-        firstCapture,
+        n === 1 ? { bytes: archived, log } : undefined,
       );
       requireCheck(
-        digest(
-          readFileSync(
-            'evidence/release/' +
-              d.scenario +
-              '/attempt-' +
-              t.identity.attempt +
-              '.json',
-          ),
-        ) === t.receiptDigest,
+        digest(archived) === t.receiptDigest,
         'ARCHIVED_RECEIPT_DRIFT',
       );
-      if (t.identity.attempt === 2)
+      if (n === 2) {
+        verifyUpload(log, t);
         requireCheck(
-          isDeepStrictEqual(
-            projection,
-            reviewedJson('evidence/release/' + d.scenario + '/projection.json'),
-          ),
+          isDeepStrictEqual(projection, reviewedJson(dir + 'projection.json')),
           'PROJECTION_DRIFT',
         );
+        z.object({ updated_at: z.literal(binding.commentUpdated) }).parse(
+          await api.read('issues/comments/' + t.comment),
+        );
+      }
+      await verifyReporter(api, binding);
       console.log(summary);
     }
   }
@@ -580,7 +659,9 @@ export async function captureAttempt(
     .object({ total_count: z.literal(1), artifacts: z.tuple([artifact]) })
     .parse(await api.read('actions/runs/' + run + '/artifacts?name=' + name));
   const comment = await currentAdvisory(api, policy, id, body);
-  const bytes = receiptBytes(await api.archive(a.id), a.digest.slice(7));
+  const zip = await api.archive(a.id);
+  requireCheck(zip.length === a.size_in_bytes, 'ARTIFACT_SIZE');
+  const bytes = receiptBytes(zip, a.digest.slice(7));
   const measured = attempt.parse({
     identity: id,
     artifact: a.id,
@@ -595,7 +676,7 @@ export async function captureAttempt(
     measured,
   );
   requireCheck(expected === body, 'CURRENT_ADVISORY');
-  return { measured, observation, bytes };
+  return { measured, observation, bytes, zip };
 }
 async function main() {
   const args = process.argv.slice(2);
@@ -609,27 +690,25 @@ async function main() {
         z.coerce.number().pipe(z.union([z.literal(1), z.literal(2)])),
       ])
       .parse(args);
-    const policy = Policy.strict().parse(
-      reviewedJson('evidence/release/policy.json'),
-    );
-    requireCheck(
-      policy.repository === approvedRepository(),
-      'APPROVED_READ_ACCESS',
-    );
-    const { measured, observation, bytes } = await captureAttempt(
-      readApi(policy.repository),
+    const policy = policyRecord();
+    const api = readApi(policy.repository);
+    await verifyRevision(api, policy.evaluator);
+    const { measured, observation, bytes, zip } = await captureAttempt(
+      api,
       policy,
       scenario,
       run,
       n,
     );
     const folder = allocate('reports').root;
+    writeFileSync(join(folder, 'artifact.zip'), zip, { flag: 'wx' });
     writeFileSync(join(folder, 'receipt.json'), bytes, { flag: 'wx' });
     writeFileSync(
       join(folder, 'capture.json'),
       JSON.stringify({ measured, observation }, null, 2) + '\n',
       { flag: 'wx' },
     );
+    verifyUpload(evaluationLog(run, n, policy.repository), measured);
     console.log('Validated attempt saved in', folder);
   }
 }
